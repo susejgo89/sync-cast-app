@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /landing/
+Allow: /privacy.html
+Allow: /terms.html
+
+Disallow: /app.html
+Disallow: /player.html
+Disallow: /viewer.html
+
+Sitemap: https://sutechtvcorporativa.web.app/sitemap.xml
