@@ -836,8 +836,11 @@
   <!-- =============================================== -->
   <!-- =========== SECCIÓN 1: HÉROE ================== -->
   <!-- =============================================== -->
+  <!-- =============================================== -->
+  <!-- =========== SECCIÓN 1: HÉROE ================== -->
+  <!-- =============================================== -->
   <main class="hero-section d-flex justify-content-center align-items-center">
-    <!-- Contenedor para los fondos animados (CORREGIDO) -->
+    <!-- Contenedor para los fondos animados -->
     <div class="hero-background-container">
       <div class="hero-background"></div>
       <div class="hero-background"></div>
@@ -845,19 +848,33 @@
       <div class="hero-background"></div>
     </div>
 
-    <div class="hero-content px-3">
+    <div class="hero-content px-3 text-center" style="max-width: 950px;">
       
-      <h1 class="display-4 mb-4" data-lang="heroTitle">
-        Transforma la Atención en Venta. Comunica, Vende e Impacta.
+      <!-- Badge / Globo Flotante Neón de Alto Impacto -->
+      <div class="d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill mb-4 shadow-lg" style="background: rgba(124, 58, 237, 0.25); border: 1px solid rgba(167, 139, 250, 0.5); backdrop-filter: blur(10px);">
+        <span class="spinner-grow spinner-grow-sm text-warning" role="status" aria-hidden="true"></span>
+        <span class="text-white fw-bold fs-6">Ecosistema 360° • Desarrollo Web + TV Corporativa para Negocios</span>
+      </div>
+
+      <h1 class="display-3 fw-extrabold text-white mb-4" style="line-height: 1.15; text-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+        Moderniza la Presencia <span style="background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Física & Digital</span> de tu Negocio
       </h1>
       
-      <p class="lead mb-5" data-lang="heroSubtitle">
-        Captura la atención de tu público cuando está quieto, receptivo y listo para comprar. Gestiona todo tu contenido visual de forma fácil, remota y profesional.
+      <p class="lead text-white-50 mb-5 fs-4" style="max-width: 800px; margin-left: auto; margin-right: auto;">
+        Atrae más clientes en internet con <strong>sitios web de alta conversión</strong> y conéctalos en tu local comercial con <strong>pantallas e Indoor TV inteligente</strong>.
       </p>
       
-      <a href="#planes" class="btn btn-primary btn-lg px-5 py-3 text-uppercase" data-lang="heroCtaButton">
-        Ver Planes
-      </a>
+      <!-- Botones de Acción Doble -->
+      <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+        <a href="https://wa.me/5491123456789?text=Hola,%20quiero%20cotizar%20el%20desarrollo%20de%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" class="btn btn-primary btn-lg px-4 py-3 rounded-pill fw-bold text-uppercase shadow-lg d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%); border: none;">
+          <i class="bi bi-code-slash fs-4"></i>
+          <span>Cotizar Sitio Web</span>
+        </a>
+        <a href="#soluciones-negocios" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-bold text-uppercase shadow-lg d-flex align-items-center justify-content-center gap-2" style="border: 2px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.1); backdrop-filter: blur(5px);">
+          <i class="bi bi-tv fs-4"></i>
+          <span>Ver Soluciones Integrales</span>
+        </a>
+      </div>
 
     </div>
   </main>
@@ -1120,61 +1137,91 @@
   <!-- =============================================== -->
   <!-- ======== SECCIÓN SOLUCIONES PARA NEGOCIOS ====== -->
   <!-- =============================================== -->
-  <section id="soluciones-negocios" class="py-5 bg-white">
-    <div class="container py-5">
+  <section id="soluciones-negocios" class="py-5" style="background: #0d0b18; position: relative; overflow: hidden;">
+    <!-- Resplandores decorativos de fondo -->
+    <div style="position: absolute; top: -10%; left: 10%; width: 400px; height: 400px; background: rgba(124, 58, 237, 0.25); filter: blur(120px); border-radius: 50%; pointer-events: none;"></div>
+    <div style="position: absolute; bottom: -10%; right: 10%; width: 400px; height: 400px; background: rgba(56, 189, 248, 0.2); filter: blur(120px); border-radius: 50%; pointer-events: none;"></div>
+
+    <div class="container py-5" style="position: relative; z-index: 2;">
       <div class="row justify-content-center text-center mb-5">
-        <div class="col-lg-8">
-          <span class="badge bg-purple-100 text-purple-700 px-3 py-2 rounded-pill fw-semibold mb-3">TECNOLOGÍA & COMUNICACIÓN INTEGRAL</span>
-          <h2 class="display-5 fw-bold">Pilar Digital & Pilar Físico para tu Negocio</h2>
-          <p class="lead text-muted">Ayudamos a las marcas a construir su presencia digital para atraer clientes y su presencia física en el local para convertirlos y fidelizarlos.</p>
+        <div class="col-lg-9">
+          <span class="badge px-4 py-2 rounded-pill fw-bold mb-3 shadow" style="background: rgba(167, 139, 250, 0.15); border: 1px solid rgba(167, 139, 250, 0.4); color: #c084fc; letter-spacing: 1px;">
+            ✨ ECOSISTEMA DE TECNOLOGÍA & COMUNICACIÓN
+          </span>
+          <h2 class="display-4 fw-extrabold text-white mb-3">
+            El Pilar <span style="color: #38bdf8;">Digital</span> & El Pilar <span style="color: #a78bfa;">Físico</span>
+          </h2>
+          <p class="lead text-white-50 fs-4">
+            "Ayudamos a las marcas a construir su presencia digital para atraer clientes en internet y su presencia física en el local para convertirlos y venderles más."
+          </p>
         </div>
       </div>
 
       <div class="row g-4 justify-content-center">
-        <!-- Pilar Digital -->
+        <!-- Pilar Digital: Desarrollo Web -->
         <div class="col-lg-6 d-flex fade-in-section">
-          <div class="card border-0 shadow-lg rounded-4 w-100 p-4" style="background: linear-gradient(135deg, #ffffff 0%, #f9f5ff 100%); border-top: 4px solid #7c3aed !important;">
-            <div class="card-body">
+          <div class="card border-0 shadow-lg rounded-4 w-100 p-4 text-white d-flex flex-column justify-content-between" style="background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(15px); border: 1px solid rgba(56, 189, 248, 0.3) !important; box-shadow: 0 15px 35px rgba(0,0,0,0.5) !important;">
+            <div>
               <div class="d-flex align-items-center mb-4">
-                <div class="rounded-circle bg-violet-600 text-white p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background-color: #7c3aed;">
-                  <i class="bi bi-globe2 fs-2"></i>
+                <div class="rounded-3 p-3 me-3 d-flex align-items-center justify-content-center shadow" style="width: 64px; height: 64px; background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);">
+                  <i class="bi bi-code-slash fs-2 text-white"></i>
                 </div>
                 <div>
-                  <span class="text-uppercase text-purple-600 fw-bold fs-7">Atraer Clientes</span>
-                  <h3 class="fw-bold mb-0">🌐 Pilar Digital: Desarrollo Web</h3>
+                  <span class="badge bg-info text-dark fw-bold uppercase px-3 py-1 mb-1">Presencia Online</span>
+                  <h3 class="fw-bold mb-0 text-white fs-3">🌐 Pilar Digital: Desarrollo Web</h3>
                 </div>
               </div>
-              <p class="text-muted fs-6 mb-4">Tu sitio web es la puerta de entrada para que nuevos clientes te encuentren en Google, redes sociales y mapas.</p>
+              <p class="text-white-50 fs-5 mb-4">
+                Diseñamos sitios web profesionales y plataformas hechas a medida para que tu negocio destaque en Google y capte nuevos prospectos 24/7.
+              </p>
               
-              <ul class="list-unstyled space-y-3 fs-6">
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Sitios Web & Landing Pages:</strong> Ultrarrápidos, responsive y optimizados para Google (SEO).</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Catálogos & Menús QR:</strong> Menús interactivos para que tus clientes escaneen en su celular.</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Tiendas Online (E-commerce):</strong> Venta de productos y reservas integradas con pasarelas de pago.</li>
+              <ul class="list-unstyled space-y-3 fs-6 mb-4 text-white-50">
+                <li class="mb-3 d-flex align-items-start"><i class="bi bi-patch-check-fill text-info me-3 fs-5"></i> <span><strong>Sitios Web & Landing Pages:</strong> Ultrarrápidos, adaptados a móviles y optimizados para ventas (SEO).</span></li>
+                <li class="mb-3 d-flex align-items-start"><i class="bi bi-patch-check-fill text-info me-3 fs-5"></i> <span><strong>Catálogos & Menús QR:</strong> Experiencia interactiva para que tus clientes exploren en su teléfono.</span></li>
+                <li class="mb-3 d-flex align-items-start"><i class="bi bi-patch-check-fill text-info me-3 fs-5"></i> <span><strong>Tiendas Online (E-commerce):</strong> Venta directa e integración con cobros (Stripe/MercadoPago).</span></li>
               </ul>
+            </div>
+
+            <!-- Botón CTA Desarrollo Web -->
+            <div class="pt-3 border-top border-secondary border-opacity-25 mt-3">
+              <a href="https://wa.me/5491123456789?text=Hola,%20quisiera%20cotizar%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" class="btn btn-info btn-lg w-100 py-3 rounded-pill fw-bold text-dark text-uppercase shadow-lg d-flex align-items-center justify-content-center gap-2" style="background: #38bdf8; border: none;">
+                <i class="bi bi-whatsapp fs-4"></i>
+                <span>Solicitar Cotización de Sitio Web</span>
+              </a>
             </div>
           </div>
         </div>
 
-        <!-- Pilar Físico -->
+        <!-- Pilar Físico: TV Corporativa -->
         <div class="col-lg-6 d-flex fade-in-section" style="transition-delay: 100ms;">
-          <div class="card border-0 shadow-lg rounded-4 w-100 p-4" style="background: linear-gradient(135deg, #ffffff 0%, #f9f5ff 100%); border-top: 4px solid #7c3aed !important;">
-            <div class="card-body">
+          <div class="card border-0 shadow-lg rounded-4 w-100 p-4 text-white d-flex flex-column justify-content-between" style="background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(15px); border: 1px solid rgba(167, 139, 250, 0.4) !important; box-shadow: 0 15px 35px rgba(0,0,0,0.5) !important;">
+            <div>
               <div class="d-flex align-items-center mb-4">
-                <div class="rounded-circle bg-violet-600 text-white p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; background-color: #7c3aed;">
-                  <i class="bi bi-tv fs-2"></i>
+                <div class="rounded-3 p-3 me-3 d-flex align-items-center justify-content-center shadow" style="width: 64px; height: 64px; background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);">
+                  <i class="bi bi-tv fs-2 text-white"></i>
                 </div>
                 <div>
-                  <span class="text-uppercase text-purple-600 fw-bold fs-7">Vender en el Local</span>
-                  <h3 class="fw-bold mb-0">📺 Pilar Físico: TV Corporativa</h3>
+                  <span class="badge bg-purple-500 text-white fw-bold uppercase px-3 py-1 mb-1" style="background-color: #7c3aed;">Punto de Venta</span>
+                  <h3 class="fw-bold mb-0 text-white fs-3">📺 Pilar Físico: TV Corporativa</h3>
                 </div>
               </div>
-              <p class="text-muted fs-6 mb-4">Aprovecha la audiencia cautiva en tu local comercial para impulsar ventas cruzadas e impactar en el punto de venta.</p>
+              <p class="text-white-50 fs-5 mb-4">
+                Transforma las pantallas de tu local comercial en un canal dinámico de alta fidelización que influye en la decisión inmediata de compra.
+              </p>
               
-              <ul class="list-unstyled space-y-3 fs-6">
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Cartelería Digital Remota:</strong> Gestiona 1 o miles de pantallas desde un solo panel de control.</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Widgets Dinámicos & Música:</strong> Noticias RSS, clima, reloj e hilo musical sin anuncios molestos.</li>
-                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Sincronización Omnicanal:</strong> Lo que actualizas en la web se refleja solo en tus pantallas.</li>
+              <ul class="list-unstyled space-y-3 fs-6 mb-4 text-white-50">
+                <li class="mb-3 d-flex align-items-start"><i class="bi bi-patch-check-fill text-purple-400 me-3 fs-5" style="color: #a78bfa;"></i> <span><strong>Gestión Remota 100% Nube:</strong> Cambia ofertas, menús y listas en segundos desde cualquier lugar.</span></li>
+                <li class="mb-3 d-flex align-items-start"><i class="bi bi-patch-check-fill text-purple-400 me-3 fs-5" style="color: #a78bfa;"></i> <span><strong>Widgets & Música Ambiental:</strong> Clima, noticias RSS, reloj digital e hilo musical sin interrupciones.</span></li>
+                <li class="mb-3 d-flex align-items-start"><i class="bi bi-patch-check-fill text-purple-400 me-3 fs-5" style="color: #a78bfa;"></i> <span><strong>Sincronización Omnicanal:</strong> Conecta las pantallas con tus ofertas y QR de tu sitio web.</span></li>
               </ul>
+            </div>
+
+            <!-- Botón CTA TV Corporativa -->
+            <div class="pt-3 border-top border-secondary border-opacity-25 mt-3">
+              <a href="#planes" class="btn btn-primary btn-lg w-100 py-3 rounded-pill fw-bold text-uppercase shadow-lg d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); border: none;">
+                <i class="bi bi-display fs-4"></i>
+                <span>Ver Planes de Pantallas</span>
+              </a>
             </div>
           </div>
         </div>
