@@ -478,23 +478,36 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         });
     }
 
-        loginForm.addEventListener('submit', (e) => { e.preventDefault(); signInWithEmailAndPassword(auth, loginForm['login-email'].value, loginForm['login-password'].value).catch(() => showMessage(translations[currentLang].loginError, true)); });
+        loginForm.addEventListener('submit', (e) => { 
+            e.preventDefault(); 
+            const email = (loginForm['login-email'].value || '').trim().toLowerCase();
+            const password = (loginForm['login-password'].value || '').trim();
+
+            if (!email || !password) {
+                showMessage(translations[currentLang].loginError, true);
+                return;
+            }
+
+            signInWithEmailAndPassword(auth, email, password)
+                .catch(() => showMessage(translations[currentLang].loginError, true)); 
+        });
+
         registerForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const pass = registerForm['register-password'].value;
-    const email = registerForm['register-email'].value;
+            e.preventDefault();
+            const email = (registerForm['register-email'].value || '').trim().toLowerCase();
+            const pass = (registerForm['register-password'].value || '').trim();
 
-    if (registerTerms && !registerTerms.checked) {
-        showMessage("Debes aceptar los Términos de Servicio y la Política de Privacidad.", true);
-        return;
-    }
+            if (registerTerms && !registerTerms.checked) {
+                showMessage("Debes aceptar los Términos de Servicio y la Política de Privacidad.", true);
+                return;
+            }
 
-    if (pass.length < 6) {
-        showMessage(translations[currentLang].passwordTooShort, true);
-        return;
-    }
+            if (pass.length < 6) {
+                showMessage(translations[currentLang].passwordTooShort, true);
+                return;
+            }
 
-    createUserWithEmailAndPassword(auth, email, pass)
+            createUserWithEmailAndPassword(auth, email, pass)
         .then((userCredential) => {
             const user = userCredential.user;
 
