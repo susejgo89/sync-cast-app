@@ -12,6 +12,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Sentry Error Monitoring CDN -->
+    <script src="https://browser.sentry-cdn.com/7.114.0/bundle.min.js" crossorigin="anonymous"></script>
     <link rel="stylesheet" href="player.css">
 </head>
 <body class="bg-neutral-900 text-white antialiased">
@@ -53,6 +55,7 @@
     <div id="content-screen" class="hidden h-screen w-screen bg-black">
         </div>
 
+    <script src="utils/logger.js"></script>
     <script type="module" src="player.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 

@@ -171,3 +171,28 @@ exports.deleteClientUser = functions.https.onCall(async (data, context) => {
         throw new functions.https.HttpsError("internal", "Ocurrió un error al eliminar la cuenta.", error.message);
     }
 });
+
+/**
+ * Health Check Endpoint
+ * Permite verificar que el backend y Firestore están respondiendo correctamente.
+ */
+exports.health = functions.https.onRequest(async (req, res) => {
+    try {
+        // Test rápido de lectura a Firestore
+        await db.collection("users").limit(1).get();
+        res.status(200).json({
+            status: "healthy",
+            timestamp: new Date().toISOString(),
+            service: "nexusreplay-backend",
+            database: "connected"
+        });
+    } catch (err) {
+        functions.logger.error("Health check failed", err);
+        res.status(500).json({
+            status: "unhealthy",
+            timestamp: new Date().toISOString(),
+            error: err.message
+        });
+    }
+});
+

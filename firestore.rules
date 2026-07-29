@@ -1,0 +1,126 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- FUNCIÓN DE AYUDA (SIN CAMBIOS) ---
+    function isOwnerOrReseller(resourceUserId) {
+      let isOwner = request.auth.uid == resourceUserId;
+      let isReseller = exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+                       get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller' &&
+                       exists(/databases/$(database)/documents/users/$(resourceUserId)) &&
+                       get(/databases/$(database)/documents/users/$(resourceUserId)).data.ownerId == request.auth.uid;
+      return isOwner || isReseller;
+    }
+
+    // --- REGLAS PARA 'users' ---
+    match /users/{userId} {
+      allow get: if request.auth.uid == userId ||
+                   (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+                    get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller' &&
+                    resource.data.ownerId == request.auth.uid);
+                    
+      allow list: if exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+                   get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller';
+                   
+      allow create: if request.auth.uid == userId && request.resource.data.ownerId == null;
+      
+      allow update: if 
+          // CASO 1: Un usuario normal actualiza su propio perfil (desde "Mi Cuenta")
+          // Se le permite guardar su nombre, teléfono, etc., PERO bloqueamos los datos críticos.
+          (request.auth.uid == userId &&
+           request.resource.data.role == resource.data.role &&
+           request.resource.data.ownerId == resource.data.ownerId &&
+           request.resource.data.screenLimit == resource.data.screenLimit &&
+           request.resource.data.storageLimit == resource.data.storageLimit) 
+          ||
+          // CASO 2: Un RESELLER actualiza la cuenta de SU cliente (desde "Gestión de Clientes").
+          // Como es el reseller, NO le ponemos las restricciones de arriba, él SÍ puede cambiar límites.
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller' &&
+           resource.data.ownerId == request.auth.uid);
+           
+      allow delete: if false;
+    }
+
+    // --- REGLAS PARA 'screens' (VERSIÓN FINAL Y LIMPIA) ---
+    match /screens/{screenId} {
+      // Permite lectura y consulta a todos para el emparejamiento.
+      allow get, list: if true;
+
+      // La escritura sigue protegida.
+      allow create: if request.auth != null && isOwnerOrReseller(request.resource.data.userId);
+      allow delete: if request.auth != null && isOwnerOrReseller(resource.data.userId);
+      allow update: if
+          // El propietario/revendedor puede hacer cualquier cosa.
+          isOwnerOrReseller(resource.data.userId) ||
+          // El reproductor anónimo puede emparejar (cambiar isPaired de false a true).
+          (request.auth == null && resource.data.isPaired == false && request.resource.data.isPaired == true) ||
+          // El reproductor anónimo puede enviar su "heartbeat" (actualizar lastSeen).
+          (request.auth == null && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastSeen']));
+    }
+
+    // --- REGLAS PARA 'media', 'playlists', 'musicPlaylists' (VERSIÓN FINAL Y LIMPIA) ---
+    match /media/{mediaId} {
+      allow get: if true;
+      allow list: if request.auth != null && isOwnerOrReseller(resource.data.userId);
+      allow create: if request.auth != null && isOwnerOrReseller(request.resource.data.userId);
+      allow update, delete: if request.auth != null && isOwnerOrReseller(resource.data.userId);
+    }
+
+    match /playlists/{playlistId} {
+      allow get: if true; // El reproductor necesita leer esto.
+      allow list: if request.auth != null && isOwnerOrReseller(resource.data.userId);
+      
+      // Para CREAR, mira los datos de la solicitud (request)
+      allow create: if request.auth != null && isOwnerOrReseller(request.resource.data.userId);
+      
+      // Para ACTUALIZAR y BORRAR, mira los datos existentes (resource)
+      allow update, delete: if request.auth != null && isOwnerOrReseller(resource.data.userId);
+    }
+
+    match /musicPlaylists/{playlistId} {
+      allow get: if true; // El reproductor necesita leer esto.
+      allow list: if request.auth != null && isOwnerOrReseller(resource.data.userId);
+      
+      // Para CREAR, mira los datos de la solicitud (request)
+      allow create: if request.auth != null && isOwnerOrReseller(request.resource.data.userId);
+      
+      // Para ACTUALIZAR y BORRAR, mira los datos existentes (resource)
+      allow update, delete: if request.auth != null && isOwnerOrReseller(resource.data.userId);
+    }
+
+    // --- OTRAS COLECCIONES ---
+    match /groups/{groupId} {
+      allow get: if isOwnerOrReseller(resource.data.userId);
+      allow list: if request.auth.uid == request.query.userId || (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller');
+      
+      // SOLUCIÓN: Separamos la lógica de escritura
+      allow create: if request.auth != null && isOwnerOrReseller(request.resource.data.userId);
+      allow update, delete: if request.auth != null && isOwnerOrReseller(resource.data.userId);
+    }
+
+    // --- REGLA CORREGIDA PARA qrMenus ---
+    match /qrMenus/{docId} {
+      allow get: if true;
+      
+      // Separamos la lógica de escritura
+      allow create: if request.auth != null && isOwnerOrReseller(request.resource.data.userId);
+      allow update, delete: if request.auth != null && isOwnerOrReseller(resource.data.userId);
+    }
+    
+    // REGLAS COMPATIBLES CON LA EXTENSIÓN DE STRIPE
+    match /customers/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+      match /checkout_sessions/{id} {
+        allow create, read: if request.auth != null && request.auth.uid == uid;
+      }
+      match /subscriptions/{id} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+      }
+      match /portal_sessions/{id} {
+        allow create, read: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+  }
+}
