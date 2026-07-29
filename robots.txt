@@ -8,4 +8,4 @@ Disallow: /app.html
 Disallow: /player.html
 Disallow: /viewer.html
 
-Sitemap: https://sutechtvcorporativa.web.app/sitemap.xml
+Sitemap: https://nexusreplay.com/sitemap.xml
