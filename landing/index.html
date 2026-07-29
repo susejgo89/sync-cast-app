@@ -293,9 +293,36 @@
       min-height: 100vh;
     }
 
-    /* Estilos personalizados para la sección Héroe */
+    /* Ajustes específicos para móviles para evitar solapamiento entre Header y Hero */
+    @media (max-width: 768px) {
+      .navbar-brand img {
+        height: 50px !important;
+      }
+      .navbar {
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+      }
+      .hero-section {
+        min-height: 100vh;
+        height: auto;
+        padding-top: 110px !important;
+        padding-bottom: 60px !important;
+      }
+      .hero-content {
+        margin-top: 20px;
+      }
+      .hero-content h1 {
+        font-size: 2.1rem !important;
+        line-height: 1.25 !important;
+      }
+      .hero-content p {
+        font-size: 1.05rem !important;
+      }
+    }
+
     .hero-section {
       height: 100vh; /* Ocupa toda la altura de la pantalla */
+      min-height: 700px;
       color: white;
       position: relative; /* Necesario para posicionar los fondos */
       overflow: hidden; /* Oculta partes de la imagen que se salgan */
