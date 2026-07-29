@@ -18,6 +18,14 @@
     ],
     "rewrites": [
       {
+        "source": "/sitemap.xml",
+        "destination": "/sitemap.xml"
+      },
+      {
+        "source": "/robots.txt",
+        "destination": "/robots.txt"
+      },
+      {
         "source": "/@(dashboard|media|playlists|music-playlists|screens|groups|admin|account){,/**}",
         "destination": "/app.html"
       },
