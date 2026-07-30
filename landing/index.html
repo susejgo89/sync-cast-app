@@ -79,12 +79,16 @@
 
     /* Estilos para la barra de navegación */
     .navbar {
-      transition: background-color 0.3s ease-in-out;
+      transition: all 0.3s ease-in-out;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
     }
     .navbar-scrolled {
-      background-color: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px); /* Para Safari */
+      background-color: rgba(13, 11, 24, 0.9) !important;
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      border-bottom: 1px solid rgba(167, 139, 250, 0.15);
     }
 
     /* Eliminar bordes y recuadros del logo y botón móvil */
@@ -94,21 +98,64 @@
     }
     .navbar-brand img {
       border-style: none;
+      transition: height 0.3s ease;
     }
     .navbar-toggler {
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 0.5rem 0.75rem;
       outline: none;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
       box-shadow: none !important;
+      transition: all 0.2s ease;
+    }
+    .navbar-toggler:hover, .navbar-toggler:focus {
+      background: rgba(124, 58, 237, 0.2);
+      border-color: rgba(167, 139, 250, 0.5);
     }
 
-    /* Fondo para el menú desplegable en móvil */
-    @media (max-width: 991.98px) { /* Breakpoint LG de Bootstrap */
-      .navbar-collapse.show {
-        background-color: rgba(10, 10, 10, 0.85);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        padding: 1rem 1.5rem;
-        border-radius: 0 0 1rem 1rem;
+    /* Menú desplegable Glassmorphism ultra-moderno para móviles y tablets (<992px) */
+    @media (max-width: 991.98px) {
+      .navbar-collapse {
+        background: rgba(13, 11, 24, 0.96) !important;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 1.5rem;
+        border-radius: 20px;
+        border: 1px solid rgba(167, 139, 250, 0.25);
+        margin-top: 0.75rem;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      }
+      .navbar-nav {
+        gap: 0.5rem;
+        margin-bottom: 1.25rem !important;
+      }
+      .navbar-nav .nav-link {
+        padding: 0.65rem 1rem !important;
+        border-radius: 12px;
+        font-size: 1rem !important;
+        text-align: left;
+      }
+      .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+        background: rgba(124, 58, 237, 0.2) !important;
+      }
+      .navbar-right-container {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 1rem !important;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      #landing-lang-selector {
+        justify-content: center;
+        margin-right: 0 !important;
+        margin-bottom: 0.5rem;
+      }
+      .navbar .btn-login {
+        text-align: center;
+        width: 100%;
+        padding: 0.75rem 1.5rem !important;
       }
     }
 
@@ -879,16 +926,18 @@
             <a class="nav-link" href="#faq">FAQ</a>
           </li>
         </ul>
-        <!-- Selector de Idioma -->
-        <div class="d-flex align-items-center gap-3 me-3" id="landing-lang-selector">
-            <img src="https://flagcdn.com/es.svg" width="25" alt="Español" data-lang-id="es" class="lang-flag active">
-            <img src="https://flagcdn.com/gb.svg" width="25" alt="English" data-lang-id="en" class="lang-flag">
-            <img src="https://flagcdn.com/br.svg" width="25" alt="Português" data-lang-id="pt" class="lang-flag">
-        </div>
+        <!-- Selector de Idioma y Botón de Inicio de Sesión -->
+        <div class="d-flex align-items-center gap-3 ms-lg-3 navbar-right-container">
+            <div class="d-flex align-items-center gap-2 p-1 px-2 rounded-pill" id="landing-lang-selector" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15);">
+                <img src="https://flagcdn.com/es.svg" width="22" height="16" alt="Español" data-lang-id="es" class="lang-flag active">
+                <img src="https://flagcdn.com/gb.svg" width="22" height="16" alt="English" data-lang-id="en" class="lang-flag">
+                <img src="https://flagcdn.com/br.svg" width="22" height="16" alt="Português" data-lang-id="pt" class="lang-flag">
+            </div>
 
-        <a href="../app.html" class="btn btn-login">
-          <span data-lang="loginButton">Iniciar Sesión</span>
-        </a>
+            <a href="../app.html" class="btn btn-login ms-lg-2">
+              <span data-lang="loginButton">Iniciar Sesión</span>
+            </a>
+        </div>
       </div>
     </div>
   </nav>
@@ -920,8 +969,8 @@
         Moderniza la Presencia <span style="background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Física & Digital</span> de tu Negocio
       </h1>
       
-      <p class="lead text-white-50 mb-5 fs-4" style="max-width: 800px; margin-left: auto; margin-right: auto;">
-        Atrae más clientes en internet con <strong>sitios web de alta conversión</strong> y conéctalos en tu local comercial con <strong>pantallas e Indoor TV inteligente</strong>.
+      <p class="lead text-white mb-5 fs-4 fw-normal" style="max-width: 820px; margin-left: auto; margin-right: auto; text-shadow: 0 2px 10px rgba(0,0,0,0.85); line-height: 1.6;">
+        Atrae más clientes en internet con <span class="fw-bold text-info" style="color: #38bdf8 !important;">sitios web de alta conversión</span> y conéctalos en tu local comercial con <span class="fw-bold" style="color: #c084fc !important;">pantallas e Indoor TV inteligente</span>.
       </p>
       
       <!-- Botones de Acción Doble -->
