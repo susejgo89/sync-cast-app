@@ -1,5 +1,8 @@
 {
   "projects": {
-    "default": "sutechtvcorporativa"
-  }
+    "default": "sutechtvcorporativa",
+    "defauld": "sutechtvcorporativa"
+  },
+  "targets": {},
+  "etags": {}
 }

@@ -138,7 +138,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         let userCurrency = 'USD';
         let userCountry = '';
 
-        const STRIPE_PRICE_ID = 'price_1Tn4tYA2fj8bYZZKdfBHdL8l';
+        const STRIPE_PRICE_ID = 'price_1U3LQtPHbAjVNc104qN7XA2r';
 
         const CURRENCY_CONFIGS = {
             USD: { symbol: '$', tier1: 15.99, tier2: 9.99, code: 'USD' },
