@@ -55,16 +55,50 @@
             </div>
             <div id="register-form-container" class="hidden">
                 <h2 class="text-3xl font-bold text-center text-white" data-lang="registerTitle">Crear Cuenta</h2>
-                <form id="register-form" class="mt-8 space-y-6">
-                    <input id="register-email" type="email" required class="w-full px-4 py-3 rounded-lg bg-neutral-700 border border-neutral-600 text-white focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="emailPlaceholder">
-                    <input id="register-password" type="password" required class="w-full px-4 py-3 rounded-lg bg-neutral-700 border border-neutral-600 text-white focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="passwordPlaceholder6Chars">
+                <form id="register-form" class="mt-8 space-y-5">
+                    <!-- Email -->
+                    <div>
+                        <input id="register-email" type="email" required class="w-full px-4 py-3 rounded-lg bg-neutral-700 border border-neutral-600 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 transition-colors" data-lang-placeholder="emailPlaceholder" placeholder="Correo Electrónico">
+                        <p id="err-register-email" class="text-xs text-red-400 mt-1.5 hidden font-medium">Ingresa un correo electrónico válido.</p>
+                    </div>
+
+                    <!-- Password con ojo y lista de requisitos -->
+                    <div>
+                        <div class="relative">
+                            <input id="register-password" type="password" required class="w-full pl-4 pr-12 py-3 rounded-lg bg-neutral-700 border border-neutral-600 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 transition-colors" placeholder="Contraseña de al menos 8 caracteres">
+                            <button type="button" id="toggle-register-password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-white transition-colors focus:outline-none">
+                                <svg id="eye-icon-show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                <svg id="eye-icon-hide" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.04 10.04 0 013.122-.38c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m-2.28-2.28a3 3 0 01-4.243-4.243M3 3l18 18"></path></svg>
+                            </button>
+                        </div>
+
+                        <!-- Lista Dinámica de Requisitos en Tiempo Real -->
+                        <div id="password-requirements" class="mt-3 p-3 bg-neutral-900/80 rounded-lg border border-neutral-700/60 text-xs space-y-1.5 shadow-inner">
+                            <p class="text-neutral-300 font-bold mb-1">Requisitos de contraseña segura:</p>
+                            <div id="req-length" class="flex items-center text-neutral-400 font-medium transition-all">
+                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Mínimo 8 caracteres
+                            </div>
+                            <div id="req-uppercase" class="flex items-center text-neutral-400 font-medium transition-all">
+                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Al menos una letra mayúscula (A-Z)
+                            </div>
+                            <div id="req-lowercase" class="flex items-center text-neutral-400 font-medium transition-all">
+                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Al menos una letra minúscula (a-z)
+                            </div>
+                            <div id="req-number" class="flex items-center text-neutral-400 font-medium transition-all">
+                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Al menos un número (0-9)
+                            </div>
+                            <div id="req-symbol" class="flex items-center text-neutral-400 font-medium transition-all">
+                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Al menos un signo o carácter especial (!@#$%^&*)
+                            </div>
+                        </div>
+                    </div>
                     
                     <div class="flex items-start my-4">
                         <div class="flex items-center h-5">
-                            <input id="register-terms" type="checkbox" required class="w-4 h-4 text-violet-600 border-neutral-600 rounded bg-neutral-700 focus:ring-violet-500 focus:ring-offset-neutral-800">
+                            <input id="register-terms" type="checkbox" required class="w-4 h-4 text-violet-600 border-neutral-600 rounded bg-neutral-700 focus:ring-violet-500 focus:ring-offset-neutral-800 cursor-pointer">
                         </div>
                         <div class="ml-3 text-sm">
-                            <label for="register-terms" class="text-neutral-300">
+                            <label for="register-terms" class="text-neutral-300 cursor-pointer">
                                 <span data-lang="registerAcceptTerms">Acepto los</span>
                                 <a href="/terms.html" target="_blank" class="text-violet-400 hover:underline font-semibold" data-lang="termsOfServiceLink">Términos de Servicio</a>
                                 <span data-lang="registerAnd">y la</span>
@@ -74,7 +108,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" id="register-submit-btn" disabled class="w-full py-3 px-4 text-white font-semibold rounded-lg bg-[#00FFF7] hover:bg-[#00B3AD] disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none disabled:transform-none transition-all duration-300 transform hover:scale-105 shadow-lg" data-lang="registerButton">Registrar</button>
+                    <button type="submit" id="register-submit-btn" disabled class="w-full py-3 px-4 text-white font-semibold rounded-lg bg-[#00FFF7] hover:bg-[#00B3AD] disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:transform-none transition-all duration-300 transform hover:scale-105 shadow-lg" data-lang="registerButton">Registrar</button>
                 </form>
 
                 <div class="my-4 flex items-center">

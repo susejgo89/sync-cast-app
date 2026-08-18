@@ -120,6 +120,90 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
                 registerSubmitBtn.disabled = !registerTerms.checked;
             });
         }
+
+        // --- VALIDACIÓN DE REGISTRO Y CONTRASEÑA SEGURA EN TIEMPO REAL ---
+        const registerEmailInput = document.getElementById('register-email');
+        const registerPasswordInput = document.getElementById('register-password');
+        const togglePasswordBtn = document.getElementById('toggle-register-password');
+
+        if (togglePasswordBtn && registerPasswordInput) {
+            const eyeShow = document.getElementById('eye-icon-show');
+            const eyeHide = document.getElementById('eye-icon-hide');
+            togglePasswordBtn.addEventListener('click', () => {
+                const isPassword = registerPasswordInput.type === 'password';
+                registerPasswordInput.type = isPassword ? 'text' : 'password';
+                if (eyeShow && eyeHide) {
+                    eyeShow.classList.toggle('hidden', isPassword);
+                    eyeHide.classList.toggle('hidden', !isPassword);
+                }
+            });
+        }
+
+        const updatePasswordChecklist = (password) => {
+            const hasLength = password.length >= 8;
+            const hasUpper = /[A-Z]/.test(password);
+            const hasLower = /[a-z]/.test(password);
+            const hasNumber = /[0-9]/.test(password);
+            const hasSymbol = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(password);
+
+            const setReq = (id, isValid) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const icon = el.querySelector('.req-icon');
+                if (isValid) {
+                    el.classList.remove('text-neutral-400');
+                    el.classList.add('text-emerald-400');
+                    if (icon) icon.textContent = '🟢';
+                } else {
+                    el.classList.remove('text-emerald-400');
+                    el.classList.add('text-neutral-400');
+                    if (icon) icon.textContent = '⚪';
+                }
+            };
+
+            setReq('req-length', hasLength);
+            setReq('req-uppercase', hasUpper);
+            setReq('req-lowercase', hasLower);
+            setReq('req-number', hasNumber);
+            setReq('req-symbol', hasSymbol);
+
+            return hasLength && hasUpper && hasLower && hasNumber && hasSymbol;
+        };
+
+        const validateRegistrationForm = () => {
+            if (!registerForm || !registerSubmitBtn) return false;
+            const email = (registerEmailInput?.value || '').trim();
+            const password = registerPasswordInput?.value || '';
+            const termsChecked = registerTerms ? registerTerms.checked : false;
+
+            const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            const isPasswordValid = updatePasswordChecklist(password);
+
+            const errEmail = document.getElementById('err-register-email');
+            if (errEmail) {
+                const isTouched = registerEmailInput?.dataset?.touched === 'true';
+                if (!isEmailValid && isTouched) {
+                    errEmail.classList.remove('hidden');
+                } else {
+                    errEmail.classList.add('hidden');
+                }
+            }
+
+            const allValid = isEmailValid && isPasswordValid && termsChecked;
+            registerSubmitBtn.disabled = !allValid;
+            return allValid;
+        };
+
+        if (registerEmailInput && registerPasswordInput && registerTerms) {
+            [registerEmailInput, registerPasswordInput].forEach(input => {
+                input.addEventListener('input', validateRegistrationForm);
+                input.addEventListener('blur', () => {
+                    input.dataset.touched = 'true';
+                    validateRegistrationForm();
+                });
+            });
+            registerTerms.addEventListener('change', validateRegistrationForm);
+        }
     
         
         // --- State Variables ---
@@ -507,8 +591,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
                 return;
             }
 
-            if (pass.length < 6) {
-                showMessage(translations[currentLang].passwordTooShort, true);
+            if (!validateRegistrationForm()) {
+                showMessage("Por favor asegúrate de que la contraseña cumpla con todos los requisitos de seguridad (Mayúscula, Minúscula, Número, Signo y mín. 8 caracteres).", true);
                 return;
             }
 
