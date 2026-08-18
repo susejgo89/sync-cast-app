@@ -15,6 +15,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         import { initAdminView } from './views/adminView.js';
         import { createMediaCard } from './components/mediaCard.js';
         import { initChatbot } from './utils/chatbot.js';
+        import { LOCATION_DATA } from './utils/locationData.js';
         
         /**
          * Lógica de White-Labeling (Marca Personalizada).
@@ -52,21 +53,25 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             detectUserCurrency();
 
             // --- EVENT LISTENER DELEGADO PARA FORMULARIOS DE PERFIL ---
-            // Este listener se añade al body y escucha los 'submit' que ocurran dentro.
-            // Así, aunque los formularios se creen dinámicamente, siempre funcionará.
             document.body.addEventListener('submit', async (e) => {
-                // Comprobamos si el formulario que se envió es uno de los de perfil.
                 if (e.target.id === 'account-form' || e.target.id === 'complete-profile-form') {
-                    e.preventDefault(); // ¡LA LÍNEA MÁS IMPORTANTE! Previene la recarga.
+                    e.preventDefault();
                     const form = e.target;
                     const user = auth.currentUser;
                     if (!user) return;
 
+                    const phoneCodeSelect = form.querySelector('#profile-phoneCode');
+                    const phoneCode = phoneCodeSelect ? phoneCodeSelect.value : '';
+                    const phoneRaw = form.querySelector('#profile-phone').value.trim();
+                    const fullPhone = phoneCode ? `${phoneCode} ${phoneRaw}` : phoneRaw;
+
                     const profileData = {
-                        fullName: form.querySelector('#profile-fullName').value,
-                        taxId: form.querySelector('#profile-taxId').value,
-                        phone: form.querySelector('#profile-phone').value,
-                        address: form.querySelector('#profile-address').value,
+                        fullName: form.querySelector('#profile-fullName').value.trim(),
+                        taxId: form.querySelector('#profile-taxId').value.trim().toUpperCase(),
+                        phone: fullPhone,
+                        phoneCode: phoneCode,
+                        phoneRaw: phoneRaw,
+                        address: form.querySelector('#profile-address').value.trim(),
                         country: form.querySelector('#profile-country').value,
                         city: form.querySelector('#profile-city').value,
                         profileComplete: true
@@ -883,6 +888,178 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         }
 
         /**
+         * Inicializa la validación en tiempo real y desplegables en cascada para los formularios de perfil.
+         */
+        function initProfileFormValidation(formElement, userData) {
+            if (!formElement) return;
+
+            const countrySelect = formElement.querySelector('#profile-country');
+            const citySelect = formElement.querySelector('#profile-city');
+            const phoneCodeSelect = formElement.querySelector('#profile-phoneCode');
+            const fullNameInput = formElement.querySelector('#profile-fullName');
+            const taxIdInput = formElement.querySelector('#profile-taxId');
+            const phoneInput = formElement.querySelector('#profile-phone');
+            const addressInput = formElement.querySelector('#profile-address');
+            const submitBtn = formElement.querySelector('#profile-submit-btn');
+
+            if (!countrySelect || !citySelect || !phoneCodeSelect || !fullNameInput || !taxIdInput || !phoneInput || !addressInput) return;
+
+            // 1. Poblar los selectores de Países y Prefijos Telefónicos
+            phoneCodeSelect.innerHTML = '';
+            countrySelect.innerHTML = '<option value="" disabled selected>Selecciona tu país...</option>';
+
+            Object.keys(LOCATION_DATA).forEach(countryName => {
+                const item = LOCATION_DATA[countryName];
+                
+                const optCountry = document.createElement('option');
+                optCountry.value = countryName;
+                optCountry.textContent = `${item.flag} ${countryName}`;
+                countrySelect.appendChild(optCountry);
+
+                const optPhone = document.createElement('option');
+                optPhone.value = item.phoneCode;
+                optPhone.textContent = `${item.flag} ${item.phoneCode}`;
+                phoneCodeSelect.appendChild(optPhone);
+            });
+
+            // 2. Función para poblar Estados/Regiones en cascada
+            const updateCities = (selectedCountryName, savedCity = '') => {
+                citySelect.innerHTML = '<option value="" disabled selected>Selecciona tu estado/región...</option>';
+                const countryInfo = LOCATION_DATA[selectedCountryName];
+
+                if (countryInfo && countryInfo.states) {
+                    countryInfo.states.forEach(stateName => {
+                        const optState = document.createElement('option');
+                        optState.value = stateName;
+                        optState.textContent = stateName;
+                        citySelect.appendChild(optState);
+                    });
+                    citySelect.disabled = false;
+                } else {
+                    citySelect.disabled = true;
+                }
+
+                if (savedCity && Array.from(citySelect.options).some(o => o.value === savedCity)) {
+                    citySelect.value = savedCity;
+                }
+            };
+
+            // 3. Cargar datos previos del usuario si existen
+            if (userData.country && LOCATION_DATA[userData.country]) {
+                countrySelect.value = userData.country;
+                if (userData.phoneCode) {
+                    phoneCodeSelect.value = userData.phoneCode;
+                } else if (LOCATION_DATA[userData.country].phoneCode) {
+                    phoneCodeSelect.value = LOCATION_DATA[userData.country].phoneCode;
+                }
+                updateCities(userData.country, userData.city || '');
+            } else {
+                countrySelect.value = "Chile";
+                phoneCodeSelect.value = "+56";
+                updateCities("Chile");
+            }
+
+            if (userData.phoneRaw) {
+                phoneInput.value = userData.phoneRaw;
+            } else if (userData.phone) {
+                const parts = userData.phone.split(' ');
+                if (parts.length > 1 && parts[0].startsWith('+')) {
+                    phoneInput.value = parts.slice(1).join(' ');
+                } else {
+                    phoneInput.value = userData.phone;
+                }
+            }
+
+            // 4. Lógica de Validación Estricta por campo
+            const validateField = (inputEl, errorEl, isValidFn) => {
+                const isValid = isValidFn();
+                const isTouched = inputEl.dataset.touched === 'true';
+
+                if (isValid) {
+                    inputEl.classList.remove('border-red-500', 'focus:ring-red-500');
+                    inputEl.classList.add('border-emerald-500', 'focus:ring-emerald-500');
+                    if (errorEl) errorEl.classList.add('hidden');
+                } else {
+                    inputEl.classList.remove('border-emerald-500', 'focus:ring-emerald-500');
+                    if (isTouched) {
+                        inputEl.classList.add('border-red-500', 'focus:ring-red-500');
+                        if (errorEl) errorEl.classList.remove('hidden');
+                    }
+                }
+                return isValid;
+            };
+
+            const isFullNameValid = () => {
+                const val = fullNameInput.value.trim();
+                return val.length >= 3 && /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s.']{3,60}$/.test(val);
+            };
+
+            const isTaxIdValid = () => {
+                const val = taxIdInput.value.trim();
+                return val.length >= 5 && /^[a-zA-Z0-9.\-\/]{5,20}$/.test(val);
+            };
+
+            const isPhoneValid = () => {
+                const val = phoneInput.value.replace(/\s+/g, '');
+                return /^[0-9]{7,12}$/.test(val);
+            };
+
+            const isAddressValid = () => {
+                const val = addressInput.value.trim();
+                return val.length >= 7;
+            };
+
+            const isCountryValid = () => {
+                return countrySelect.value && countrySelect.value !== '';
+            };
+
+            const isCityValid = () => {
+                return citySelect.value && citySelect.value !== '';
+            };
+
+            const checkFormValidity = () => {
+                const validName = validateField(fullNameInput, formElement.querySelector('#err-fullName'), isFullNameValid);
+                const validTax = validateField(taxIdInput, formElement.querySelector('#err-taxId'), isTaxIdValid);
+                const validPhone = validateField(phoneInput, formElement.querySelector('#err-phone'), isPhoneValid);
+                const validAddr = validateField(addressInput, formElement.querySelector('#err-address'), isAddressValid);
+                const validCountry = validateField(countrySelect, formElement.querySelector('#err-country'), isCountryValid);
+                const validCity = validateField(citySelect, formElement.querySelector('#err-city'), isCityValid);
+
+                const allValid = validName && validTax && validPhone && validAddr && validCountry && validCity;
+                if (submitBtn) {
+                    submitBtn.disabled = !allValid;
+                }
+                return allValid;
+            };
+
+            [fullNameInput, taxIdInput, phoneInput, addressInput, countrySelect, citySelect].forEach(field => {
+                if (!field) return;
+                field.addEventListener('blur', () => {
+                    field.dataset.touched = 'true';
+                    checkFormValidity();
+                });
+                field.addEventListener('input', () => {
+                    checkFormValidity();
+                });
+                field.addEventListener('change', () => {
+                    field.dataset.touched = 'true';
+                    checkFormValidity();
+                });
+            });
+
+            countrySelect.addEventListener('change', (e) => {
+                const countryVal = e.target.value;
+                if (LOCATION_DATA[countryVal]) {
+                    phoneCodeSelect.value = LOCATION_DATA[countryVal].phoneCode;
+                    updateCities(countryVal);
+                }
+                checkFormValidity();
+            });
+
+            checkFormValidity();
+        }
+
+        /**
          * Configura los formularios de perfil (obligatorio y "Mi Cuenta").
          * @param {object} user - El objeto de usuario de Firebase Auth.
          */
@@ -891,36 +1068,27 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             const accountForm = document.getElementById('account-form');
             const completeProfileForm = document.getElementById('complete-profile-form');
 
-            // Cargar datos existentes
             const userDoc = await getDoc(doc(db, 'users', user.uid));
             const userData = userDoc.exists() ? userDoc.data() : {};
 
-            // Función para configurar un formulario individualmente
             const configureForm = (formElement) => {
                 if (!formElement) return;
 
-                // 1. Limpiamos el formulario y lo llenamos con la plantilla
                 formElement.innerHTML = '';
                 formElement.appendChild(template.cloneNode(true));
 
-                // 2. Rellenamos los datos del usuario
                 formElement.querySelector('#profile-email').value = user.email;
                 formElement.querySelector('#profile-fullName').value = userData.fullName || '';
                 formElement.querySelector('#profile-taxId').value = userData.taxId || '';
-                formElement.querySelector('#profile-phone').value = userData.phone || '';
                 formElement.querySelector('#profile-address').value = userData.address || '';
-                formElement.querySelector('#profile-country').value = userData.country || '';
-                formElement.querySelector('#profile-city').value = userData.city || '';
 
-                // 3. Rellenamos los placeholders con la traducción correcta
                 const lang = currentLang;
                 formElement.querySelector('#profile-fullName').placeholder = translations[lang].formFullName;
                 formElement.querySelector('#profile-taxId').placeholder = translations[lang].formTaxId;
                 formElement.querySelector('#profile-email').placeholder = translations[lang].emailPlaceholder;
-                formElement.querySelector('#profile-phone').placeholder = translations[lang].formPhone;
                 formElement.querySelector('#profile-address').placeholder = translations[lang].formAddress;
-                formElement.querySelector('#profile-country').placeholder = translations[lang].formCountry;
-                formElement.querySelector('#profile-city').placeholder = translations[lang].formCity;
+
+                initProfileFormValidation(formElement, userData);
             };
 
             configureForm(accountForm);
