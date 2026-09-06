@@ -781,7 +781,8 @@ input[type=number] {
 }
 
 /* ============================================================ */
-/* FLOATING BOTTOM NAVIGATION BAR (Mobile & Tablet < lg)        */
+/* ============================================================ */
+/* FLOATING BOTTOM NAVIGATION DOCK (Desktop & Mobile)           */
 /* ============================================================ */
 .floating-bottom-nav {
     position: fixed;
@@ -798,10 +799,21 @@ input[type=number] {
     border-radius: 24px;
     box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.75), 0 0 25px rgba(124, 58, 237, 0.25);
     padding: 6px 8px;
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: space-around;
     padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+    transition: all 0.3s ease;
+}
+
+@media (min-width: 1024px) {
+    .floating-bottom-nav {
+        /* Centrado respecto al área principal (compensando el sidebar de 256px / 16rem a la izquierda) */
+        left: calc(50% + 8rem);
+        max-width: 520px;
+        bottom: 1.5rem;
+        padding: 8px 16px;
+    }
 }
 
 .bottom-nav-tab {
@@ -810,11 +822,11 @@ input[type=number] {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 6px 8px;
+    padding: 6px 12px;
     border-radius: 16px;
     color: rgba(255, 255, 255, 0.55);
     text-decoration: none;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     font-weight: 500;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     min-width: 56px;
@@ -860,13 +872,12 @@ input[type=number] {
 }
 
 /* ============================================================ */
-/* ESPACIADO INFERIOR PARA MÓVILES (Despeje de la barra flotante)*/
+/* ESPACIADO INFERIOR (Despeje del dock flotante)              */
 /* ============================================================ */
 @media (max-width: 1023px) {
     #dashboard-container {
         height: 100vh;
         height: 100dvh;
-        min-height: -webkit-fill-available;
     }
 
     #dashboard-container main {
@@ -878,4 +889,12 @@ input[type=number] {
         margin-bottom: 2rem;
     }
 }
+
+@media (min-width: 1024px) {
+    #dashboard-container main {
+        padding-bottom: 7rem !important;
+        scroll-padding-bottom: 7rem;
+    }
+}
+
 
