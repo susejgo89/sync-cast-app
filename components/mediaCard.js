@@ -29,8 +29,8 @@ export function createMediaCard(media, options = {}) {
     }
 
     const safeName = escapeHtml(media.name || 'Archivo');
-    const safeUrl = encodeURI(media.url || '');
-    const safeThumbUrl = media.thumbnailUrl ? encodeURI(media.thumbnailUrl) : '';
+    const safeUrl = media.url || '';
+    const safeThumbUrl = media.thumbnailUrl || '';
     const formattedSize = media.size ? (media.size > 1024 * 1024 ? (media.size / (1024 * 1024)).toFixed(1) + ' MB' : (media.size / 1024).toFixed(0) + ' KB') : '';
     const hasThumbnail = Boolean(safeThumbUrl);
 
