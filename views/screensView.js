@@ -60,14 +60,14 @@ function generateScheduleSummary(rules, type, allPlaylists, lang) {
         const playlist = allPlaylists.find(p => p.id === playlistId);
         const daysStr = rule.days.map(d => daysOfWeek[d % 7]).join(', ');
 
-        let content = `<p class="font-semibold truncate">${playlist ? playlist.name : (translations[lang].playlistDeleted || 'Playlist eliminada')}</p>`;
+        let content = `<p class="font-semibold text-white truncate">${playlist ? playlist.name : (translations[lang].playlistDeleted || 'Playlist eliminada')}</p>`;
         if (type === 'music' && playlist) {
-            content = `<p class="font-semibold truncate">🎵 ${playlist.name}</p>`;
+            content = `<p class="font-semibold text-cyan-300 truncate">🎵 ${playlist.name}</p>`;
         }
 
-        return `<div class="text-xs p-2 bg-gray-100 rounded-md border">
+        return `<div class="text-xs p-2.5 bg-neutral-950/60 rounded-lg border border-white/10 shadow-inner">
                     ${content}
-                    <p class="text-gray-500">${daysStr} | ${rule.startTime} - ${rule.endTime}</p>
+                    <p class="text-neutral-400 mt-0.5">${daysStr} | ${rule.startTime} - ${rule.endTime}</p>
                 </div>`;
     }).join('');
 }
@@ -76,7 +76,7 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
     allUserMedia = userMedia;
     allVisualPlaylists = visualPlaylists;
     allMusicPlaylists = musicPlaylists;
-    screensListContainer.innerHTML = screens.length === 0 ? `<p class="text-gray-500 col-span-full text-center">No hay pantallas registradas.</p>` : '';
+    screensListContainer.innerHTML = screens.length === 0 ? `<p class="text-neutral-400 col-span-full text-center py-8">No hay pantallas registradas.</p>` : '';
     screens.forEach(screen => {
         const visualOptions = visualPlaylists.map(p => `<option value="${p.id}" ${screen.playlistId === p.id ? 'selected' : ''}>${p.name}</option>`).join('');
         const musicOptions = musicPlaylists.map(p => `<option value="${p.id}" ${screen.musicPlaylistId === p.id ? 'selected' : ''}>${p.name}</option>`).join('');
@@ -99,28 +99,28 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
         const isMusicAdvanced = screen.musicSchedulingMode === 'advanced';
 
         const card = document.createElement('div');
-        card.className = 'card card-glass p-0 flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-xl';
+        card.className = 'card card-glass p-0 flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:border-violet-500/30';
         
         // --- HEADER SECTION ---
         const headerHtml = `
-            <div class="p-5 border-b border-white/20 bg-white/30 relative">
+            <div class="p-5 border-b border-white/10 bg-white/[0.03] relative">
                 <div class="flex justify-between items-start">
                     <div class="flex items-center gap-3">
                         <div class="relative">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-violet-900/40">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                             </div>
-                            <div class="absolute -bottom-1 -right-1 w-4 h-4 border-2 border-white rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-red-500'}" title="${isOnline ? 'Online' : 'Offline'}"></div>
+                            <div class="absolute -bottom-1 -right-1 w-4 h-4 border-2 border-neutral-900 rounded-full ${isOnline ? 'bg-emerald-400 shadow-sm shadow-emerald-500' : 'bg-red-500 shadow-sm shadow-red-500'}" title="${isOnline ? 'Online' : 'Offline'}"></div>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold text-gray-800 leading-tight">${screen.name}</h4>
+                            <h4 class="text-lg font-bold text-white leading-tight">${screen.name}</h4>
                             <div class="flex items-center gap-2 mt-1">
-                                <span class="text-xs font-medium text-gray-500 uppercase tracking-wider">${translations[currentLang].code}:</span>
-                                <span class="font-mono text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded border border-gray-200">${screen.isPaired ? `✅ ${translations[currentLang].paired || 'Enlazada'}` : screen.pairingCode}</span>
+                                <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">${translations[currentLang].code}:</span>
+                                <span class="font-mono text-xs bg-neutral-950/80 text-violet-300 px-2 py-0.5 rounded border border-white/10">${screen.isPaired ? `✅ ${translations[currentLang].paired || 'Enlazada'}` : screen.pairingCode}</span>
                             </div>
                         </div>
                     </div>
-                    <button data-screen-id="${screen.id}" class="delete-screen-btn text-gray-400 hover:text-red-500 transition-colors p-1 rounded-md hover:bg-red-50">
+                    <button data-screen-id="${screen.id}" class="delete-screen-btn text-neutral-400 hover:text-red-400 transition-colors p-1.5 rounded-lg hover:bg-red-500/10">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
                 </div>
@@ -129,61 +129,61 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
 
         // --- CONTENT SECTION (PLAYLISTS) ---
         const contentHtml = `
-            <div class="p-5 space-y-5 bg-white/40">
-                <h5 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <div class="p-5 space-y-4 bg-white/[0.01]">
+                <h5 class="text-xs font-bold text-neutral-400 uppercase tracking-wider flex items-center gap-2">
+                    <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                     Contenido
                 </h5>
                 
                 <!-- Music Playlist -->
-                <div class="bg-white/60 rounded-lg p-3 border border-white/50 shadow-sm">
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-pink-400"></span> ${translations[currentLang].musicPlaylist}
+                <div class="bg-neutral-900/60 rounded-xl p-3.5 border border-white/10 shadow-sm">
+                    <div class="flex justify-between items-center mb-2.5">
+                        <label class="text-sm font-semibold text-neutral-200 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-pink-400 shadow-sm shadow-pink-400"></span> ${translations[currentLang].musicPlaylist}
                         </label>
-                        <div class="flex bg-gray-100 rounded p-0.5">
-                            <button class="px-2 py-0.5 text-[10px] font-medium rounded ${!isMusicAdvanced ? 'bg-white shadow text-gray-800' : 'text-gray-500 hover:text-gray-700'} scheduling-mode-btn" data-mode="simple" data-type="music" data-screen-id="${screen.id}">${translations[currentLang].simpleMode}</button>
-                            <button class="px-2 py-0.5 text-[10px] font-medium rounded ${isMusicAdvanced ? 'bg-white shadow text-gray-800' : 'text-gray-500 hover:text-gray-700'} scheduling-mode-btn" data-mode="advanced" data-type="music" data-screen-id="${screen.id}">${translations[currentLang].advancedMode}</button>
+                        <div class="flex bg-neutral-950/70 rounded-lg p-0.5 border border-white/10">
+                            <button class="px-2 py-0.5 text-[10px] font-medium rounded-md ${!isMusicAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn" data-mode="simple" data-type="music" data-screen-id="${screen.id}">${translations[currentLang].simpleMode}</button>
+                            <button class="px-2 py-0.5 text-[10px] font-medium rounded-md ${isMusicAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn" data-mode="advanced" data-type="music" data-screen-id="${screen.id}">${translations[currentLang].advancedMode}</button>
                         </div>
                     </div>
 
                     <div class="simple-schedule-container ${isMusicAdvanced ? 'hidden' : ''}" data-type="music">
-                        <select data-screen-id="${screen.id}" class="music-playlist-select custom-select text-sm w-full bg-transparent border-gray-200 focus:bg-white transition-colors">
+                        <select data-screen-id="${screen.id}" class="music-playlist-select custom-select text-sm w-full">
                             <option value="">${translations[currentLang].none}</option>
                             ${musicOptions}
                         </select>
                     </div>
                     <div class="advanced-schedule-container ${!isMusicAdvanced ? 'hidden' : ''}" data-type="music">
-                        <div class="schedule-summary-list space-y-1 mb-2 max-h-20 overflow-y-auto text-xs">
+                        <div class="schedule-summary-list space-y-1.5 mb-2 max-h-24 overflow-y-auto text-xs">
                              ${generateScheduleSummary(screen.musicScheduleRules, 'music', musicPlaylists, currentLang)}
                         </div>
-                        <button data-screen-id="${screen.id}" data-type="music" class="manage-schedule-btn w-full py-1.5 text-xs font-medium text-violet-600 bg-violet-50 hover:bg-violet-100 rounded transition-colors">${translations[currentLang].manageSchedule}</button>
+                        <button data-screen-id="${screen.id}" data-type="music" class="manage-schedule-btn w-full py-2 text-xs font-semibold text-cyan-400 bg-cyan-950/30 hover:bg-cyan-900/40 rounded-lg border border-cyan-500/20 transition-all">${translations[currentLang].manageSchedule}</button>
                     </div>
                 </div>
 
                 <!-- Visual Playlist -->
-                <div class="bg-white/60 rounded-lg p-3 border border-white/50 shadow-sm">
-                    <div class="flex justify-between items-center mb-2">
-                        <label class="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-blue-400"></span> ${translations[currentLang].visualPlaylist}
+                <div class="bg-neutral-900/60 rounded-xl p-3.5 border border-white/10 shadow-sm">
+                    <div class="flex justify-between items-center mb-2.5">
+                        <label class="text-sm font-semibold text-neutral-200 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400"></span> ${translations[currentLang].visualPlaylist}
                         </label>
-                        <div class="flex bg-gray-100 rounded p-0.5">
-                            <button class="px-2 py-0.5 text-[10px] font-medium rounded ${!isVisualAdvanced ? 'bg-white shadow text-gray-800' : 'text-gray-500 hover:text-gray-700'} scheduling-mode-btn" data-mode="simple" data-type="visual" data-screen-id="${screen.id}">${translations[currentLang].simpleMode}</button>
-                            <button class="px-2 py-0.5 text-[10px] font-medium rounded ${isVisualAdvanced ? 'bg-white shadow text-gray-800' : 'text-gray-500 hover:text-gray-700'} scheduling-mode-btn" data-mode="advanced" data-type="visual" data-screen-id="${screen.id}">${translations[currentLang].advancedMode}</button>
+                        <div class="flex bg-neutral-950/70 rounded-lg p-0.5 border border-white/10">
+                            <button class="px-2 py-0.5 text-[10px] font-medium rounded-md ${!isVisualAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn" data-mode="simple" data-type="visual" data-screen-id="${screen.id}">${translations[currentLang].simpleMode}</button>
+                            <button class="px-2 py-0.5 text-[10px] font-medium rounded-md ${isVisualAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn" data-mode="advanced" data-type="visual" data-screen-id="${screen.id}">${translations[currentLang].advancedMode}</button>
                         </div>
                     </div>
                     
                     <div class="simple-schedule-container ${isVisualAdvanced ? 'hidden' : ''}" data-type="visual">
-                        <select data-screen-id="${screen.id}" class="playlist-select custom-select text-sm w-full bg-transparent border-gray-200 focus:bg-white transition-colors">
+                        <select data-screen-id="${screen.id}" class="playlist-select custom-select text-sm w-full">
                             <option value="">${translations[currentLang].none}</option>
                             ${visualOptions}
                         </select>
                     </div>
                     <div class="advanced-schedule-container ${!isVisualAdvanced ? 'hidden' : ''}" data-type="visual">
-                        <div class="schedule-summary-list space-y-1 mb-2 max-h-20 overflow-y-auto text-xs">
+                        <div class="schedule-summary-list space-y-1.5 mb-2 max-h-24 overflow-y-auto text-xs">
                             ${generateScheduleSummary(screen.visualScheduleRules, 'visual', visualPlaylists, currentLang)}
                         </div>
-                        <button data-screen-id="${screen.id}" data-type="visual" class="manage-schedule-btn w-full py-1.5 text-xs font-medium text-violet-600 bg-violet-50 hover:bg-violet-100 rounded transition-colors">${translations[currentLang].manageSchedule}</button>
+                        <button data-screen-id="${screen.id}" data-type="visual" class="manage-schedule-btn w-full py-2 text-xs font-semibold text-cyan-400 bg-cyan-950/30 hover:bg-cyan-900/40 rounded-lg border border-cyan-500/20 transition-all">${translations[currentLang].manageSchedule}</button>
                     </div>
                 </div>
             </div>
@@ -191,17 +191,17 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
 
         // --- WIDGETS SECTION ---
         const widgetsHtml = `
-            <div class="p-5 bg-white/20 border-t border-white/20 flex-grow">
-                <h5 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            <div class="p-5 bg-neutral-950/40 border-t border-white/10 flex-grow">
+                <h5 class="text-xs font-bold text-neutral-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
                     Widgets
                 </h5>
                 <div class="space-y-3">
                     <!-- Clock -->
-                    <div class="flex items-center justify-between p-2 rounded-lg hover:bg-white/40 transition-colors">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors border border-transparent hover:border-white/5">
                         <div class="flex items-center gap-3">
-                            <div class="p-1.5 bg-indigo-100 text-indigo-600 rounded-md"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
-                            <span class="text-sm font-medium text-gray-700">${translations[currentLang].showClock}</span>
+                            <div class="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg border border-indigo-500/20"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                            <span class="text-sm font-medium text-neutral-200">${translations[currentLang].showClock}</span>
                         </div>
                         <label class="toggle-switch scale-75 origin-right">
                             <input type="checkbox" id="clock-toggle-${screen.id}" data-screen-id="${screen.id}" class="clock-toggle-checkbox" ${screen.showClock ? 'checked' : ''}>
@@ -211,10 +211,10 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
 
                     <!-- Weather -->
                     <div class="group">
-                        <div class="flex items-center justify-between p-2 rounded-lg hover:bg-white/40 transition-colors">
+                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors border border-transparent hover:border-white/5">
                             <div class="flex items-center gap-3">
-                                <div class="p-1.5 bg-sky-100 text-sky-600 rounded-md"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg></div>
-                                <span class="text-sm font-medium text-gray-700">${translations[currentLang].showWeather}</span>
+                                <div class="p-2 bg-sky-500/10 text-sky-400 rounded-lg border border-sky-500/20"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg></div>
+                                <span class="text-sm font-medium text-neutral-200">${translations[currentLang].showWeather}</span>
                             </div>
                             <label class="toggle-switch scale-75 origin-right">
                                 <input type="checkbox" id="weather-toggle-${screen.id}" data-screen-id="${screen.id}" class="weather-toggle-checkbox" ${screen.showWeather ? 'checked' : ''}>
@@ -222,16 +222,16 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                             </label>
                         </div>
                         <div class="${screen.showWeather ? 'block' : 'hidden'} px-2 pb-2 pt-1 animate-fadeIn">
-                            <input type="text" id="weather-location-${screen.id}" data-screen-id="${screen.id}" class="weather-location-input w-full text-xs px-2 py-1.5 rounded border border-gray-200 bg-white/80 focus:bg-white focus:ring-1 focus:ring-sky-500 outline-none transition-all" value="${screen.weatherLocation || ''}" placeholder="${translations[currentLang].weatherLocationPlaceholder}">
+                            <input type="text" id="weather-location-${screen.id}" data-screen-id="${screen.id}" class="weather-location-input w-full text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-sky-500 outline-none transition-all" value="${screen.weatherLocation || ''}" placeholder="${translations[currentLang].weatherLocationPlaceholder}">
                         </div>
                     </div>
 
                     <!-- News -->
                     <div class="group">
-                        <div class="flex items-center justify-between p-2 rounded-lg hover:bg-white/40 transition-colors">
+                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors border border-transparent hover:border-white/5">
                             <div class="flex items-center gap-3">
-                                <div class="p-1.5 bg-orange-100 text-orange-600 rounded-md"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg></div>
-                                <span class="text-sm font-medium text-gray-700">${translations[currentLang].showNews}</span>
+                                <div class="p-2 bg-orange-500/10 text-orange-400 rounded-lg border border-orange-500/20"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path></svg></div>
+                                <span class="text-sm font-medium text-neutral-200">${translations[currentLang].showNews}</span>
                             </div>
                             <label class="toggle-switch scale-75 origin-right">
                                 <input type="checkbox" id="news-toggle-${screen.id}" data-screen-id="${screen.id}" class="news-toggle-checkbox" ${screen.showNews ? 'checked' : ''}>
@@ -240,23 +240,23 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                         </div>
                         <div class="${screen.showNews ? 'block' : 'hidden'} px-2 pb-2 pt-1 space-y-2 animate-fadeIn">
                             <div>
-                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">${translations[currentLang].selectNewsSource}</label>
-                                <select data-screen-id="${screen.id}" class="news-preset-select w-full text-xs px-2 py-1.5 rounded border border-gray-200 bg-white/80 focus:bg-white focus:ring-1 focus:ring-orange-500 outline-none transition-all mb-2">${newsOptions}</select>
+                                <label class="block text-[10px] font-bold text-neutral-400 uppercase tracking-wider mb-1">${translations[currentLang].selectNewsSource}</label>
+                                <select data-screen-id="${screen.id}" class="news-preset-select custom-select w-full text-xs px-2.5 py-1.5 rounded-lg border border-white/10 bg-neutral-900/80 text-white outline-none transition-all mb-2">${newsOptions}</select>
                             </div>
-                            <input type="url" id="news-rss-url-${screen.id}" data-screen-id="${screen.id}" class="news-rss-url-input w-full text-xs px-2 py-1.5 rounded border border-gray-200 bg-white/80 focus:bg-white focus:ring-1 focus:ring-orange-500 outline-none transition-all" value="${screen.newsRssUrl || ''}" placeholder="${translations[currentLang].rssFeedUrlPlaceholder}">
+                            <input type="url" id="news-rss-url-${screen.id}" data-screen-id="${screen.id}" class="news-rss-url-input w-full text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-orange-500 outline-none transition-all" value="${screen.newsRssUrl || ''}" placeholder="${translations[currentLang].rssFeedUrlPlaceholder}">
                             <div class="flex gap-2">
-                                <input type="number" id="news-limit-${screen.id}" data-screen-id="${screen.id}" class="news-limit-input w-1/2 text-xs px-2 py-1.5 rounded border border-gray-200 bg-white/80 focus:bg-white focus:ring-1 focus:ring-orange-500 outline-none" value="${screen.newsLimit || 5}" min="1" max="20" placeholder="Limit">
-                                <input type="number" id="news-speed-${screen.id}" data-screen-id="${screen.id}" class="news-speed-input w-1/2 text-xs px-2 py-1.5 rounded border border-gray-200 bg-white/80 focus:bg-white focus:ring-1 focus:ring-orange-500 outline-none" value="${screen.newsSpeed || 7}" min="3" max="60" placeholder="Speed (s)">
+                                <input type="number" id="news-limit-${screen.id}" data-screen-id="${screen.id}" class="news-limit-input w-1/2 text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-orange-500 outline-none" value="${screen.newsLimit || 5}" min="1" max="20" placeholder="Limit">
+                                <input type="number" id="news-speed-${screen.id}" data-screen-id="${screen.id}" class="news-speed-input w-1/2 text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-orange-500 outline-none" value="${screen.newsSpeed || 7}" min="3" max="60" placeholder="Speed (s)">
                             </div>
                         </div>
                     </div>
 
                     <!-- Currency -->
                     <div class="group">
-                        <div class="flex items-center justify-between p-2 rounded-lg hover:bg-white/40 transition-colors">
+                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors border border-transparent hover:border-white/5">
                             <div class="flex items-center gap-3">
-                                <div class="p-1.5 bg-emerald-100 text-emerald-600 rounded-md"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
-                                <span class="text-sm font-medium text-gray-700">${translations[currentLang].showCurrency}</span>
+                                <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg border border-emerald-500/20"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                                <span class="text-sm font-medium text-neutral-200">${translations[currentLang].showCurrency}</span>
                             </div>
                             <label class="toggle-switch scale-75 origin-right">
                                 <input type="checkbox" id="currency-toggle-${screen.id}" data-screen-id="${screen.id}" class="currency-toggle-checkbox" ${screen.showCurrency ? 'checked' : ''}>
@@ -264,7 +264,7 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                             </label>
                         </div>
                         <div class="${screen.showCurrency ? 'block' : 'hidden'} px-2 pb-2 pt-1 animate-fadeIn">
-                            <select id="currency-country-${screen.id}" data-screen-id="${screen.id}" class="currency-country-select w-full text-xs px-2 py-1.5 rounded border border-gray-200 bg-white/80 focus:bg-white focus:ring-1 focus:ring-emerald-500 outline-none transition-all">
+                            <select id="currency-country-${screen.id}" data-screen-id="${screen.id}" class="currency-country-select custom-select w-full text-xs px-2.5 py-1.5 rounded-lg border border-white/10 bg-neutral-900/80 text-white outline-none transition-all">
                                 <option value="PY" ${screen.currencyCountry === 'PY' ? 'selected' : ''}>Paraguay (PYG)</option>
                                 <option value="AR" ${screen.currencyCountry === 'AR' ? 'selected' : ''}>Argentina (ARS)</option>
                                 <option value="BR" ${screen.currencyCountry === 'BR' ? 'selected' : ''}>Brasil (BRL)</option>
@@ -282,10 +282,10 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
 
                     <!-- QR Code -->
                     <div class="group">
-                        <div class="flex items-center justify-between p-2 rounded-lg hover:bg-white/40 transition-colors">
+                        <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.04] transition-colors border border-transparent hover:border-white/5">
                             <div class="flex items-center gap-3">
-                                <div class="p-1.5 bg-gray-100 text-gray-600 rounded-md"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg></div>
-                                <span class="text-sm font-medium text-gray-700">${translations[currentLang].showQrOnScreen}</span>
+                                <div class="p-2 bg-purple-500/10 text-purple-400 rounded-lg border border-purple-500/20"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg></div>
+                                <span class="text-sm font-medium text-neutral-200">${translations[currentLang].showQrOnScreen}</span>
                             </div>
                             <label class="toggle-switch scale-75 origin-right">
                                 <input type="checkbox" id="show-qr-toggle-${screen.id}" data-screen-id="${screen.id}" class="show-qr-toggle-checkbox" ${screen.showQrOnPlayer ? 'checked' : ''}>
@@ -293,8 +293,8 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                             </label>
                         </div>
                         <div class="${screen.showQrOnPlayer ? 'block' : 'hidden'} px-2 pb-2 pt-1 space-y-2 animate-fadeIn">
-                            <input type="text" id="qr-text-${screen.id}" data-screen-id="${screen.id}" class="qr-text-input w-full text-xs px-2 py-1.5 rounded border border-gray-200 bg-white/80 focus:bg-white focus:ring-1 focus:ring-gray-500 outline-none transition-all" value="${screen.qrCodeText || ''}" placeholder="${translations[currentLang].qrTextPlaceholder}">
-                            <button data-screen-id="${screen.id}" class="select-qr-content-btn w-full py-1.5 text-xs font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded transition-colors">${translations[currentLang].selectQrContent}</button>
+                            <input type="text" id="qr-text-${screen.id}" data-screen-id="${screen.id}" class="qr-text-input w-full text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-purple-500 outline-none transition-all" value="${screen.qrCodeText || ''}" placeholder="${translations[currentLang].qrTextPlaceholder}">
+                            <button data-screen-id="${screen.id}" class="select-qr-content-btn w-full py-2 text-xs font-semibold text-neutral-200 bg-neutral-800 hover:bg-neutral-700 rounded-lg border border-white/10 transition-all">${translations[currentLang].selectQrContent}</button>
                         </div>
                     </div>
                 </div>
