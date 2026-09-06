@@ -115,12 +115,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         const registerTerms = document.getElementById('register-terms');
         const registerSubmitBtn = document.getElementById('register-submit-btn');
 
-        if (registerTerms && registerSubmitBtn) {
-            registerTerms.addEventListener('change', () => {
-                registerSubmitBtn.disabled = !registerTerms.checked;
-            });
-        }
-
         // --- VALIDACIÓN DE REGISTRO Y CONTRASEÑA SEGURA EN TIEMPO REAL ---
         const registerEmailInput = document.getElementById('register-email');
         const registerPasswordInput = document.getElementById('register-password');
@@ -257,7 +251,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         
 
         const langSelectors = document.querySelectorAll('.lang-selector');
-        let currentLang = 'es';
+        let currentLang = localStorage.getItem('preferredLang') || 'es';
 
         function updateUpgradeBannersContent() {
             const sidebarUpgradeCard = document.getElementById('sidebar-upgrade-card');
@@ -387,8 +381,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         }
 
         function setLanguage(lang) {
+            if (!translations[lang]) lang = 'es';
             currentLang = lang;
             document.documentElement.lang = lang;
+            try {
+                localStorage.setItem('preferredLang', lang);
+            } catch (e) {}
 
             document.querySelectorAll('[data-lang]').forEach(el => {
                 const key = el.getAttribute('data-lang');
@@ -396,14 +394,14 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
                 if (key.startsWith('sidebarUpgrade') || key.startsWith('screensUpgrade') || key.startsWith('mediaUpgrade')) {
                     return;
                 }
-                if (translations[lang][key]) {
+                if (translations[lang] && translations[lang][key]) {
                     el.textContent = translations[lang][key];
                 }
             });
 
             document.querySelectorAll('[data-lang-placeholder]').forEach(el => {
                 const key = el.getAttribute('data-lang-placeholder');
-                if (translations[lang][key]) {
+                if (translations[lang] && translations[lang][key]) {
                     el.placeholder = translations[lang][key];
                 }
             });
@@ -415,10 +413,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             });
 
             // Re-render views that depend on language
-            if (activePlaylistId) selectPlaylist(activePlaylistId, currentLang);
-            if (screensViewInstance) screensViewInstance.rerender();
-            updateDashboardCards(); // Actualiza el dashboard al cambiar idioma
-            updateUpgradeBannersContent(); // Actualizar el idioma de los banners
+            if (activePlaylistId && typeof selectPlaylist === 'function') selectPlaylist(activePlaylistId, currentLang);
+            if (screensViewInstance && typeof screensViewInstance.rerender === 'function') screensViewInstance.rerender();
+            if (currentUserData) {
+                updateDashboardCards(); // Actualiza el dashboard al cambiar idioma
+                updateUpgradeBannersContent(); // Actualizar el idioma de los banners
+            }
         }
 
         langSelectors.forEach(selector => {
@@ -452,10 +452,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         onAuthStateChanged(auth, async (user) => {
     loader.style.display = 'flex';
     
-    // Ocultamos los contenedores de auth para empezar
-    document.getElementById('login-form-container').style.display = 'none';
-    document.getElementById('register-form-container').style.display = 'none';
-    document.getElementById('verify-email-container').style.display = 'none';
+    // Ocultamos únicamente la pantalla de verificación previa si existía
+    const verifyEmailContainer = document.getElementById('verify-email-container');
+    if (verifyEmailContainer) verifyEmailContainer.style.display = 'none';
 
     if (user) { // Usuario ha iniciado sesión
         currentUserId = user.uid;
@@ -471,7 +470,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             // CASO 1: Usuario logueado PERO NO VERIFICADO -> Muestra el mensaje
             authContainer.style.display = 'flex';
             dashboardContainer.style.display = 'none';
-            document.getElementById('verify-email-container').style.display = 'block';
+            if (verifyEmailContainer) verifyEmailContainer.style.display = 'block';
             const logoutVerificationBtn = document.getElementById('logout-verification-button');
             if (logoutVerificationBtn) {
                 logoutVerificationBtn.onclick = () => auth.signOut();
@@ -512,29 +511,38 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             }
         }
     } else {
-        // CASO 4: Usuario NO logueado -> Muestra el login
+        // CASO 4: Usuario NO logueado (o acaba de cerrar sesión) -> Muestra el login
         document.body.classList.add('auth-bg');
         currentUserId = null;
+        currentUserData = null;
         authContainer.style.display = 'flex';
         dashboardContainer.style.display = 'none';
+        
         const sliderCard = document.getElementById('authSliderCard');
-        if (window.location.hash === '#register') {
-            if (sliderCard) sliderCard.classList.add('right-panel-active');
-            if (window.innerWidth < 768) {
-                const lfc = document.getElementById('login-form-container');
-                const rfc = document.getElementById('register-form-container');
+        const lfc = document.getElementById('login-form-container');
+        const rfc = document.getElementById('register-form-container');
+        
+        if (window.innerWidth < 768) {
+            if (window.location.hash === '#register') {
+                if (sliderCard) sliderCard.classList.add('right-panel-active');
                 if (lfc) lfc.style.display = 'none';
                 if (rfc) rfc.style.display = 'block';
-            }
-        } else {
-            if (sliderCard) sliderCard.classList.remove('right-panel-active');
-            if (window.innerWidth < 768) {
-                const lfc = document.getElementById('login-form-container');
-                const rfc = document.getElementById('register-form-container');
+            } else {
+                if (sliderCard) sliderCard.classList.remove('right-panel-active');
                 if (lfc) lfc.style.display = 'block';
                 if (rfc) rfc.style.display = 'none';
             }
+        } else {
+            // En desktop ambos contenedores deben estar disponibles para que CSS gestione las transiciones
+            if (lfc) lfc.style.display = '';
+            if (rfc) rfc.style.display = '';
+            if (window.location.hash === '#register') {
+                if (sliderCard) sliderCard.classList.add('right-panel-active');
+            } else {
+                if (sliderCard) sliderCard.classList.remove('right-panel-active');
+            }
         }
+
         if (unsubscribeMedia) unsubscribeMedia();
         if (playlistsViewInstance) playlistsViewInstance.unsubscribe();
         if (unsubscribeMusicPlaylists) unsubscribeMusicPlaylists();
@@ -545,9 +553,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
     }
     
     loader.style.display = 'none';
-    if (!currentUserId) {
-        setLanguage('es');
-    }
+    const activeLang = localStorage.getItem('preferredLang') || currentLang || 'es';
+    setLanguage(activeLang);
 
     // Inicializamos el router DESPUÉS de que la lógica de autenticación haya decidido qué mostrar.
     if (dashboardContainer.style.display !== 'none') initRouter();
@@ -598,8 +605,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
 
         loginForm.addEventListener('submit', (e) => { 
             e.preventDefault(); 
-            const email = (loginForm['login-email'].value || '').trim().toLowerCase();
-            const password = (loginForm['login-password'].value || '').trim();
+            const emailInput = document.getElementById('login-email') || loginForm['login-email'];
+            const passwordInput = document.getElementById('login-password') || loginForm['login-password'];
+            const email = (emailInput?.value || '').trim().toLowerCase();
+            const password = (passwordInput?.value || '').trim();
 
             if (!email || !password) {
                 showMessage(translations[currentLang].loginError, true);
@@ -612,8 +621,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
 
         registerForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const email = (registerForm['register-email'].value || '').trim().toLowerCase();
-            const pass = (registerForm['register-password'].value || '').trim();
+            const emailInput = document.getElementById('register-email') || registerForm['register-email'];
+            const passInput = document.getElementById('register-password') || registerForm['register-password'];
+            const email = (emailInput?.value || '').trim().toLowerCase();
+            const pass = (passInput?.value || '').trim();
 
             if (registerTerms && !registerTerms.checked) {
                 showMessage("Debes aceptar los Términos de Servicio y la Política de Privacidad.", true);
@@ -674,6 +685,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             if (window.innerWidth < 768) {
                 if (loginFormContainer) loginFormContainer.style.display = 'none';
                 if (registerFormContainer) registerFormContainer.style.display = 'block';
+            } else {
+                if (loginFormContainer) loginFormContainer.style.display = '';
+                if (registerFormContainer) registerFormContainer.style.display = '';
             }
             if (updateHash && window.location.hash !== '#register') {
                 history.replaceState(null, '', '#register');
@@ -688,6 +702,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             if (window.innerWidth < 768) {
                 if (registerFormContainer) registerFormContainer.style.display = 'none';
                 if (loginFormContainer) loginFormContainer.style.display = 'block';
+            } else {
+                if (loginFormContainer) loginFormContainer.style.display = '';
+                if (registerFormContainer) registerFormContainer.style.display = '';
             }
             if (updateHash && window.location.hash === '#register') {
                 history.replaceState(null, '', '#login');
@@ -736,6 +753,10 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             if (window.innerWidth >= 768) {
                 if (loginFormContainer) loginFormContainer.style.display = '';
                 if (registerFormContainer) registerFormContainer.style.display = '';
+            } else {
+                const isReg = authSliderCard && authSliderCard.classList.contains('right-panel-active');
+                if (loginFormContainer) loginFormContainer.style.display = isReg ? 'none' : 'block';
+                if (registerFormContainer) registerFormContainer.style.display = isReg ? 'block' : 'none';
             }
         });
 

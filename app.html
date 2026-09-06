@@ -39,6 +39,12 @@
 
     <div id="auth-container" style="display: none;" class="min-h-screen flex flex-col items-center justify-center p-4 relative z-10">
         
+        <!-- Botón para volver a la página principal (Landing) -->
+        <a href="landing/index.html" class="absolute top-5 left-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-900/80 border border-neutral-800 text-xs font-semibold text-neutral-300 hover:text-white hover:bg-neutral-800/90 hover:border-violet-500/40 transition-all backdrop-blur-md shadow-lg group z-20">
+            <svg class="w-4 h-4 text-violet-400 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            <span data-lang="backToHome">Volver al inicio</span>
+        </a>
+
         <!-- TARJETA DUAL DESLIZANTE (LOGIN ANIMATION V2) -->
         <div class="auth-slider-card" id="authSliderCard">
 
@@ -53,19 +59,19 @@
                     </div>
 
                     <h2 class="text-3xl font-black text-center text-white mb-1.5 tracking-tight" data-lang="loginTitle">Iniciar Sesión</h2>
-                    <p class="text-xs text-center text-neutral-400 mb-6 leading-relaxed">Ingresa tus credenciales para acceder a tus pantallas</p>
+                    <p class="text-xs text-center text-neutral-400 mb-6 leading-relaxed" data-lang="loginSubtitle">Ingresa tus credenciales para acceder a tus pantallas</p>
 
                     <!-- Formulario de Login -->
                     <form id="login-form" class="space-y-4">
                         <div class="relative">
-                            <input id="login-email" type="email" required class="w-full pl-4 pr-11 py-3 rounded-xl bg-neutral-900/80 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all shadow-inner" data-lang-placeholder="emailPlaceholder" placeholder="Correo electrónico">
+                            <input id="login-email" name="login-email" type="email" autocomplete="username" required class="w-full pl-4 pr-11 py-3 rounded-xl bg-neutral-900/80 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all shadow-inner" data-lang-placeholder="emailPlaceholder" placeholder="Correo electrónico">
                             <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 pointer-events-none">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" /></svg>
                             </span>
                         </div>
 
                         <div class="relative">
-                            <input id="login-password" type="password" required class="w-full pl-4 pr-11 py-3 rounded-xl bg-neutral-900/80 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all shadow-inner" data-lang-placeholder="passwordPlaceholder" placeholder="Contraseña">
+                            <input id="login-password" name="login-password" type="password" autocomplete="current-password" required class="w-full pl-4 pr-11 py-3 rounded-xl bg-neutral-900/80 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all shadow-inner" data-lang-placeholder="passwordPlaceholder" placeholder="Contraseña">
                             <button type="button" id="toggle-login-password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-white transition-colors focus:outline-none">
                                 <svg id="login-eye-show" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                 <svg id="login-eye-hide" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.04 10.04 0 013.122-.38c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m-2.28-2.28a3 3 0 01-4.243-4.243M3 3l18 18"></path></svg>
@@ -107,13 +113,13 @@
                     </div>
 
                     <h2 class="text-3xl font-black text-center text-white mb-1 tracking-tight" data-lang="registerTitle">Crear Cuenta</h2>
-                    <p class="text-xs text-center text-neutral-400 mb-3.5 leading-relaxed">Comienza a transmitir en tus pantallas hoy</p>
+                    <p class="text-xs text-center text-neutral-400 mb-3.5 leading-relaxed" data-lang="registerSubtitle">Comienza a transmitir en tus pantallas hoy</p>
 
                     <form id="register-form" class="space-y-3">
                         <!-- Email -->
                         <div>
                             <div class="relative">
-                                <input id="register-email" type="email" required class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-neutral-900/80 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all shadow-inner" data-lang-placeholder="emailPlaceholder" placeholder="Correo electrónico">
+                                <input id="register-email" name="register-email" type="email" autocomplete="email" required class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-neutral-900/80 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all shadow-inner" data-lang-placeholder="emailPlaceholder" placeholder="Correo electrónico">
                                 <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-500 pointer-events-none">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" /></svg>
                                 </span>
@@ -124,7 +130,7 @@
                         <!-- Password con ojo y lista de requisitos en grid -->
                         <div>
                             <div class="relative">
-                                <input id="register-password" type="password" required class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-neutral-900/80 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all shadow-inner" placeholder="Contraseña segura">
+                                <input id="register-password" name="register-password" type="password" autocomplete="new-password" required class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-neutral-900/80 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all shadow-inner" data-lang-placeholder="safePasswordPlaceholder" placeholder="Contraseña segura">
                                 <button type="button" id="toggle-register-password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-white transition-colors focus:outline-none">
                                     <svg id="eye-icon-show" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                                     <svg id="eye-icon-hide" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.04 10.04 0 013.122-.38c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m-2.28-2.28a3 3 0 01-4.243-4.243M3 3l18 18"></path></svg>
@@ -135,19 +141,19 @@
                             <div id="password-requirements" class="mt-2 p-2 bg-neutral-950/80 rounded-xl border border-neutral-800 text-[10px] space-y-1">
                                 <div class="grid grid-cols-2 gap-x-2 gap-y-1">
                                     <div id="req-length" class="flex items-center text-neutral-400 font-medium">
-                                        <span class="req-icon mr-1">⚪</span> Mín. 8 caracteres
+                                        <span class="req-icon mr-1">⚪</span> <span data-lang="reqLength">Mín. 8 caracteres</span>
                                     </div>
                                     <div id="req-uppercase" class="flex items-center text-neutral-400 font-medium">
-                                        <span class="req-icon mr-1">⚪</span> Una mayúscula
+                                        <span class="req-icon mr-1">⚪</span> <span data-lang="reqUpper">Una mayúscula</span>
                                     </div>
                                     <div id="req-lowercase" class="flex items-center text-neutral-400 font-medium">
-                                        <span class="req-icon mr-1">⚪</span> Una minúscula
+                                        <span class="req-icon mr-1">⚪</span> <span data-lang="reqLower">Una minúscula</span>
                                     </div>
                                     <div id="req-number" class="flex items-center text-neutral-400 font-medium">
-                                        <span class="req-icon mr-1">⚪</span> Un número
+                                        <span class="req-icon mr-1">⚪</span> <span data-lang="reqNumber">Un número</span>
                                     </div>
                                     <div id="req-symbol" class="col-span-2 flex items-center text-neutral-400 font-medium">
-                                        <span class="req-icon mr-1">⚪</span> Carácter especial (!@#$%^&*)
+                                        <span class="req-icon mr-1">⚪</span> <span data-lang="reqSymbol">Carácter especial (!@#$%^&*)</span>
                                     </div>
                                 </div>
                             </div>
@@ -197,24 +203,28 @@
                 <div class="auth-overlay">
                     <!-- Panel izquierdo del overlay: visible cuando estás en modo Registro -->
                     <div class="auth-overlay-panel overlay-left">
-                        <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-16 w-auto mb-6 filter drop-shadow-lg">
-                        <h2 class="text-3xl font-black text-white mb-2.5 tracking-tight">¡BIENVENIDO DE NUEVO!</h2>
-                        <p class="text-xs text-violet-100/85 mb-8 max-w-xs leading-relaxed">
+                        <a href="landing/index.html" class="inline-block mb-6 hover:opacity-90 transition-transform duration-300 hover:scale-105 cursor-pointer" title="Volver al inicio">
+                            <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-16 w-auto filter drop-shadow-lg">
+                        </a>
+                        <h2 class="text-3xl font-black text-white mb-2.5 tracking-tight" data-lang="overlayWelcomeTitle">¡BIENVENIDO DE NUEVO!</h2>
+                        <p class="text-xs text-violet-100/85 mb-8 max-w-xs leading-relaxed" data-lang="overlayWelcomeDesc">
                             Para mantenerte conectado con tus pantallas y listas de reproducción, inicia sesión con tus credenciales personales.
                         </p>
-                        <button type="button" id="overlay-btn-login" class="ghost-toggle-btn px-10 py-3 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300">
+                        <button type="button" id="overlay-btn-login" class="ghost-toggle-btn px-10 py-3 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300" data-lang="overlayLoginBtn">
                             Iniciar Sesión
                         </button>
                     </div>
 
                     <!-- Panel derecho del overlay: visible cuando estás en modo Login -->
                     <div class="auth-overlay-panel overlay-right">
-                        <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-16 w-auto mb-6 filter drop-shadow-lg">
-                        <h2 class="text-3xl font-black text-white mb-2.5 tracking-tight">¡HOLA, AMIGO!</h2>
-                        <p class="text-xs text-violet-100/85 mb-8 max-w-xs leading-relaxed">
+                        <a href="landing/index.html" class="inline-block mb-6 hover:opacity-90 transition-transform duration-300 hover:scale-105 cursor-pointer" title="Volver al inicio">
+                            <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-16 w-auto filter drop-shadow-lg">
+                        </a>
+                        <h2 class="text-3xl font-black text-white mb-2.5 tracking-tight" data-lang="overlayFriendTitle">¡HOLA, AMIGO!</h2>
+                        <p class="text-xs text-violet-100/85 mb-8 max-w-xs leading-relaxed" data-lang="overlayFriendDesc">
                             Ingresa tus datos y comienza tu experiencia de cartelería digital inteligente con NexusRePlay hoy mismo.
                         </p>
-                        <button type="button" id="overlay-btn-register" class="ghost-toggle-btn px-10 py-3 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300">
+                        <button type="button" id="overlay-btn-register" class="ghost-toggle-btn px-10 py-3 rounded-full font-bold text-xs tracking-widest uppercase transition-all duration-300" data-lang="overlayRegisterBtn">
                             Crear Cuenta
                         </button>
                     </div>
