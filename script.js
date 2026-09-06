@@ -418,23 +418,20 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         });
 
 
-        const googleSignInBtn = document.getElementById('google-signin-btn');
-    if (googleSignInBtn) {
-        googleSignInBtn.addEventListener('click', () => {
-            const provider = new GoogleAuthProvider();
-            
-            signInWithPopup(auth, provider)
-                .then((result) => {
-                    // El inicio de sesión fue exitoso.
-                    // La función onAuthStateChanged se encargará de llevarte al dashboard.
-                    console.log("Usuario autenticado con Google:", result.user);
-                }).catch((error) => {
-                    // Manejar errores, como cerrar la ventana emergente.
-                    console.error("Error con el popup de Google:", error);
-                    showMessage(translations[currentLang].googleSignInError || "Hubo un error al iniciar sesión con Google.", true);
-                });
+        const googleSignInBtns = document.querySelectorAll('#google-signin-btn, .google-auth-btn');
+        googleSignInBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const provider = new GoogleAuthProvider();
+                
+                signInWithPopup(auth, provider)
+                    .then((result) => {
+                        console.log("Usuario autenticado con Google:", result.user);
+                    }).catch((error) => {
+                        console.error("Error con el popup de Google:", error);
+                        showMessage(translations[currentLang].googleSignInError || "Hubo un error al iniciar sesión con Google.", true);
+                    });
+            });
         });
-    }
 
         // --- Authentication Logic ---
         onAuthStateChanged(auth, async (user) => {
@@ -505,6 +502,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         currentUserId = null;
         authContainer.style.display = 'flex';
         dashboardContainer.style.display = 'none';
+        const sliderCard = document.getElementById('authSliderCard');
+        if (sliderCard) sliderCard.classList.remove('right-panel-active');
         document.getElementById('login-form-container').style.display = 'block';
         if (unsubscribeMedia) unsubscribeMedia();
         if (playlistsViewInstance) playlistsViewInstance.unsubscribe();
@@ -630,20 +629,66 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             showMessage(translations[currentLang].registerError, true);
         });
 });
-        showRegisterLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            loginFormContainer.style.display = 'none'; // Usamos el nombre correcto
-            verifyContainer.style.display = 'none';
-            registerFormContainer.style.display = 'block'; // Usamos el nombre correcto
+        // --- Lógica de Alternancia entre Login y Registro (Dual Slider) ---
+        const authSliderCard = document.getElementById('authSliderCard');
+        const overlayBtnRegister = document.getElementById('overlay-btn-register');
+        const overlayBtnLogin = document.getElementById('overlay-btn-login');
+
+        function switchToRegister() {
+            if (authSliderCard) {
+                authSliderCard.classList.add('right-panel-active');
+            }
+            if (verifyContainer) verifyContainer.style.display = 'none';
             if (registerForm) registerForm.reset();
             if (registerSubmitBtn) registerSubmitBtn.disabled = true;
-        });
+            if (window.innerWidth < 768) {
+                if (loginFormContainer) loginFormContainer.style.display = 'none';
+                if (registerFormContainer) registerFormContainer.style.display = 'block';
+            }
+        }
 
-        showLoginLink.addEventListener('click', (e) => {
-            e.preventDefault();
-            registerFormContainer.style.display = 'none'; // Usamos el nombre correcto
-            verifyContainer.style.display = 'none';
-            loginFormContainer.style.display = 'block'; // Usamos el nombre correcto
+        function switchToLogin() {
+            if (authSliderCard) {
+                authSliderCard.classList.remove('right-panel-active');
+            }
+            if (verifyContainer) verifyContainer.style.display = 'none';
+            if (window.innerWidth < 768) {
+                if (registerFormContainer) registerFormContainer.style.display = 'none';
+                if (loginFormContainer) loginFormContainer.style.display = 'block';
+            }
+        }
+
+        if (showRegisterLink) {
+            showRegisterLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchToRegister();
+            });
+        }
+        if (overlayBtnRegister) {
+            overlayBtnRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchToRegister();
+            });
+        }
+
+        if (showLoginLink) {
+            showLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchToLogin();
+            });
+        }
+        if (overlayBtnLogin) {
+            overlayBtnLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchToLogin();
+            });
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                if (loginFormContainer) loginFormContainer.style.display = '';
+                if (registerFormContainer) registerFormContainer.style.display = '';
+            }
         });
 
         async function detectUserCurrency() {

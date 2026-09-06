@@ -410,3 +410,218 @@ input[type=number] {
 .animate-fadeIn {
     animation: fadeIn 0.3s ease-out;
 }
+
+/* ============================================================ */
+/* SLIDING OVERLAY AUTH CARD (Login Animation V2)              */
+/* ============================================================ */
+.auth-slider-card {
+    position: relative;
+    width: 100%;
+    max-width: 880px;
+    min-height: 600px;
+    background: rgba(18, 15, 28, 0.95);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 28px;
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    box-shadow: 0 0 50px -5px rgba(124, 58, 237, 0.28), 0 30px 70px -15px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    display: flex;
+}
+
+/* Paneles de Formulario */
+.auth-form-panel {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transition: all 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Sign In Panel (Login) - Lado izquierdo por defecto */
+.sign-in-panel {
+    left: 0;
+    z-index: 2;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Sign Up Panel (Registro) - Oculto tras el overlay por defecto */
+.sign-up-panel {
+    left: 0;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Transiciones al activar el panel derecho (Modo Registro) */
+.auth-slider-card.right-panel-active .sign-in-panel {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.auth-slider-card.right-panel-active .sign-up-panel {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    pointer-events: auto;
+}
+
+/* Contenedor del Overlay Deslizante */
+.auth-overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 10;
+}
+
+.auth-slider-card.right-panel-active .auth-overlay-container {
+    transform: translateX(-100%);
+}
+
+/* Fondo degradado del Overlay */
+.auth-overlay {
+    position: relative;
+    left: -100%;
+    height: 100%;
+    width: 200%;
+    background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 50%, #2e1065 100%);
+    transform: translateX(0);
+    transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.4);
+}
+
+.auth-slider-card.right-panel-active .auth-overlay {
+    transform: translateX(50%);
+}
+
+/* Paneles de texto dentro del Overlay */
+.auth-overlay-panel {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 50%;
+    padding: 0 40px;
+    text-align: center;
+    transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.overlay-left {
+    transform: translateX(-20%);
+}
+
+.auth-slider-card.right-panel-active .overlay-left {
+    transform: translateX(0);
+}
+
+.overlay-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+.auth-slider-card.right-panel-active .overlay-right {
+    transform: translateX(20%);
+}
+
+/* Corte diagonal estilizado en los bordes del overlay */
+.overlay-right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -20px;
+    width: 40px;
+    background: inherit;
+    transform: skewX(-7deg);
+    pointer-events: none;
+    filter: drop-shadow(-8px 0 15px rgba(0, 0, 0, 0.4));
+}
+
+.overlay-left::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -20px;
+    width: 40px;
+    background: inherit;
+    transform: skewX(7deg);
+    pointer-events: none;
+    filter: drop-shadow(8px 0 15px rgba(0, 0, 0, 0.4));
+}
+
+/* Botón fantasma del overlay */
+.ghost-toggle-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.ghost-toggle-btn:hover {
+    background: #ffffff;
+    color: #5b21b6;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    transform: scale(1.04);
+}
+
+/* Scrollbar personalizado para el panel de registro */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(124, 58, 237, 0.3);
+    border-radius: 10px;
+}
+
+/* Adaptabilidad en móviles y tablets verticales (<768px) */
+@media (max-width: 767.98px) {
+    .auth-slider-card {
+        max-width: 440px;
+        min-height: auto;
+        border-radius: 24px;
+        display: block;
+        position: relative;
+    }
+    .auth-overlay-container {
+        display: none !important;
+    }
+    .auth-form-panel {
+        position: relative;
+        width: 100%;
+        height: auto;
+        transform: none !important;
+        transition: opacity 0.35s ease;
+    }
+    .sign-in-panel {
+        display: block;
+    }
+    .sign-up-panel {
+        display: none;
+    }
+    .auth-slider-card.right-panel-active .sign-in-panel {
+        display: none;
+    }
+    .auth-slider-card.right-panel-active .sign-up-panel {
+        display: block;
+        opacity: 1;
+        pointer-events: auto;
+        transform: none !important;
+    }
+}

@@ -37,112 +37,198 @@
         <div class="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-violet-500"></div>
     </div>
 
-    <div id="auth-container" style="display: none;" class="min-h-screen flex items-center justify-center";">
-        <div class="w-full max-w-md p-8 space-y-6 bg-neutral-800 bg-opacity-70 rounded-xl shadow-lg form-container border border-violet-500/30">
-            <div class="flex justify-center mb-4">
-                <a href="landing/index.html">
-                    <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-22 w-auto">
-                </a>
-            </div>
-            <div id="login-form-container">
-                <h2 class="text-3xl font-bold text-center text-white" data-lang="loginTitle">Iniciar Sesión</h2>
-                <form id="login-form" class="mt-8 space-y-6">
-                    <input id="login-email" type="email" required class="w-full px-4 py-3 rounded-lg bg-neutral-700 border border-neutral-600 text-white focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="emailPlaceholder">
-                    <input id="login-password" type="password" required class="w-full px-4 py-3 rounded-lg bg-neutral-700 border border-neutral-600 text-white focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="passwordPlaceholder">
-                    <button type="submit" class="w-full py-3 px-4 text-white font-semibold rounded-lg bg-violet-600 hover:bg-violet-700 transition-all duration-300 transform hover:scale-105 shadow-lg" data-lang="loginButton">Entrar</button>
-                </form>
-                <p class="mt-6 text-center text-sm text-neutral-300"><span data-lang="noAccount">¿No tienes cuenta?</span> <a href="#" id="show-register" class="font-medium text-[#4b0082] hover:text-violet-300" data-lang="loginToRegisterLink">Regístrate</a></p>
-            </div>
-            <div id="register-form-container" class="hidden">
-                <h2 class="text-3xl font-bold text-center text-white" data-lang="registerTitle">Crear Cuenta</h2>
-                <form id="register-form" class="mt-8 space-y-5">
-                    <!-- Email -->
-                    <div>
-                        <input id="register-email" type="email" required class="w-full px-4 py-3 rounded-lg bg-neutral-700 border border-neutral-600 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 transition-colors" data-lang-placeholder="emailPlaceholder" placeholder="Correo Electrónico">
-                        <p id="err-register-email" class="text-xs text-red-400 mt-1.5 hidden font-medium">Ingresa un correo electrónico válido.</p>
-                    </div>
-
-                    <!-- Password con ojo y lista de requisitos -->
-                    <div>
-                        <div class="relative">
-                            <input id="register-password" type="password" required class="w-full pl-4 pr-12 py-3 rounded-lg bg-neutral-700 border border-neutral-600 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 transition-colors" placeholder="Contraseña de al menos 8 caracteres">
-                            <button type="button" id="toggle-register-password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-white transition-colors focus:outline-none">
-                                <svg id="eye-icon-show" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                                <svg id="eye-icon-hide" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.04 10.04 0 013.122-.38c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m-2.28-2.28a3 3 0 01-4.243-4.243M3 3l18 18"></path></svg>
-                            </button>
-                        </div>
-
-                        <!-- Lista Dinámica de Requisitos en Tiempo Real -->
-                        <div id="password-requirements" class="mt-3 p-3 bg-neutral-900/80 rounded-lg border border-neutral-700/60 text-xs space-y-1.5 shadow-inner">
-                            <p class="text-neutral-300 font-bold mb-1">Requisitos de contraseña segura:</p>
-                            <div id="req-length" class="flex items-center text-neutral-400 font-medium transition-all">
-                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Mínimo 8 caracteres
-                            </div>
-                            <div id="req-uppercase" class="flex items-center text-neutral-400 font-medium transition-all">
-                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Al menos una letra mayúscula (A-Z)
-                            </div>
-                            <div id="req-lowercase" class="flex items-center text-neutral-400 font-medium transition-all">
-                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Al menos una letra minúscula (a-z)
-                            </div>
-                            <div id="req-number" class="flex items-center text-neutral-400 font-medium transition-all">
-                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Al menos un número (0-9)
-                            </div>
-                            <div id="req-symbol" class="flex items-center text-neutral-400 font-medium transition-all">
-                                <span class="req-icon mr-2 text-neutral-500">⚪</span> Al menos un signo o carácter especial (!@#$%^&*)
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-start my-4">
-                        <div class="flex items-center h-5">
-                            <input id="register-terms" type="checkbox" required class="w-4 h-4 text-violet-600 border-neutral-600 rounded bg-neutral-700 focus:ring-violet-500 focus:ring-offset-neutral-800 cursor-pointer">
-                        </div>
-                        <div class="ml-3 text-sm">
-                            <label for="register-terms" class="text-neutral-300 cursor-pointer">
-                                <span data-lang="registerAcceptTerms">Acepto los</span>
-                                <a href="/terms.html" target="_blank" class="text-violet-400 hover:underline font-semibold" data-lang="termsOfServiceLink">Términos de Servicio</a>
-                                <span data-lang="registerAnd">y la</span>
-                                <a href="/privacy.html" target="_blank" class="text-violet-400 hover:underline font-semibold" data-lang="privacyPolicyLink">Política de Privacidad</a>
-                                <span data-lang="registerSuffix">de NexusRePlay.</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <button type="submit" id="register-submit-btn" disabled class="w-full py-3 px-4 text-white font-semibold rounded-lg bg-[#00FFF7] hover:bg-[#00B3AD] disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none disabled:transform-none transition-all duration-300 transform hover:scale-105 shadow-lg" data-lang="registerButton">Registrar</button>
-                </form>
-
-                <div class="my-4 flex items-center">
-                    <div class="flex-grow border-t border-neutral-600"></div>
-                    <span class="mx-4 text-neutral-400 text-sm" data-lang="or">o</span>
-                    <div class="flex-grow border-t border-neutral-600"></div>
-                </div>
+    <div id="auth-container" style="display: none;" class="min-h-screen flex flex-col items-center justify-center p-4 relative z-10">
         
-                        <button id="google-signin-btn" class="w-full py-3 px-4 flex justify-center items-center gap-3 text-white font-semibold rounded-lg bg-[#DB4437] hover:bg-[#C23327] transition-colors duration-300">
-                            <svg class="w-5 h-5" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.222,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l6.19,5.238C42.012,36.49,44,30.638,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path></svg>
-                            <span data-lang="googleSignIn">Iniciar sesión con Google</span>
-                        </button>
-                        
-                <p class="mt-6 text-center text-sm text-neutral-300"><span data-lang="hasAccount">¿Ya tienes cuenta?</span> <a href="#" id="show-login" class="font-medium text-[#00FFF7] hover:text-[#00B3AD]" data-lang="registerToLoginLink">Inicia sesión</a></p>
-            </div>
-            <div id="verify-email-container" class="hidden text-center">
-                <h2 class="text-3xl font-bold text-white" data-lang="verifyEmailTitle">Verifica tu Correo</h2>
-                <p class="mt-4 text-neutral-300" data-lang="verifyEmailMessage">Te hemos enviado un enlace de verificación. Por
-                    favor, revisa tu bandeja de entrada (y la carpeta de spam) para poder acceder.</p>
-            <button id="check-verification-button"
-                class="mt-6 w-full py-3 px-4 text-white font-semibold rounded-lg bg-emerald-500 hover:bg-emerald-600 transition-colors duration-300">Ya verifiqué mi cuenta</button>
-                <button id="logout-verification-button"
-                class="mt-4 w-full py-3 px-4 text-white font-semibold rounded-lg bg-neutral-700 hover:bg-neutral-600 transition-colors duration-300"
-                    data-lang="logoutButton">Cerrar Sesión</button>
-            </div>
-            <div id="message-box" class="mt-4 text-center p-3 rounded-lg text-white hidden"></div>
-            <div class="mt-6 pt-4 border-t border-neutral-600/50">
-                <div class="lang-selector flex justify-center items-center space-x-4">
-                    <img src="https://flagcdn.com/es.svg" width="30" alt="Español" data-lang-id="es" class="active">
-                    <img src="https://flagcdn.com/gb.svg" width="30" alt="English" data-lang-id="en">
-                    <img src="https://flagcdn.com/br.svg" width="30" alt="Português" data-lang-id="pt">
+        <!-- TARJETA DUAL DESLIZANTE (LOGIN ANIMATION V2) -->
+        <div class="auth-slider-card" id="authSliderCard">
+
+            <!-- 1. PANEL DE FORMULARIO: INICIAR SESIÓN (Sign In) -->
+            <div class="auth-form-panel sign-in-panel" id="login-panel">
+                <div id="login-form-container" class="w-full max-w-sm px-6 py-8 flex flex-col justify-center h-full">
+                    <!-- Logo NexusRePlay -->
+                    <div class="flex justify-center mb-5">
+                        <a href="landing/index.html">
+                            <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-16 w-auto hover:opacity-90 transition-opacity">
+                        </a>
+                    </div>
+
+                    <h2 class="text-2xl font-bold text-center text-white mb-1" data-lang="loginTitle">Iniciar Sesión</h2>
+                    <p class="text-xs text-center text-neutral-400 mb-6">Ingresa tus credenciales para acceder a tus pantallas</p>
+
+                    <!-- Formulario de Login -->
+                    <form id="login-form" class="space-y-4">
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-500 pointer-events-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" /></svg>
+                            </span>
+                            <input id="login-email" type="email" required class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all" data-lang-placeholder="emailPlaceholder" placeholder="Correo electrónico">
+                        </div>
+
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-500 pointer-events-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                            </span>
+                            <input id="login-password" type="password" required class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-all" data-lang-placeholder="passwordPlaceholder" placeholder="Contraseña">
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 px-4 text-white font-semibold text-sm rounded-xl bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 transition-all duration-300 transform active:scale-[0.98] shadow-lg shadow-violet-600/25" data-lang="loginButton">Entrar</button>
+                    </form>
+
+                    <!-- Divisor -->
+                    <div class="my-4 flex items-center">
+                        <div class="flex-grow border-t border-neutral-700/60"></div>
+                        <span class="mx-3 text-neutral-500 text-[11px] uppercase tracking-wider font-semibold" data-lang="or">o</span>
+                        <div class="flex-grow border-t border-neutral-700/60"></div>
+                    </div>
+
+                    <!-- Botón Google en Login -->
+                    <button id="google-signin-btn" type="button" class="google-auth-btn w-full py-2.5 px-4 flex justify-center items-center gap-3 text-white text-xs font-medium rounded-xl bg-neutral-800/80 hover:bg-neutral-700/80 border border-neutral-700/60 transition-all shadow-sm">
+                        <svg class="w-4 h-4" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.222,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l6.19,5.238C42.012,36.49,44,30.638,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path></svg>
+                        <span data-lang="googleSignIn">Continuar con Google</span>
+                    </button>
+
+                    <!-- Toggle para versión móvil -->
+                    <p class="mt-5 text-center text-xs text-neutral-400 md:hidden">
+                        <span data-lang="noAccount">¿No tienes cuenta?</span> 
+                        <button type="button" id="show-register" class="font-semibold text-violet-400 hover:text-violet-300 ml-1 underline underline-offset-2" data-lang="loginToRegisterLink">Regístrate</button>
+                    </p>
                 </div>
+            </div>
+
+            <!-- 2. PANEL DE FORMULARIO: CREAR CUENTA (Sign Up) -->
+            <div class="auth-form-panel sign-up-panel" id="register-panel">
+                <div id="register-form-container" class="w-full max-w-sm px-6 py-6 flex flex-col justify-center h-full overflow-y-auto custom-scrollbar">
+                    <h2 class="text-2xl font-bold text-center text-white mb-1" data-lang="registerTitle">Crear Cuenta</h2>
+                    <p class="text-xs text-center text-neutral-400 mb-4">Comienza a transmitir en tus pantallas hoy</p>
+
+                    <form id="register-form" class="space-y-3">
+                        <!-- Email -->
+                        <div>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-500 pointer-events-none">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" /></svg>
+                                </span>
+                                <input id="register-email" type="email" required class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-colors" data-lang-placeholder="emailPlaceholder" placeholder="Correo Electrónico">
+                            </div>
+                            <p id="err-register-email" class="text-xs text-red-400 mt-1 hidden font-medium">Ingresa un correo electrónico válido.</p>
+                        </div>
+
+                        <!-- Password con ojo y lista de requisitos -->
+                        <div>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-500 pointer-events-none">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                                </span>
+                                <input id="register-password" type="password" required class="w-full pl-10 pr-12 py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition-colors" placeholder="Contraseña de al menos 8 caracteres">
+                                <button type="button" id="toggle-register-password" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-neutral-400 hover:text-white transition-colors focus:outline-none">
+                                    <svg id="eye-icon-show" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                    <svg id="eye-icon-hide" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.04 10.04 0 013.122-.38c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 01-4.132 5.411m-2.28-2.28a3 3 0 01-4.243-4.243M3 3l18 18"></path></svg>
+                                </button>
+                            </div>
+
+                            <!-- Lista Dinámica de Requisitos en Tiempo Real -->
+                            <div id="password-requirements" class="mt-2 p-2.5 bg-neutral-950/80 rounded-xl border border-neutral-800 text-[11px] space-y-1">
+                                <p class="text-neutral-400 font-semibold mb-0.5">Requisitos de seguridad:</p>
+                                <div id="req-length" class="flex items-center text-neutral-500 font-medium">
+                                    <span class="req-icon mr-1.5">⚪</span> Mínimo 8 caracteres
+                                </div>
+                                <div id="req-uppercase" class="flex items-center text-neutral-500 font-medium">
+                                    <span class="req-icon mr-1.5">⚪</span> Al menos una mayúscula (A-Z)
+                                </div>
+                                <div id="req-lowercase" class="flex items-center text-neutral-500 font-medium">
+                                    <span class="req-icon mr-1.5">⚪</span> Al menos una minúscula (a-z)
+                                </div>
+                                <div id="req-number" class="flex items-center text-neutral-500 font-medium">
+                                    <span class="req-icon mr-1.5">⚪</span> Al menos un número (0-9)
+                                </div>
+                                <div id="req-symbol" class="flex items-center text-neutral-500 font-medium">
+                                    <span class="req-icon mr-1.5">⚪</span> Al menos un carácter especial (!@#$%^&*)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Términos y Condiciones -->
+                        <div class="flex items-start">
+                            <div class="flex items-center h-5">
+                                <input id="register-terms" type="checkbox" required class="w-4 h-4 text-violet-600 border-neutral-700 rounded bg-neutral-900 focus:ring-violet-500 focus:ring-offset-neutral-900 cursor-pointer">
+                            </div>
+                            <div class="ml-2.5 text-[11px]">
+                                <label for="register-terms" class="text-neutral-400 cursor-pointer leading-tight">
+                                    <span data-lang="registerAcceptTerms">Acepto los</span>
+                                    <a href="/terms.html" target="_blank" class="text-violet-400 hover:underline font-semibold" data-lang="termsOfServiceLink">Términos de Servicio</a>
+                                    <span data-lang="registerAnd">y la</span>
+                                    <a href="/privacy.html" target="_blank" class="text-violet-400 hover:underline font-semibold" data-lang="privacyPolicyLink">Política de Privacidad</a>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="register-submit-btn" disabled class="w-full py-2.5 px-4 text-slate-900 font-bold text-xs rounded-xl bg-gradient-to-r from-[#00FFF7] to-[#00d2cb] hover:from-[#00e6de] hover:to-[#00b3ad] disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 shadow-lg shadow-cyan-500/20" data-lang="registerButton">Registrar</button>
+                    </form>
+
+                    <!-- Toggle para versión móvil -->
+                    <p class="mt-4 text-center text-xs text-neutral-400 md:hidden">
+                        <span data-lang="hasAccount">¿Ya tienes cuenta?</span> 
+                        <button type="button" id="show-login" class="font-semibold text-[#00FFF7] hover:underline ml-1" data-lang="registerToLoginLink">Inicia sesión</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. PANEL SUPERPUESTO DESLIZANTE (SLIDING OVERLAY) -->
+            <div class="auth-overlay-container" id="authOverlayContainer">
+                <div class="auth-overlay">
+                    <!-- Panel izquierdo del overlay: visible cuando estás en modo Registro -->
+                    <div class="auth-overlay-panel overlay-left">
+                        <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-14 w-auto mb-4 drop-shadow">
+                        <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">¡BIENVENIDO DE NUEVO!</h2>
+                        <p class="text-xs text-violet-200/80 mb-7 max-w-xs leading-relaxed">
+                            Para mantenerte conectado con tus pantallas y playlists, ingresa con tus credenciales personales.
+                        </p>
+                        <button type="button" id="overlay-btn-login" class="ghost-toggle-btn px-8 py-2.5 rounded-full font-semibold text-xs tracking-wider uppercase transition-all duration-300">
+                            Iniciar Sesión
+                        </button>
+                    </div>
+
+                    <!-- Panel derecho del overlay: visible cuando estás en modo Login -->
+                    <div class="auth-overlay-panel overlay-right">
+                        <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-14 w-auto mb-4 drop-shadow">
+                        <h2 class="text-3xl font-extrabold text-white mb-2 tracking-tight">¡HOLA, AMIGO!</h2>
+                        <p class="text-xs text-violet-200/80 mb-7 max-w-xs leading-relaxed">
+                            Ingresa tus datos y comienza tu experiencia de cartelería digital inteligente con NexusRePlay.
+                        </p>
+                        <button type="button" id="overlay-btn-register" class="ghost-toggle-btn px-8 py-2.5 rounded-full font-semibold text-xs tracking-wider uppercase transition-all duration-300">
+                            Crear Cuenta
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. PANTALLA DE VERIFICACIÓN DE CORREO -->
+            <div id="verify-email-container" class="hidden absolute inset-0 bg-neutral-950/95 backdrop-blur-xl z-50 flex flex-col items-center justify-center p-8 text-center rounded-3xl">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2" data-lang="verifyEmailTitle">Verifica tu Correo</h2>
+                <p class="text-xs text-neutral-300 max-w-sm mb-6" data-lang="verifyEmailMessage">Te hemos enviado un enlace de verificación. Por favor, revisa tu bandeja de entrada (y la carpeta de spam) para poder acceder.</p>
+                <div class="flex flex-col sm:flex-row gap-3 w-full max-w-xs">
+                    <button id="check-verification-button" class="w-full py-2.5 px-4 text-white font-semibold text-xs rounded-xl bg-emerald-600 hover:bg-emerald-500 transition-all shadow-lg shadow-emerald-600/25">Ya verifiqué mi cuenta</button>
+                    <button id="logout-verification-button" class="w-full py-2.5 px-4 text-neutral-300 font-semibold text-xs rounded-xl bg-neutral-800 hover:bg-neutral-700 transition-all" data-lang="logoutButton">Cerrar Sesión</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Mensajes flotantes de error/éxito -->
+        <div id="message-box" class="mt-4 text-center p-3 rounded-xl text-white text-xs max-w-md w-full hidden shadow-lg"></div>
+
+        <!-- Selector de idioma en el pie -->
+        <div class="mt-4 flex items-center justify-center">
+            <div class="lang-selector flex justify-center items-center space-x-3 px-3 py-1.5 rounded-full bg-neutral-900/80 border border-neutral-800 backdrop-blur-md">
+                <img src="https://flagcdn.com/es.svg" width="22" height="16" alt="Español" data-lang-id="es" class="cursor-pointer hover:opacity-100 transition-opacity active">
+                <img src="https://flagcdn.com/gb.svg" width="22" height="16" alt="English" data-lang-id="en" class="cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
+                <img src="https://flagcdn.com/br.svg" width="22" height="16" alt="Português" data-lang-id="pt" class="cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
             </div>
         </div>
+
     </div>
 
     <!-- =============================================== -->
