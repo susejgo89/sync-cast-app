@@ -481,7 +481,58 @@
             </aside>
             <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden lg:hidden z-20"></div>
 
-            <main class="flex-1 p-6 lg:p-10 overflow-y-auto">
+            <main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto pb-28 lg:pb-12">
+                <!-- DOCK FLOTANTE DE CONTROL CENTRALIZADO (ESTILO MENISCUS) -->
+                <div class="sticky top-2 z-20 hidden md:flex justify-center mb-6 pointer-events-none">
+                    <div class="pointer-events-auto app-meniscus-dock-wrapper mx-auto">
+                        <div class="app-meniscus-dock" id="appMeniscusDock">
+                            <svg class="app-meniscus-svg" id="appMeniscusSvg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="appMeniscusStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.8" />
+                                        <stop offset="50%" stop-color="#00fff7" stop-opacity="0.9" />
+                                        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.8" />
+                                    </linearGradient>
+                                    <linearGradient id="appMeniscusBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#18181b" stop-opacity="0.95" />
+                                        <stop offset="100%" stop-color="#09090b" stop-opacity="0.95" />
+                                    </linearGradient>
+                                </defs>
+                                <path id="appMeniscusPath" fill="url(#appMeniscusBgGrad)" stroke="url(#appMeniscusStrokeGrad)" stroke-width="1.2" />
+                            </svg>
+                            <div class="app-meniscus-pill" id="appMeniscusPill">
+                                <div class="app-meniscus-pill-inner"></div>
+                            </div>
+                            <nav class="flex items-center gap-1 relative z-10" aria-label="Menú de control principal">
+                                <a href="/dashboard" data-route="/dashboard" class="dock-nav-link active">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                                    <span data-lang="navDashboard">Dashboard</span>
+                                </a>
+                                <a href="/screens" data-route="/screens" class="dock-nav-link">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                    <span data-lang="navScreens">Pantallas</span>
+                                </a>
+                                <a href="/playlists" data-route="/playlists" class="dock-nav-link">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                    <span data-lang="navPlaylists">Playlists</span>
+                                </a>
+                                <a href="/media" data-route="/media" class="dock-nav-link">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                    <span data-lang="navMedia">Medios</span>
+                                </a>
+                                <a href="/groups" data-route="/groups" class="dock-nav-link">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                    <span data-lang="navScheduleGroups">Horarios & Grupos</span>
+                                </a>
+                                <a href="/account" data-route="/account" class="dock-nav-link">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                    <span data-lang="navAccount">Ajustes</span>
+                                </a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="dashboard-section" class="page-section">
                     <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-8" data-lang="dashboardTitle">Dashboard</h2>
                     
@@ -1033,6 +1084,30 @@
                     </div>
                 </div>
             </main>
+
+            <!-- BARRA DE NAVEGACIÓN FLOTANTE INFERIOR (MÓVILES / TABLETS) -->
+            <nav id="bottom-nav-bar" class="floating-bottom-nav lg:hidden" aria-label="Navegación rápida móvil">
+                <a href="/screens" data-route="/screens" class="bottom-nav-tab">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <span data-lang="navScreens">Pantallas</span>
+                </a>
+                <a href="/playlists" data-route="/playlists" class="bottom-nav-tab">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span data-lang="navPlaylists">Playlists</span>
+                </a>
+                <a href="/groups" data-route="/groups" class="bottom-nav-tab">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span data-lang="navSchedule">Horarios</span>
+                </a>
+                <a href="/dashboard" data-route="/dashboard" class="bottom-nav-tab active">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    <span data-lang="navDashboard">Métricas</span>
+                </a>
+                <a href="/account" data-route="/account" class="bottom-nav-tab">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span data-lang="navConfig">Ajustes</span>
+                </a>
+            </nav>
         </div>
 
     <div id="confirm-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">

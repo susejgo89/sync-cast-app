@@ -603,3 +603,192 @@ input[type=number] {
         transform: none !important;
     }
 }
+
+/* ============================================================ */
+/* APP MENISCUS LIQUID NAVIGATION DOCK (Dashboard Desktop/Tablet) */
+/* ============================================================ */
+.app-meniscus-dock-wrapper {
+    position: relative;
+    padding-top: 12px;
+    padding-bottom: 2px;
+    display: inline-block;
+}
+
+.app-meniscus-dock {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 6px;
+    border-radius: 26px;
+}
+
+.app-meniscus-svg {
+    position: absolute;
+    top: -12px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 12px);
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+}
+
+.app-meniscus-pill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 2;
+    will-change: transform, width;
+    padding: 2px 3px;
+}
+
+.app-meniscus-pill-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.40), rgba(0, 255, 247, 0.25));
+    border: 1px solid rgba(0, 255, 247, 0.50);
+    box-shadow: 0 0 16px rgba(0, 255, 247, 0.35), inset 0 0 10px rgba(168, 85, 247, 0.30);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    position: relative;
+}
+
+/* Micro-bead o perla luminosa superior estilo Meniscus */
+.app-meniscus-pill-inner::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00fff7;
+    box-shadow: 0 0 8px #00fff7, 0 0 14px #00fff7;
+}
+
+.app-meniscus-dock .dock-nav-link {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.75);
+    padding: 0.45rem 0.85rem;
+    margin: 0;
+    border-radius: 18px;
+    transition: color 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.app-meniscus-dock .dock-nav-link:hover {
+    color: #ffffff !important;
+}
+
+.app-meniscus-dock .dock-nav-link.active {
+    color: #ffffff !important;
+    font-weight: 600;
+    text-shadow: 0 0 10px rgba(0, 255, 247, 0.6);
+}
+
+.app-meniscus-dock .dock-nav-link svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.app-meniscus-dock .dock-nav-link:hover svg {
+    transform: translateY(-1px);
+    color: #00fff7;
+}
+
+.app-meniscus-dock .dock-nav-link.active svg {
+    color: #00fff7;
+}
+
+/* ============================================================ */
+/* FLOATING BOTTOM NAVIGATION BAR (Mobile & Tablet < lg)        */
+/* ============================================================ */
+.floating-bottom-nav {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    width: calc(100% - 1.5rem);
+    max-width: 440px;
+    background: rgba(23, 23, 23, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.75), 0 0 25px rgba(124, 58, 237, 0.25);
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 8px;
+    border-radius: 16px;
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+    font-size: 0.68rem;
+    font-weight: 500;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 56px;
+    user-select: none;
+    cursor: pointer;
+}
+
+.bottom-nav-tab svg {
+    width: 20px;
+    height: 20px;
+    margin-bottom: 2px;
+    transition: all 0.25s ease;
+}
+
+.bottom-nav-tab:hover {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.bottom-nav-tab.active {
+    color: #ffffff;
+    font-weight: 700;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(0, 255, 247, 0.20));
+    border: 1px solid rgba(0, 255, 247, 0.35);
+    box-shadow: 0 0 12px rgba(0, 255, 247, 0.25);
+}
+
+.bottom-nav-tab.active svg {
+    transform: translateY(-2px) scale(1.1);
+    color: #00fff7;
+    filter: drop-shadow(0 0 6px rgba(0, 255, 247, 0.6));
+}
+
+/* Indicador de punto resplandeciente en la pestaña activa */
+.bottom-nav-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #00fff7;
+    box-shadow: 0 0 6px #00fff7;
+}

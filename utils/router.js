@@ -1,13 +1,15 @@
-// c:\Users\PC\Desktop\sync-cast-app\utils\router.js
-
-const pageSections = document.querySelectorAll('.page-section');
-const navLinks = document.querySelectorAll('.nav-link');
+import { syncAppMeniscus } from '../components/appMeniscus.js';
 
 /**
  * Muestra la sección de la página correspondiente a la ruta y actualiza el estado de los enlaces.
  * @param {string} path - La ruta de la URL (ej. '/dashboard').
  */
 export function showPage(path) {
+    const pageSections = document.querySelectorAll('.page-section');
+    const sidebarNavLinks = document.querySelectorAll('#sidebar .nav-link');
+    const dockNavLinks = document.querySelectorAll('.dock-nav-link');
+    const bottomNavTabs = document.querySelectorAll('.bottom-nav-tab');
+
     // Limpiamos el prefijo /app/ para obtener el ID de la sección
     const cleanPath = path.startsWith('/app') ? path.substring(4) : path;
 
@@ -15,29 +17,49 @@ export function showPage(path) {
     const targetId = cleanPath === '/' || cleanPath === '' ? 'dashboard' : cleanPath.substring(1);
     
     pageSections.forEach(s => s.classList.add('hidden'));
-    navLinks.forEach(l => l.classList.remove('bg-neutral-700', 'text-white'));
+    sidebarNavLinks.forEach(l => l.classList.remove('bg-neutral-700', 'text-white'));
+    dockNavLinks.forEach(l => l.classList.remove('active'));
+    bottomNavTabs.forEach(t => t.classList.remove('active'));
 
     const targetSection = document.getElementById(`${targetId}-section`);
-    const targetLink = document.querySelector(`.nav-link[data-route="/${targetId}"]`);
+    const activeSidebarLink = document.querySelector(`#sidebar .nav-link[data-route="/${targetId}"]`);
+    const activeDockLink = document.querySelector(`.dock-nav-link[data-route="/${targetId}"]`);
+    const activeBottomTab = document.querySelector(`.bottom-nav-tab[data-route="/${targetId}"]`);
 
     if (targetSection) {
         targetSection.classList.remove('hidden');
     } else {
         // Si no se encuentra la sección, muestra el dashboard por defecto
-        document.getElementById('dashboard-section').classList.remove('hidden');
+        const defaultDashboard = document.getElementById('dashboard-section');
+        if (defaultDashboard) defaultDashboard.classList.remove('hidden');
     }
 
-    if (targetLink) {
-        targetLink.classList.add('bg-neutral-700', 'text-white');
-        document.title = `${targetLink.querySelector('span').textContent} - NexusPlay`;
+    // Actualizar enlaces activos
+    if (activeSidebarLink) {
+        activeSidebarLink.classList.add('bg-neutral-700', 'text-white');
+        const spanText = activeSidebarLink.querySelector('span');
+        if (spanText) document.title = `${spanText.textContent} - NexusRePlay`;
     } else {
-        // Activa el enlace del dashboard por defecto
-        const dashboardLink = document.querySelector('.nav-link[data-route="/dashboard"]');
-        if (dashboardLink) {
-            dashboardLink.classList.add('bg-neutral-700', 'text-white');
-            document.title = `${dashboardLink.querySelector('span').textContent} - NexusPlay`;
-        }
+        const defaultSidebarLink = document.querySelector('#sidebar .nav-link[data-route="/dashboard"]');
+        if (defaultSidebarLink) defaultSidebarLink.classList.add('bg-neutral-700', 'text-white');
     }
+
+    if (activeDockLink) {
+        activeDockLink.classList.add('active');
+    } else {
+        const defaultDockLink = document.querySelector('.dock-nav-link[data-route="/dashboard"]');
+        if (defaultDockLink) defaultDockLink.classList.add('active');
+    }
+
+    if (activeBottomTab) {
+        activeBottomTab.classList.add('active');
+    } else {
+        const defaultBottomTab = document.querySelector('.bottom-nav-tab[data-route="/dashboard"]');
+        if (defaultBottomTab) defaultBottomTab.classList.add('active');
+    }
+
+    // Sincronizar el menisco líquido del dock
+    syncAppMeniscus();
 }
 
 /**
@@ -46,10 +68,9 @@ export function showPage(path) {
  * @param {string} sectionId - El ID de la sección a mostrar (ej. 'complete-profile-section').
  */
 export function showMandatoryPage(sectionId) {
-    // Oculta todas las secciones de la página
+    const pageSections = document.querySelectorAll('.page-section');
     pageSections.forEach(s => s.classList.add('hidden'));
 
-    // Muestra solo la sección obligatoria
     const targetSection = document.getElementById(sectionId);
     if (targetSection) {
         targetSection.classList.remove('hidden');
@@ -61,7 +82,6 @@ export function showMandatoryPage(sectionId) {
  * @param {string} path - La ruta a la que se quiere navegar.
  */
 export function navigate(path) {
-    // Usamos la ruta original (ej. /dashboard) para que coincida con las reglas de Firebase
     history.pushState({}, '', path);
     showPage(path);
 }
@@ -70,13 +90,21 @@ export function navigate(path) {
  * Inicializa el enrutador.
  */
 export function initRouter() {
-    // 1. Maneja los clics en los enlaces de navegación
+    // 1. Maneja los clics en cualquier enlace con [data-route]
     document.body.addEventListener('click', e => {
-        const link = e.target.closest('.nav-link, .dashboard-link');
+        const link = e.target.closest('.nav-link, .dashboard-link, .dock-nav-link, .bottom-nav-tab');
         if (link && link.matches('[data-route]')) {
             e.preventDefault();
             const path = link.dataset.route;
             navigate(path);
+
+            // Cerrar sidebar móvil si está abierto
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (sidebar && !sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                sidebar.classList.add('-translate-x-full');
+                if (overlay) overlay.classList.add('hidden');
+            }
         }
     });
 
