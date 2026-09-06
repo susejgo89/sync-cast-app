@@ -105,9 +105,9 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
         const headerHtml = `
             <div class="p-5 border-b border-white/10 bg-white/[0.03] relative">
                 <div class="flex justify-between items-start">
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-3.5">
                         <div class="relative">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-violet-900/40">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-600 flex items-center justify-center text-white shadow-lg shadow-violet-950/50 border border-white/20">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                             </div>
                             <div class="absolute -bottom-1 -right-1 w-4 h-4 border-2 border-neutral-900 rounded-full ${isOnline ? 'bg-emerald-400 shadow-sm shadow-emerald-500' : 'bg-red-500 shadow-sm shadow-red-500'}" title="${isOnline ? 'Online' : 'Offline'}"></div>
@@ -116,11 +116,11 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                             <h4 class="text-lg font-bold text-white leading-tight">${screen.name}</h4>
                             <div class="flex items-center gap-2 mt-1">
                                 <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">${translations[currentLang].code}:</span>
-                                <span class="font-mono text-xs bg-neutral-950/80 text-violet-300 px-2 py-0.5 rounded border border-white/10">${screen.isPaired ? `✅ ${translations[currentLang].paired || 'Enlazada'}` : screen.pairingCode}</span>
+                                <span class="font-mono text-xs bg-neutral-950/80 text-violet-300 px-2 py-0.5 rounded-full border border-white/10 shadow-inner">${screen.isPaired ? `✅ ${translations[currentLang].paired || 'Enlazada'}` : screen.pairingCode}</span>
                             </div>
                         </div>
                     </div>
-                    <button data-screen-id="${screen.id}" class="delete-screen-btn text-neutral-400 hover:text-red-400 transition-colors p-1.5 rounded-lg hover:bg-red-500/10">
+                    <button data-screen-id="${screen.id}" class="delete-screen-btn text-neutral-400 hover:text-red-400 transition-colors p-2 rounded-xl hover:bg-red-500/10">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </button>
                 </div>
@@ -136,14 +136,14 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                 </h5>
                 
                 <!-- Music Playlist -->
-                <div class="bg-neutral-900/60 rounded-xl p-3.5 border border-white/10 shadow-sm">
-                    <div class="flex justify-between items-center mb-2.5">
+                <div class="bg-neutral-900/70 rounded-2xl p-4 border border-white/10 shadow-inner">
+                    <div class="flex justify-between items-center mb-3">
                         <label class="text-sm font-semibold text-neutral-200 flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-pink-400 shadow-sm shadow-pink-400"></span> ${translations[currentLang].musicPlaylist}
                         </label>
-                        <div class="flex bg-neutral-950/70 rounded-lg p-0.5 border border-white/10">
-                            <button class="px-2 py-0.5 text-[10px] font-medium rounded-md ${!isMusicAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn" data-mode="simple" data-type="music" data-screen-id="${screen.id}">${translations[currentLang].simpleMode}</button>
-                            <button class="px-2 py-0.5 text-[10px] font-medium rounded-md ${isMusicAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn" data-mode="advanced" data-type="music" data-screen-id="${screen.id}">${translations[currentLang].advancedMode}</button>
+                        <div class="flex bg-neutral-950/80 rounded-full p-0.5 border border-white/10">
+                            <button class="px-2.5 py-1 text-[11px] font-semibold rounded-full ${!isMusicAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn transition-all" data-mode="simple" data-type="music" data-screen-id="${screen.id}">${translations[currentLang].simpleMode}</button>
+                            <button class="px-2.5 py-1 text-[11px] font-semibold rounded-full ${isMusicAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn transition-all" data-mode="advanced" data-type="music" data-screen-id="${screen.id}">${translations[currentLang].advancedMode}</button>
                         </div>
                     </div>
 
@@ -154,22 +154,22 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                         </select>
                     </div>
                     <div class="advanced-schedule-container ${!isMusicAdvanced ? 'hidden' : ''}" data-type="music">
-                        <div class="schedule-summary-list space-y-1.5 mb-2 max-h-24 overflow-y-auto text-xs">
+                        <div class="schedule-summary-list space-y-1.5 mb-2.5 max-h-24 overflow-y-auto text-xs">
                              ${generateScheduleSummary(screen.musicScheduleRules, 'music', musicPlaylists, currentLang)}
                         </div>
-                        <button data-screen-id="${screen.id}" data-type="music" class="manage-schedule-btn w-full py-2 text-xs font-semibold text-cyan-400 bg-cyan-950/30 hover:bg-cyan-900/40 rounded-lg border border-cyan-500/20 transition-all">${translations[currentLang].manageSchedule}</button>
+                        <button data-screen-id="${screen.id}" data-type="music" class="manage-schedule-btn btn-secondary w-full py-2 text-xs font-semibold !rounded-full shadow-sm">${translations[currentLang].manageSchedule}</button>
                     </div>
                 </div>
 
                 <!-- Visual Playlist -->
-                <div class="bg-neutral-900/60 rounded-xl p-3.5 border border-white/10 shadow-sm">
-                    <div class="flex justify-between items-center mb-2.5">
+                <div class="bg-neutral-900/70 rounded-2xl p-4 border border-white/10 shadow-inner">
+                    <div class="flex justify-between items-center mb-3">
                         <label class="text-sm font-semibold text-neutral-200 flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400"></span> ${translations[currentLang].visualPlaylist}
                         </label>
-                        <div class="flex bg-neutral-950/70 rounded-lg p-0.5 border border-white/10">
-                            <button class="px-2 py-0.5 text-[10px] font-medium rounded-md ${!isVisualAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn" data-mode="simple" data-type="visual" data-screen-id="${screen.id}">${translations[currentLang].simpleMode}</button>
-                            <button class="px-2 py-0.5 text-[10px] font-medium rounded-md ${isVisualAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn" data-mode="advanced" data-type="visual" data-screen-id="${screen.id}">${translations[currentLang].advancedMode}</button>
+                        <div class="flex bg-neutral-950/80 rounded-full p-0.5 border border-white/10">
+                            <button class="px-2.5 py-1 text-[11px] font-semibold rounded-full ${!isVisualAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn transition-all" data-mode="simple" data-type="visual" data-screen-id="${screen.id}">${translations[currentLang].simpleMode}</button>
+                            <button class="px-2.5 py-1 text-[11px] font-semibold rounded-full ${isVisualAdvanced ? 'bg-violet-600 shadow text-white' : 'text-neutral-400 hover:text-neutral-200'} scheduling-mode-btn transition-all" data-mode="advanced" data-type="visual" data-screen-id="${screen.id}">${translations[currentLang].advancedMode}</button>
                         </div>
                     </div>
                     
@@ -180,10 +180,10 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                         </select>
                     </div>
                     <div class="advanced-schedule-container ${!isVisualAdvanced ? 'hidden' : ''}" data-type="visual">
-                        <div class="schedule-summary-list space-y-1.5 mb-2 max-h-24 overflow-y-auto text-xs">
+                        <div class="schedule-summary-list space-y-1.5 mb-2.5 max-h-24 overflow-y-auto text-xs">
                             ${generateScheduleSummary(screen.visualScheduleRules, 'visual', visualPlaylists, currentLang)}
                         </div>
-                        <button data-screen-id="${screen.id}" data-type="visual" class="manage-schedule-btn w-full py-2 text-xs font-semibold text-cyan-400 bg-cyan-950/30 hover:bg-cyan-900/40 rounded-lg border border-cyan-500/20 transition-all">${translations[currentLang].manageSchedule}</button>
+                        <button data-screen-id="${screen.id}" data-type="visual" class="manage-schedule-btn btn-secondary w-full py-2 text-xs font-semibold !rounded-full shadow-sm">${translations[currentLang].manageSchedule}</button>
                     </div>
                 </div>
             </div>

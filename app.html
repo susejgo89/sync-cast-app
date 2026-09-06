@@ -560,23 +560,46 @@
                         </div>
 
                         <!-- Card: Accesos Rápidos -->
-                        <div class="card card-glass p-6 flex flex-col justify-center space-y-2.5 border border-white/10">
-                            <h3 class="font-bold text-neutral-400 text-xs uppercase tracking-wider mb-1" data-lang="dashboardQuickActions">Accesos Rápidos</h3>
-                            <button id="quick-add-screen" class="w-full flex items-center justify-center px-4 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-xl shadow-lg shadow-violet-950/50 transform hover:-translate-y-0.5 transition-all font-semibold">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                                <span data-lang="addScreen">Añadir Pantalla</span>
+                        <div class="card card-glass p-6 flex flex-col justify-center space-y-3 border border-white/10">
+                            <h3 class="font-bold text-neutral-400 text-xs uppercase tracking-wider mb-0.5 flex items-center gap-2" data-lang="dashboardQuickActions">
+                                <span class="w-2 h-2 rounded-full bg-violet-400 shadow-[0_0_8px_#8b5cf6]"></span>
+                                Accesos Rápidos
+                            </h3>
+                            <button id="quick-add-screen" class="w-full flex items-center justify-between px-4 py-3 bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-2xl shadow-lg shadow-violet-950/60 border border-violet-400/40 transform hover:-translate-y-0.5 transition-all font-semibold group">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-xl bg-white/15 text-white shadow-inner group-hover:scale-110 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                    </div>
+                                    <span class="text-sm" data-lang="addScreen">Añadir Pantalla</span>
+                                </div>
+                                <span class="text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all text-sm font-bold">→</span>
                             </button>
-                            <button id="quick-add-playlist" class="w-full flex items-center justify-center px-4 py-2.5 bg-white/[0.05] border border-white/10 text-white rounded-xl hover:bg-white/[0.1] hover:border-violet-500/40 transition-all font-medium">
-                                <svg class="w-5 h-5 mr-2 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                <span data-lang="createPlaylist">Crear Playlist</span>
+                            <button id="quick-add-playlist" class="w-full flex items-center justify-between px-4 py-3 bg-white/[0.04] border border-white/10 hover:border-violet-500/50 hover:bg-white/[0.08] text-white rounded-2xl shadow-md transform hover:-translate-y-0.5 transition-all font-semibold group">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/30 group-hover:scale-110 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                    </div>
+                                    <span class="text-sm" data-lang="createPlaylist">Crear Playlist</span>
+                                </div>
+                                <span class="text-white/40 group-hover:text-violet-400 group-hover:translate-x-1 transition-all text-sm font-bold">→</span>
                             </button>
-                             <label for="file-upload" class="w-full flex items-center justify-center px-4 py-2.5 bg-white/[0.05] border border-white/10 text-white rounded-xl hover:bg-white/[0.1] hover:border-violet-500/40 transition-all cursor-pointer font-medium">
-                                <svg class="w-5 h-5 mr-2 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                                <span data-lang="uploadFile">Subir Archivo</span>
+                            <label for="file-upload" class="w-full flex items-center justify-between px-4 py-3 bg-white/[0.04] border border-white/10 hover:border-cyan-500/50 hover:bg-white/[0.08] text-white rounded-2xl shadow-md transform hover:-translate-y-0.5 transition-all cursor-pointer font-semibold group">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 group-hover:scale-110 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                    </div>
+                                    <span class="text-sm" data-lang="uploadFile">Subir Archivo</span>
+                                </div>
+                                <span class="text-white/40 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all text-sm font-bold">↑</span>
                             </label>
-                            <a href="assets/app-release.apk" download class="w-full flex items-center justify-center px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl shadow-lg shadow-emerald-950/50 transform hover:-translate-y-0.5 transition-all font-bold">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                                <span data-lang="downloadApk">Descargar App Android</span>
+                            <a href="assets/app-release.apk" download class="w-full flex items-center justify-between px-4 py-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white rounded-2xl shadow-lg shadow-emerald-950/50 border border-emerald-400/40 transform hover:-translate-y-0.5 transition-all font-semibold group">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-xl bg-white/15 text-white shadow-inner group-hover:scale-110 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                    </div>
+                                    <span class="text-sm" data-lang="downloadApk">Descargar App Android</span>
+                                </div>
+                                <span class="text-white/60 group-hover:text-white group-hover:translate-y-0.5 transition-all text-sm font-bold">↓</span>
                             </a>
                         </div>
                     </div>
@@ -721,18 +744,21 @@
                                                 <form id="add-url-form">
                                                     <label for="url-input" class="sr-only">Añadir URL</label>
                                                     <input type="url" id="url-input" data-lang-placeholder="addUrlPlaceholder" class="custom-select w-full" placeholder="Pegar URL de YouTube o página web">
-                                                    <button type="submit" class="btn-primary w-full mt-2" data-lang="addUrlButton">Añadir URL</button>
+                                                    <button type="submit" class="btn-primary w-full mt-2" data-lang="addUrlButton">
+                                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                                                        <span>Añadir URL</span>
+                                                    </button>
                                                 </form>
                                                 <button id="add-clock-item-btn" class="btn-secondary w-full flex items-center justify-center">
-                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                                    <svg class="w-5 h-5 mr-2 text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.6)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                                     <span data-lang="addClock">Añadir Reloj Digital</span>
                                                 </button>
                                                 <button id="add-weather-item-btn" class="btn-secondary w-full flex items-center justify-center">
-                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                                                    <svg class="w-5 h-5 mr-2 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
                                                     <span data-lang="addWeather">Añadir Resumen del Clima</span>
                                                 </button>
                                                 <button id="add-qr-fullscreen-item-btn" class="btn-secondary w-full flex items-center justify-center">
-                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path><path d="M3 10v4M21 10v4M10 3h4M10 21h4"></path></svg>
+                                                    <svg class="w-5 h-5 mr-2 text-fuchsia-400 drop-shadow-[0_0_8px_rgba(232,121,249,0.6)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path><path d="M3 10v4M21 10v4M10 3h4M10 21h4"></path></svg>
                                                     <span data-lang="addQrFullscreen">Añadir QR a Pantalla Completa</span>
                                                 </button>
                                         </div>
@@ -1313,40 +1339,60 @@
     <!-- ======== CHATBOT FLOTANTE (GEMINI) ============ -->
     <!-- =============================================== -->
     
-    <!-- Botón Flotante (Global) -->
-    <button id="chatbot-toggle-btn" class="fixed bottom-6 right-6 z-[9999] bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white p-4 rounded-full shadow-[0_0_20px_rgba(139,92,246,0.5)] transition-transform transform hover:scale-110 flex items-center justify-center group border border-violet-400/30">
-        <!-- Icono de Chat -->
-        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-        <span class="absolute right-full mr-3 bg-neutral-950/90 border border-white/10 text-white text-xs px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl" data-lang="chatbotLabel">Ayuda IA</span>
+    <!-- Botón Flotante de Nexus IA (Global) -->
+    <button id="chatbot-toggle-btn" class="fixed bottom-24 lg:bottom-8 right-5 lg:right-8 z-[999] p-2 rounded-full transition-all duration-300 transform hover:scale-110 active:scale-95 flex items-center justify-center group" aria-label="Ayuda IA">
+        <!-- Anillo de halo neón pulsante -->
+        <span class="absolute -inset-1 rounded-full bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-400 opacity-70 blur-md group-hover:opacity-100 animate-pulse transition duration-500 pointer-events-none"></span>
+        <!-- Cuerpo del orbe del botón -->
+        <span class="relative z-10 w-14 h-14 rounded-full bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 p-[1.5px] shadow-[0_0_25px_rgba(139,92,246,0.65),0_0_45px_rgba(0,255,247,0.35)] flex items-center justify-center">
+            <span class="w-full h-full rounded-full bg-neutral-950/80 backdrop-blur-md flex items-center justify-center text-white relative">
+                <!-- Icono de Chat con micro-rotación en hover -->
+                <svg class="w-7 h-7 text-cyan-300 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                </svg>
+                <!-- Badge de chispa IA -->
+                <span class="absolute -top-1 -right-1 flex h-4 w-4">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-4 w-4 bg-cyan-400 text-[9px] font-black text-black items-center justify-center shadow-sm">✦</span>
+                </span>
+            </span>
+        </span>
+        <!-- Tooltip flotante con cristal -->
+        <span class="absolute right-full mr-3.5 bg-neutral-950/95 border border-white/15 text-white text-xs font-semibold px-3 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap shadow-2xl backdrop-blur-md" data-lang="chatbotLabel">Ayuda IA (Nexus)</span>
     </button>
 
     <!-- Ventana del Chat (Oculta por defecto) -->
-    <div id="chatbot-container" class="fixed z-[9999] bottom-4 md:bottom-24 left-4 right-4 md:left-auto md:right-6 md:w-96 h-[500px] max-h-[80vh] bg-neutral-900/95 backdrop-blur-2xl rounded-2xl shadow-2xl flex-col hidden border border-white/10 overflow-hidden font-sans text-white">
-        <!-- Header -->
-        <div class="bg-neutral-950/80 p-4 flex justify-between items-center text-white border-b border-white/10">
-            <div class="flex items-center gap-2">
-                <div class="w-2.5 h-2.5 bg-emerald-400 rounded-full shadow-[0_0_8px_#34d399] animate-pulse"></div>
-                <h3 class="font-bold text-white" data-lang="chatbotTitle">Nexus</h3>
+    <div id="chatbot-container" class="fixed z-[9999] bottom-24 lg:bottom-8 left-4 right-4 md:left-auto md:right-8 md:w-96 h-[520px] max-h-[80vh] bg-neutral-950/95 backdrop-blur-2xl rounded-3xl shadow-2xl flex-col hidden border border-white/15 overflow-hidden font-sans text-white">
+        <!-- Header con barra neón -->
+        <div class="bg-neutral-950/90 p-4 flex justify-between items-center text-white border-b border-white/10 relative">
+            <div class="flex items-center gap-2.5">
+                <div class="w-3 h-3 bg-emerald-400 rounded-full shadow-[0_0_10px_#34d399] animate-pulse"></div>
+                <div>
+                    <h3 class="font-bold text-white text-base leading-tight flex items-center gap-1.5" data-lang="chatbotTitle">
+                        Nexus <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">AI</span>
+                    </h3>
+                    <p class="text-[10px] text-neutral-400">Asistente Inteligente de SyncCast</p>
+                </div>
             </div>
-            <button id="chatbot-close-btn" class="hover:bg-white/10 p-1.5 rounded-lg text-neutral-400 hover:text-white transition-colors">
+            <button id="chatbot-close-btn" class="hover:bg-white/10 p-2 rounded-xl text-neutral-400 hover:text-white transition-colors" title="Cerrar">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>
 
         <!-- Área de Mensajes -->
-        <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto bg-neutral-950/40 space-y-3">
+        <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto bg-neutral-950/50 space-y-3">
             <!-- Mensaje de bienvenida -->
             <div class="flex w-full justify-start mb-2">
-                <div class="max-w-[80%] p-3.5 rounded-2xl text-sm bg-neutral-800/80 text-neutral-200 rounded-bl-none border border-white/10 shadow-lg" data-lang="chatbotGreeting">
-                    Hola, soy Nexus, y estoy aquí para ayudarte.
+                <div class="max-w-[85%] p-3.5 rounded-2xl text-sm bg-neutral-900/90 text-neutral-200 rounded-bl-none border border-white/10 shadow-lg" data-lang="chatbotGreeting">
+                    Hola, soy Nexus, tu copiloto de SyncCast. ¿En qué te puedo ayudar hoy?
                 </div>
             </div>
         </div>
 
-        <!-- Input Area -->
-        <div class="p-3 border-t border-white/10 bg-neutral-950/80 flex gap-2">
-            <input type="text" id="chatbot-input" data-lang-placeholder="chatbotInputPlaceholder" placeholder="Escribe tu pregunta..." class="flex-1 px-4 py-2.5 bg-neutral-900 border border-white/10 rounded-full focus:outline-none focus:border-violet-500 text-sm text-white placeholder-neutral-500">
-            <button id="chatbot-send-btn" class="btn-primary p-2.5 rounded-full flex items-center justify-center">
+        <!-- Input Area con Píldora -->
+        <div class="p-3 border-t border-white/10 bg-neutral-950/90 flex gap-2">
+            <input type="text" id="chatbot-input" data-lang-placeholder="chatbotInputPlaceholder" placeholder="Escribe tu pregunta..." class="flex-1 px-4 py-2.5 bg-neutral-900/90 border border-white/10 rounded-full focus:outline-none focus:border-violet-500 text-sm text-white placeholder-neutral-500 shadow-inner">
+            <button id="chatbot-send-btn" class="btn-primary p-3 rounded-full flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5 transform rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
             </button>
         </div>
