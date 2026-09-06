@@ -159,41 +159,144 @@
       }
     }
 
-    /* Estilos para los enlaces de navegación (NUEVO DISEÑO MAS MODERNO Y EVITA AMONTONAMIENTO) */
-    .navbar-nav .nav-link {
+    /* ============================================================ */
+    /* MENISCUS LIQUID NAVIGATION DOCK STYLES                      */
+    /* ============================================================ */
+    .meniscus-dock-wrapper {
+      position: relative;
+      padding-top: 14px;
+      padding-bottom: 2px;
+      margin: 0 auto;
+    }
+
+    .meniscus-dock {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 6px;
+      border-radius: 26px;
+    }
+
+    /* SVG del contorno líquido con tensión superficial */
+    .meniscus-svg {
+      position: absolute;
+      top: -14px;
+      left: 0;
+      width: 100%;
+      height: calc(100% + 14px);
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+      filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.65));
+    }
+
+    /* Píldora activa con resplandor neón */
+    .meniscus-pill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 2;
+      will-change: transform, width;
+      padding: 2px 3px;
+    }
+
+    .meniscus-pill-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(0, 255, 247, 0.22));
+      border: 1px solid rgba(0, 255, 247, 0.45);
+      box-shadow: 0 0 16px rgba(0, 255, 247, 0.3), inset 0 0 10px rgba(168, 85, 247, 0.25);
+      backdrop-filter: blur(8px);
+      position: relative;
+    }
+
+    /* Micro-bead o perla luminosa superior estilo Meniscus */
+    .meniscus-pill-inner::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00fff7;
+      box-shadow: 0 0 8px #00fff7, 0 0 14px #00fff7;
+    }
+
+    /* Enlaces dentro del Meniscus Dock (Desktop) */
+    .meniscus-dock .navbar-nav {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .meniscus-dock .navbar-nav .nav-link {
       font-weight: 500;
-      font-size: 0.95rem; /* Ajustado de 1.1rem para evitar desbordes */
-      color: rgba(255, 255, 255, 0.85);
-      padding: 0.4rem 0.8rem;
-      margin: 0 0.2rem;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.75);
+      padding: 0.45rem 0.72rem;
+      margin: 0;
       position: relative;
       background-color: transparent;
       border-radius: 20px;
-      transition: all 0.25s ease;
+      transition: color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      z-index: 4;
     }
 
-    /* Efecto de resalte moderno */
-    .navbar-nav .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: 2px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 2px;
-      background-color: #a78bfa; /* Color morado suave */
-      transition: width 0.25s ease-out;
+    .meniscus-dock .navbar-nav .nav-link:hover {
+      color: #ffffff !important;
     }
 
-    .navbar-nav .nav-link:hover,
-    .navbar-nav .nav-link.active {
-      color: white !important;
-      background-color: rgba(255, 255, 255, 0.08); /* Fondo sutil al hover */
+    .meniscus-dock .navbar-nav .nav-link.active {
+      color: #ffffff !important;
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(0, 255, 247, 0.6);
     }
 
-    .navbar-nav .nav-link:hover::after,
-    .navbar-nav .nav-link.active::after {
-      width: 50%;
+    /* Ocultar la línea inferior clásica dentro del dock desktop */
+    .meniscus-dock .navbar-nav .nav-link::after {
+      display: none !important;
+    }
+
+    /* Adaptabilidad en pantallas pequeñas (<992px) */
+    @media (max-width: 991.98px) {
+      .meniscus-dock-wrapper {
+        padding-top: 0;
+        width: 100%;
+      }
+      .meniscus-dock {
+        display: block;
+        width: 100%;
+        padding: 0;
+      }
+      .meniscus-svg,
+      .meniscus-pill {
+        display: none !important;
+      }
+      .meniscus-dock .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .meniscus-dock .navbar-nav .nav-link {
+        font-size: 1rem;
+        padding: 0.65rem 1rem !important;
+        border-radius: 12px;
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .meniscus-dock .navbar-nav .nav-link:hover,
+      .meniscus-dock .navbar-nav .nav-link.active {
+        background: rgba(124, 58, 237, 0.25) !important;
+        border-left: 3px solid #00fff7;
+      }
     }
 
     /* Badge próximamente en la navbar */
@@ -897,35 +1000,62 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link" href="#soluciones-negocios">Soluciones Integrales</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#caracteristicas">Características</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#beneficios" data-lang="navBenefits">Beneficios</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#casos-de-uso">Casos de Uso</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#planes" data-lang="navService">Servicio</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#servicio-contenido" data-lang="navDesign">Diseñamos por Ti</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link d-flex align-items-center gap-1" href="#servicio-ia">
-              <span data-lang="navAI">Agentes IA</span>
-              <span class="nav-coming-soon-badge" data-lang="comingSoonBadge">Próximamente</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#faq">FAQ</a>
-          </li>
-        </ul>
+        <!-- MENISCUS LIQUID NAVIGATION DOCK -->
+        <div class="meniscus-dock-wrapper mx-auto">
+          <div class="meniscus-dock" id="meniscusDock">
+            <!-- SVG dinámico del contorno líquido Meniscus -->
+            <svg class="meniscus-svg" id="meniscusSvg" aria-hidden="true">
+              <defs>
+                <linearGradient id="meniscusStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(167, 139, 250, 0.25)" />
+                  <stop offset="35%" stop-color="rgba(0, 255, 247, 0.7)" />
+                  <stop offset="65%" stop-color="rgba(168, 85, 247, 0.8)" />
+                  <stop offset="100%" stop-color="rgba(167, 139, 250, 0.25)" />
+                </linearGradient>
+                <linearGradient id="meniscusBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(18, 14, 32, 0.85)" />
+                  <stop offset="100%" stop-color="rgba(9, 7, 18, 0.94)" />
+                </linearGradient>
+              </defs>
+              <path id="meniscusPath" fill="url(#meniscusBgGrad)" stroke="url(#meniscusStrokeGrad)" stroke-width="1.2" />
+            </svg>
+
+            <!-- Píldora activa con resplandor neón -->
+            <div class="meniscus-pill" id="meniscusPill">
+              <div class="meniscus-pill-inner"></div>
+            </div>
+
+            <ul class="navbar-nav mb-0">
+              <li class="nav-item">
+                <a class="nav-link active" href="#soluciones-negocios">Soluciones Integrales</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#caracteristicas">Características</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#beneficios" data-lang="navBenefits">Beneficios</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#casos-de-uso">Casos de Uso</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#planes" data-lang="navService">Servicio</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#servicio-contenido" data-lang="navDesign">Diseñamos por Ti</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link d-flex align-items-center gap-1" href="#servicio-ia">
+                  <span data-lang="navAI">Agentes IA</span>
+                  <span class="nav-coming-soon-badge" data-lang="comingSoonBadge">Próximamente</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#faq">FAQ</a>
+              </li>
+            </ul>
+          </div>
+        </div>
         <!-- Selector de Idioma y Botón de Inicio de Sesión -->
         <div class="d-flex align-items-center gap-3 ms-lg-3 navbar-right-container">
             <div class="d-flex align-items-center gap-2 p-1 px-2 rounded-pill" id="landing-lang-selector" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15);">
@@ -2492,5 +2622,7 @@
     initCookieBanner(); // Llamamos a la función
   </script>
   
+  <!-- SCRIPT MOTOR DE MENISCO LÍQUIDO PARA LA NAVEGACIÓN -->
+  <script src="meniscus.js"></script>
 </body>
 </html>
