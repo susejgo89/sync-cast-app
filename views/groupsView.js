@@ -4,6 +4,7 @@ import { db } from '../firebase-config.js';
 import { collection, query, where, onSnapshot, doc, addDoc, deleteDoc, updateDoc, serverTimestamp, arrayUnion, arrayRemove, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 // DOM Elements
 const addGroupBtn = document.getElementById('add-group-btn');
@@ -60,10 +61,10 @@ function generateGroupScheduleSummary(rules, allVisualPlaylists, allMusicPlaylis
         const musicPlaylist = allMusicPlaylists.find(p => p.id === rule.musicPlaylistId);
         const daysStr = rule.days.map(d => daysOfWeek[d % 7]).join(', ');
 
-        const visualText = visualPlaylist ? visualPlaylist.name : (translations[lang].scheduleNoVisualPlaylist || 'Sin playlist visual');
-        const musicText = musicPlaylist ? `🎵 ${musicPlaylist.name}` : '';
+        const visualText = visualPlaylist ? escapeHtml(visualPlaylist.name) : (translations[lang].scheduleNoVisualPlaylist || 'Sin playlist visual');
+        const musicText = musicPlaylist ? `🎵 ${escapeHtml(musicPlaylist.name)}` : '';
 
-        return `<div class="text-xs p-2.5 bg-neutral-900/80 rounded-xl border border-white/10 text-white"><p class="font-semibold truncate text-white">${visualText}</p>${musicText ? `<p class="text-violet-400 truncate">${musicText}</p>` : ''}<p class="text-neutral-400">${daysStr} | ${rule.startTime} - ${rule.endTime}</p></div>`;
+        return `<div class="text-xs p-2.5 bg-neutral-900/80 rounded-xl border border-white/10 text-white"><p class="font-semibold truncate text-white">${visualText}</p>${musicText ? `<p class="text-violet-400 truncate">${musicText}</p>` : ''}<p class="text-neutral-400">${daysStr} | ${escapeHtml(rule.startTime)} - ${escapeHtml(rule.endTime)}</p></div>`;
     }).join('');
 }
 
@@ -119,7 +120,7 @@ function renderGroupEditor(group) {
         wrapper.className = 'flex items-center';
         wrapper.innerHTML = `
             <input id="screen-${screen.id}" type="checkbox" ${isChecked ? 'checked' : ''} data-screen-id="${screen.id}" class="h-4 w-4 rounded border-white/10 accent-violet-600 bg-neutral-900 focus:ring-violet-500">
-            <label for="screen-${screen.id}" class="ml-3 block text-sm font-medium text-neutral-300">${screen.name}</label>
+            <label for="screen-${screen.id}" class="ml-3 block text-sm font-medium text-neutral-300">${escapeHtml(screen.name)}</label>
         `;
         groupScreensListEl.appendChild(wrapper);
     });
@@ -238,10 +239,10 @@ export function initGroupsView(userId, langGetter, screensGetter, playlistsGette
 
             // Llenar el modal con los datos y reglas del GRUPO
             playlistSelect.innerHTML = `<option value="">${translations[getLang()].none}</option>`;
-            playlistSelect.innerHTML += getPlaylists().map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            playlistSelect.innerHTML += getPlaylists().map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
             
             musicPlaylistSelect.innerHTML = `<option value="">${translations[getLang()].none}</option>`;
-            musicPlaylistSelect.innerHTML += getMusicPlaylists().map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            musicPlaylistSelect.innerHTML += getMusicPlaylists().map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
 
             const daysContainer = document.getElementById('rule-days-checkboxes');
             const daysOfWeek = (getLang() === 'es') ? ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -339,10 +340,10 @@ export function initGroupsView(userId, langGetter, screensGetter, playlistsGette
             ruleEl.className = 'bg-neutral-950/60 p-3.5 rounded-xl border border-white/10 flex justify-between items-center text-white';
             ruleEl.innerHTML = `
                 <div class="flex-grow">
-                    <p class="font-semibold text-white">${visualPlaylist ? visualPlaylist.name : 'Sin playlist visual'}</p>
-                    <p class="text-sm text-violet-400">${musicPlaylist ? `🎵 ${musicPlaylist.name}` : 'Sin playlist de música'}</p>
+                    <p class="font-semibold text-white">${visualPlaylist ? escapeHtml(visualPlaylist.name) : 'Sin playlist visual'}</p>
+                    <p class="text-sm text-violet-400">${musicPlaylist ? `🎵 ${escapeHtml(musicPlaylist.name)}` : 'Sin playlist de música'}</p>
                     <p class="text-xs text-neutral-400 mt-0.5">${daysStr}</p>
-                    <p class="text-xs text-neutral-400">${rule.startTime} - ${rule.endTime}</p>
+                    <p class="text-xs text-neutral-400">${escapeHtml(rule.startTime)} - ${escapeHtml(rule.endTime)}</p>
                 </div>
                 <button data-index="${index}" class="delete-rule-btn text-red-400 hover:text-red-300 p-2 rounded-lg hover:bg-white/5 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             `;

@@ -5,6 +5,7 @@ import { collection, query, where, onSnapshot, doc, getDoc, addDoc, deleteDoc, u
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
 import { createMediaCard } from '../components/mediaCard.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 // DOM Elements specific to this view
 const addPlaylistBtn = document.getElementById('add-playlist-btn');
@@ -95,7 +96,7 @@ function createPlaylistItemElement(item, index, currentLang) {
         </div>
 
         <div class="flex-grow min-w-0 flex flex-col justify-center">
-            <p class="text-sm font-bold text-white truncate tracking-tight group-hover:text-violet-300 transition-colors" title="${item.name}">${item.name}</p>
+            <p class="text-sm font-bold text-white truncate tracking-tight group-hover:text-violet-300 transition-colors" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</p>
             <p class="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mt-0.5">${typeLabel}</p>
         </div>
         

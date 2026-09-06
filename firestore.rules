@@ -23,7 +23,11 @@ service cloud.firestore {
       allow list: if exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
                    get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller';
                    
-      allow create: if request.auth.uid == userId && request.resource.data.ownerId == null;
+      allow create: if request.auth.uid == userId &&
+                       request.resource.data.ownerId == null &&
+                       request.resource.data.role == 'client' &&
+                       request.resource.data.screenLimit == 0 &&
+                       request.resource.data.storageLimit == 0;
       
       allow update: if 
           // CASO 1: Un usuario normal actualiza su propio perfil (desde "Mi Cuenta")
@@ -40,13 +44,17 @@ service cloud.firestore {
            get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller' &&
            resource.data.ownerId == request.auth.uid);
            
-      allow delete: if false;
+      allow delete: if request.auth != null && request.auth.uid == userId && resource.data.role != 'reseller';
     }
 
     // --- REGLAS PARA 'screens' (VERSIÓN FINAL Y LIMPIA) ---
     match /screens/{screenId} {
-      // Permite lectura y consulta a todos para el emparejamiento.
-      allow get, list: if true;
+      // Permite lectura de documentos específicos (el reproductor necesita leer su pantalla).
+      allow get: if true;
+
+      // La consulta/listado está restringida a propietarios/revendedores o pantallas no emparejadas.
+      allow list: if (request.auth != null && isOwnerOrReseller(resource.data.userId)) ||
+                     (resource.data.isPaired == false);
 
       // La escritura sigue protegida.
       allow create: if request.auth != null && isOwnerOrReseller(request.resource.data.userId);
@@ -54,10 +62,11 @@ service cloud.firestore {
       allow update: if
           // El propietario/revendedor puede hacer cualquier cosa.
           isOwnerOrReseller(resource.data.userId) ||
-          // El reproductor anónimo puede emparejar (cambiar isPaired de false a true).
-          (request.auth == null && resource.data.isPaired == false && request.resource.data.isPaired == true) ||
-          // El reproductor anónimo puede enviar su "heartbeat" (actualizar lastSeen).
-          (request.auth == null && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastSeen']));
+          // El reproductor anónimo puede emparejar (cambiar isPaired de false a true, limitando campos modificables).
+          (request.auth == null && resource.data.isPaired == false && request.resource.data.isPaired == true &&
+           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isPaired', 'lastSeen', 'appVersion'])) ||
+          // El reproductor anónimo puede enviar su "heartbeat" (actualizar lastSeen y appVersion).
+          (request.auth == null && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastSeen', 'appVersion']));
     }
 
     // --- REGLAS PARA 'media', 'playlists', 'musicPlaylists' (VERSIÓN FINAL Y LIMPIA) ---

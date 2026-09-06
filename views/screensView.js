@@ -5,6 +5,7 @@ import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth
 import { collection, query, where, onSnapshot, doc, addDoc, deleteDoc, updateDoc, serverTimestamp, getDoc, getDocs, setDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 // DOM Elements
 const addScreenBtn = document.getElementById('add-screen-btn');
@@ -60,14 +61,15 @@ function generateScheduleSummary(rules, type, allPlaylists, lang) {
         const playlist = allPlaylists.find(p => p.id === playlistId);
         const daysStr = rule.days.map(d => daysOfWeek[d % 7]).join(', ');
 
-        let content = `<p class="font-semibold text-white truncate">${playlist ? playlist.name : (translations[lang].playlistDeleted || 'Playlist eliminada')}</p>`;
+        const safePlaylistName = playlist ? escapeHtml(playlist.name) : (translations[lang].playlistDeleted || 'Playlist eliminada');
+        let content = `<p class="font-semibold text-white truncate">${safePlaylistName}</p>`;
         if (type === 'music' && playlist) {
-            content = `<p class="font-semibold text-cyan-300 truncate">🎵 ${playlist.name}</p>`;
+            content = `<p class="font-semibold text-cyan-300 truncate">🎵 ${safePlaylistName}</p>`;
         }
 
         return `<div class="text-xs p-2.5 bg-neutral-950/60 rounded-lg border border-white/10 shadow-inner">
                     ${content}
-                    <p class="text-neutral-400 mt-0.5">${daysStr} | ${rule.startTime} - ${rule.endTime}</p>
+                    <p class="text-neutral-400 mt-0.5">${daysStr} | ${escapeHtml(rule.startTime)} - ${escapeHtml(rule.endTime)}</p>
                 </div>`;
     }).join('');
 }
@@ -78,8 +80,8 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
     allMusicPlaylists = musicPlaylists;
     screensListContainer.innerHTML = screens.length === 0 ? `<p class="text-neutral-400 col-span-full text-center py-8">No hay pantallas registradas.</p>` : '';
     screens.forEach(screen => {
-        const visualOptions = visualPlaylists.map(p => `<option value="${p.id}" ${screen.playlistId === p.id ? 'selected' : ''}>${p.name}</option>`).join('');
-        const musicOptions = musicPlaylists.map(p => `<option value="${p.id}" ${screen.musicPlaylistId === p.id ? 'selected' : ''}>${p.name}</option>`).join('');
+        const visualOptions = visualPlaylists.map(p => `<option value="${p.id}" ${screen.playlistId === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+        const musicOptions = musicPlaylists.map(p => `<option value="${p.id}" ${screen.musicPlaylistId === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
 
         // Generar opciones para el selector de noticias
         const newsOptions = RSS_PRESETS.map(preset => {
@@ -98,6 +100,9 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
         const isVisualAdvanced = screen.visualSchedulingMode === 'advanced';
         const isMusicAdvanced = screen.musicSchedulingMode === 'advanced';
 
+        const safeScreenName = escapeHtml(screen.name || 'Pantalla');
+        const safePairingCode = escapeHtml(screen.pairingCode || '');
+
         const card = document.createElement('div');
         card.className = 'card card-glass p-0 flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:border-violet-500/30';
         
@@ -113,10 +118,10 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                             <div class="absolute -bottom-1 -right-1 w-4 h-4 border-2 border-neutral-900 rounded-full ${isOnline ? 'bg-emerald-400 shadow-sm shadow-emerald-500' : 'bg-red-500 shadow-sm shadow-red-500'}" title="${isOnline ? 'Online' : 'Offline'}"></div>
                         </div>
                         <div>
-                            <h4 class="text-lg font-bold text-white leading-tight">${screen.name}</h4>
+                            <h4 class="text-lg font-bold text-white leading-tight">${safeScreenName}</h4>
                             <div class="flex items-center gap-2 mt-1">
                                 <span class="text-xs font-medium text-neutral-400 uppercase tracking-wider">${translations[currentLang].code}:</span>
-                                <span class="font-mono text-xs bg-neutral-950/80 text-violet-300 px-2 py-0.5 rounded-full border border-white/10 shadow-inner">${screen.isPaired ? `✅ ${translations[currentLang].paired || 'Enlazada'}` : screen.pairingCode}</span>
+                                <span class="font-mono text-xs bg-neutral-950/80 text-violet-300 px-2 py-0.5 rounded-full border border-white/10 shadow-inner">${screen.isPaired ? `✅ ${translations[currentLang].paired || 'Enlazada'}` : safePairingCode}</span>
                             </div>
                         </div>
                     </div>
@@ -222,7 +227,7 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                             </label>
                         </div>
                         <div class="${screen.showWeather ? 'block' : 'hidden'} px-2 pb-2 pt-1 animate-fadeIn">
-                            <input type="text" id="weather-location-${screen.id}" data-screen-id="${screen.id}" class="weather-location-input w-full text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-sky-500 outline-none transition-all" value="${screen.weatherLocation || ''}" placeholder="${translations[currentLang].weatherLocationPlaceholder}">
+                            <input type="text" id="weather-location-${screen.id}" data-screen-id="${screen.id}" class="weather-location-input w-full text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-sky-500 outline-none transition-all" value="${escapeHtml(screen.weatherLocation || '')}" placeholder="${translations[currentLang].weatherLocationPlaceholder}">
                         </div>
                     </div>
 
@@ -243,7 +248,7 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                                 <label class="block text-[10px] font-bold text-neutral-400 uppercase tracking-wider mb-1">${translations[currentLang].selectNewsSource}</label>
                                 <select data-screen-id="${screen.id}" class="news-preset-select custom-select w-full text-xs px-2.5 py-1.5 rounded-lg border border-white/10 bg-neutral-900/80 text-white outline-none transition-all mb-2">${newsOptions}</select>
                             </div>
-                            <input type="url" id="news-rss-url-${screen.id}" data-screen-id="${screen.id}" class="news-rss-url-input w-full text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-orange-500 outline-none transition-all" value="${screen.newsRssUrl || ''}" placeholder="${translations[currentLang].rssFeedUrlPlaceholder}">
+                            <input type="url" id="news-rss-url-${screen.id}" data-screen-id="${screen.id}" class="news-rss-url-input w-full text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-orange-500 outline-none transition-all" value="${escapeHtml(screen.newsRssUrl || '')}" placeholder="${translations[currentLang].rssFeedUrlPlaceholder}">
                             <div class="flex gap-2">
                                 <input type="number" id="news-limit-${screen.id}" data-screen-id="${screen.id}" class="news-limit-input w-1/2 text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-orange-500 outline-none" value="${screen.newsLimit || 5}" min="1" max="20" placeholder="Limit">
                                 <input type="number" id="news-speed-${screen.id}" data-screen-id="${screen.id}" class="news-speed-input w-1/2 text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-orange-500 outline-none" value="${screen.newsSpeed || 7}" min="3" max="60" placeholder="Speed (s)">
@@ -293,7 +298,7 @@ function renderScreens(screens, visualPlaylists, musicPlaylists, currentLang, us
                             </label>
                         </div>
                         <div class="${screen.showQrOnPlayer ? 'block' : 'hidden'} px-2 pb-2 pt-1 space-y-2 animate-fadeIn">
-                            <input type="text" id="qr-text-${screen.id}" data-screen-id="${screen.id}" class="qr-text-input w-full text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-purple-500 outline-none transition-all" value="${screen.qrCodeText || ''}" placeholder="${translations[currentLang].qrTextPlaceholder}">
+                            <input type="text" id="qr-text-${screen.id}" data-screen-id="${screen.id}" class="qr-text-input w-full text-xs px-3 py-2 rounded-lg border border-white/10 bg-neutral-900/80 text-white placeholder-neutral-500 focus:border-purple-500 outline-none transition-all" value="${escapeHtml(screen.qrCodeText || '')}" placeholder="${translations[currentLang].qrTextPlaceholder}">
                             <button data-screen-id="${screen.id}" class="select-qr-content-btn w-full py-2 text-xs font-semibold text-neutral-200 bg-neutral-800 hover:bg-neutral-700 rounded-lg border border-white/10 transition-all">${translations[currentLang].selectQrContent}</button>
                         </div>
                     </div>
@@ -458,11 +463,11 @@ export function initScreensView(userId, getPlaylists, getMusicPlaylists, getLang
                 const musicPlaylistSelect = document.getElementById('rule-music-playlist-select');
 
                 if (scheduleType === 'visual') {
-                    playlistSelect.innerHTML = allVisualPlaylists.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                    playlistSelect.innerHTML = allVisualPlaylists.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
                     playlistSelect.parentElement.style.display = 'block';
                     musicPlaylistSelect.parentElement.style.display = 'none';
                 } else { // music
-                    musicPlaylistSelect.innerHTML = allMusicPlaylists.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+                    musicPlaylistSelect.innerHTML = allMusicPlaylists.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
                     playlistSelect.parentElement.style.display = 'none';
                     musicPlaylistSelect.parentElement.style.display = 'block';
                 }
@@ -654,13 +659,13 @@ export function initScreensView(userId, getPlaylists, getMusicPlaylists, getLang
             const ruleEl = document.createElement('div');
             ruleEl.className = 'bg-white p-3 rounded-md border flex justify-between items-center';
             
-            const playlistName = playlist ? playlist.name : (translations[lang].playlistDeleted || 'Playlist eliminada');
+            const playlistName = playlist ? escapeHtml(playlist.name) : (translations[lang].playlistDeleted || 'Playlist eliminada');
 
             ruleEl.innerHTML = `
                 <div class="flex-grow">
                     <p class="font-semibold">${type === 'music' ? '🎵 ' : ''}${playlistName}</p>
                     <p class="text-sm text-gray-600">${daysStr}</p>
-                    <p class="text-sm text-gray-600">${rule.startTime} - ${rule.endTime}</p>
+                    <p class="text-sm text-gray-600">${escapeHtml(rule.startTime)} - ${escapeHtml(rule.endTime)}</p>
                 </div>
                 <button data-index="${index}" class="delete-rule-btn text-red-500 hover:text-red-700 p-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             `;

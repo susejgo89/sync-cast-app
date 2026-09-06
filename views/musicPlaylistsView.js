@@ -5,6 +5,7 @@ import { collection, query, where, onSnapshot, doc, getDoc, addDoc, deleteDoc, u
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
 import { createMediaCard } from '../components/mediaCard.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 // --- Estado del módulo (fuera de la función para evitar eventos duplicados) ---
 let listenersAttached = false;
@@ -53,7 +54,7 @@ const addMusicPlaylistCancelBtn = document.getElementById('add-music-playlist-ca
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"></path></svg>
                 </div>
                 <div class="flex flex-col min-w-0">
-                    <p class="text-sm font-bold text-white truncate tracking-tight group-hover:text-violet-300 transition-colors" title="${mediaData.name}">${mediaData.name}</p>
+                    <p class="text-sm font-bold text-white truncate tracking-tight group-hover:text-violet-300 transition-colors" title="${escapeHtml(mediaData.name)}">${escapeHtml(mediaData.name)}</p>
                     <p class="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mt-0.5">Audio</p>
                 </div>
             </div>

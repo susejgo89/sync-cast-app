@@ -1428,7 +1428,7 @@ pairBtn.addEventListener('click', async () => {
 
     try {
         const screensRef = collection(db, 'screens');
-        const q = query(screensRef, where("pairingCode", "==", pairingCode));
+        const q = query(screensRef, where("pairingCode", "==", pairingCode), where("isPaired", "==", false));
         const querySnapshot = await getDocs(q);
 
         let isValid = false;

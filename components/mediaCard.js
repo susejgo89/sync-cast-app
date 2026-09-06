@@ -1,4 +1,5 @@
 // components/mediaCard.js
+import { escapeHtml } from '../utils/sanitize.js';
 
 /**
  * Crea y devuelve un elemento de tarjeta de medio con su lógica interna.
@@ -27,13 +28,16 @@ export function createMediaCard(media, options = {}) {
         card.addEventListener('dragend', () => card.classList.remove('dragging'));
     }
 
+    const safeName = escapeHtml(media.name || 'Archivo');
+    const safeUrl = encodeURI(media.url || '');
+    const safeThumbUrl = media.thumbnailUrl ? encodeURI(media.thumbnailUrl) : '';
     const formattedSize = media.size ? (media.size > 1024 * 1024 ? (media.size / (1024 * 1024)).toFixed(1) + ' MB' : (media.size / 1024).toFixed(0) + ' KB') : '';
-    const hasThumbnail = Boolean(media.thumbnailUrl);
+    const hasThumbnail = Boolean(safeThumbUrl);
 
     card.innerHTML = `
         ${media.type.startsWith('image/') ? `
             <div class="relative w-full h-40 bg-neutral-900/80 overflow-hidden flex items-center justify-center">
-                <img src="${media.url}" alt="${media.name}" class="w-full h-40 object-cover transition-transform duration-300 group-hover:scale-105" 
+                <img src="${safeUrl}" alt="${safeName}" class="w-full h-40 object-cover transition-transform duration-300 group-hover:scale-105" 
                      onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" 
                      loading="lazy">
                 <div class="hidden w-full h-full flex flex-col items-center justify-center text-neutral-400 bg-neutral-900 p-3 text-center">
@@ -44,10 +48,10 @@ export function createMediaCard(media, options = {}) {
         ` : media.type.startsWith('video/') ? `
             <div class="relative w-full h-40 bg-neutral-950 overflow-hidden flex items-center justify-center video-thumb-container select-none">
                 ${hasThumbnail ? `
-                    <img src="${media.thumbnailUrl}" alt="${media.name}" class="video-poster w-full h-40 object-cover" loading="lazy">
-                    <video src="${media.url}" class="video-player w-full h-40 object-cover hidden pointer-events-none" muted playsinline preload="none"></video>
+                    <img src="${safeThumbUrl}" alt="${safeName}" class="video-poster w-full h-40 object-cover" loading="lazy">
+                    <video src="${safeUrl}" class="video-player w-full h-40 object-cover hidden pointer-events-none" muted playsinline preload="none"></video>
                 ` : `
-                    <video src="${media.url}" class="video-player w-full h-40 object-cover pointer-events-none bg-neutral-950" muted playsinline preload="auto"></video>
+                    <video src="${safeUrl}" class="video-player w-full h-40 object-cover pointer-events-none bg-neutral-950" muted playsinline preload="auto"></video>
                 `}
                 <div class="video-error-fallback hidden w-full h-full flex flex-col items-center justify-center text-neutral-400 bg-neutral-950 p-3 text-center absolute inset-0 z-1">
                     <svg class="w-10 h-10 mb-1 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
@@ -76,7 +80,7 @@ export function createMediaCard(media, options = {}) {
             <div class="w-full h-40 bg-neutral-900 flex items-center justify-center text-neutral-400 font-bold">?</div>
         `}
         <div class="p-3 h-16 flex flex-col justify-between bg-neutral-950/50 backdrop-blur-sm">
-            <p class="text-white text-sm font-medium line-clamp-1 leading-snug" title="${media.name}">${media.name}</p>
+            <p class="text-white text-sm font-medium line-clamp-1 leading-snug" title="${safeName}">${safeName}</p>
             <div class="flex items-center justify-between text-[11px] text-neutral-400">
                 <span class="text-violet-400 font-semibold tracking-wide">${media.type ? (media.type.split('/')[1] || media.type).toUpperCase() : 'ARCHIVO'}</span>
                 ${formattedSize ? `<span>${formattedSize}</span>` : ''}

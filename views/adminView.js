@@ -5,6 +5,7 @@ import { collection, query, where, onSnapshot, doc, getDoc, updateDoc, deleteDoc
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-functions.js";
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 // --- DOM Elements ---
 const usedScreensEl = document.getElementById('reseller-used-screens');
@@ -61,8 +62,8 @@ function renderClientsTable() {
         const row = document.createElement('tr');
         row.className = 'hover:bg-white/[0.04] transition-colors border-b border-white/5';
         row.innerHTML = `
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">${client.email}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-400">${client.screenLimit}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">${escapeHtml(client.email)}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-400">${escapeHtml(client.screenLimit)}</td>
             <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-400">${formatBytes(client.storageLimit || 0)}</td>
             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-3">
                 <button class="edit-client-btn text-violet-400 hover:text-violet-300 font-semibold transition-colors" data-client-id="${client.id}">Editar</button>
