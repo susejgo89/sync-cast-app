@@ -139,6 +139,21 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             });
         }
 
+        const loginPasswordInput = document.getElementById('login-password');
+        const toggleLoginPasswordBtn = document.getElementById('toggle-login-password');
+        if (toggleLoginPasswordBtn && loginPasswordInput) {
+            const loginEyeShow = document.getElementById('login-eye-show');
+            const loginEyeHide = document.getElementById('login-eye-hide');
+            toggleLoginPasswordBtn.addEventListener('click', () => {
+                const isPassword = loginPasswordInput.type === 'password';
+                loginPasswordInput.type = isPassword ? 'text' : 'password';
+                if (loginEyeShow && loginEyeHide) {
+                    loginEyeShow.classList.toggle('hidden', isPassword);
+                    loginEyeHide.classList.toggle('hidden', !isPassword);
+                }
+            });
+        }
+
         const updatePasswordChecklist = (password) => {
             const hasLength = password.length >= 8;
             const hasUpper = /[A-Z]/.test(password);
@@ -503,8 +518,23 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         authContainer.style.display = 'flex';
         dashboardContainer.style.display = 'none';
         const sliderCard = document.getElementById('authSliderCard');
-        if (sliderCard) sliderCard.classList.remove('right-panel-active');
-        document.getElementById('login-form-container').style.display = 'block';
+        if (window.location.hash === '#register') {
+            if (sliderCard) sliderCard.classList.add('right-panel-active');
+            if (window.innerWidth < 768) {
+                const lfc = document.getElementById('login-form-container');
+                const rfc = document.getElementById('register-form-container');
+                if (lfc) lfc.style.display = 'none';
+                if (rfc) rfc.style.display = 'block';
+            }
+        } else {
+            if (sliderCard) sliderCard.classList.remove('right-panel-active');
+            if (window.innerWidth < 768) {
+                const lfc = document.getElementById('login-form-container');
+                const rfc = document.getElementById('register-form-container');
+                if (lfc) lfc.style.display = 'block';
+                if (rfc) rfc.style.display = 'none';
+            }
+        }
         if (unsubscribeMedia) unsubscribeMedia();
         if (playlistsViewInstance) playlistsViewInstance.unsubscribe();
         if (unsubscribeMusicPlaylists) unsubscribeMusicPlaylists();
@@ -634,7 +664,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         const overlayBtnRegister = document.getElementById('overlay-btn-register');
         const overlayBtnLogin = document.getElementById('overlay-btn-login');
 
-        function switchToRegister() {
+        function switchToRegister(updateHash = true) {
             if (authSliderCard) {
                 authSliderCard.classList.add('right-panel-active');
             }
@@ -645,9 +675,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
                 if (loginFormContainer) loginFormContainer.style.display = 'none';
                 if (registerFormContainer) registerFormContainer.style.display = 'block';
             }
+            if (updateHash && window.location.hash !== '#register') {
+                history.replaceState(null, '', '#register');
+            }
         }
 
-        function switchToLogin() {
+        function switchToLogin(updateHash = true) {
             if (authSliderCard) {
                 authSliderCard.classList.remove('right-panel-active');
             }
@@ -655,6 +688,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
             if (window.innerWidth < 768) {
                 if (registerFormContainer) registerFormContainer.style.display = 'none';
                 if (loginFormContainer) loginFormContainer.style.display = 'block';
+            }
+            if (updateHash && window.location.hash === '#register') {
+                history.replaceState(null, '', '#login');
             }
         }
 
@@ -683,6 +719,18 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
                 switchToLogin();
             });
         }
+
+        // Sincronización con el hash de la URL
+        if (window.location.hash === '#register') {
+            switchToRegister(false);
+        }
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#register') {
+                switchToRegister(false);
+            } else {
+                switchToLogin(false);
+            }
+        });
 
         window.addEventListener('resize', () => {
             if (window.innerWidth >= 768) {
