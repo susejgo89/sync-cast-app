@@ -181,12 +181,18 @@ function showAudioOverlay() {
     }
 }
 
-audioOverlay.addEventListener('click', () => {
-    audioOverlay.style.display = 'none';
-    if (currentMusicPlaylistItems.length > 0 && audioPlayer.paused) {
-        playNextMusicItem(); // Reanuda la música de fondo si estaba pausada
+function handleAudioOverlayDismiss(e) {
+    if (e.type === 'click' || e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 23) {
+        audioOverlay.style.display = 'none';
+        if (currentMusicPlaylistItems.length > 0 && audioPlayer.paused) {
+            playNextMusicItem(); // Reanuda la música de fondo si estaba pausada
+        }
+        window.removeEventListener('keydown', handleAudioOverlayDismiss);
     }
-}, { once: true });
+}
+
+audioOverlay.addEventListener('click', handleAudioOverlayDismiss);
+window.addEventListener('keydown', handleAudioOverlayDismiss);
 
 // --- Widgets Container ---
 const widgetsContainer = document.createElement('div');
@@ -1381,6 +1387,12 @@ inputs.forEach((input, index) => {
     input.addEventListener('keydown', (e) => {
         if (e.key === 'Backspace' && input.value.length === 0 && index > 0) {
             inputs[index - 1].focus();
+        } else if (e.key === 'ArrowRight' && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+        } else if (e.key === 'ArrowLeft' && index > 0) {
+            inputs[index - 1].focus();
+        } else if ((e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 23) && !pairBtn.classList.contains('hidden')) {
+            pairBtn.click();
         }
     });
 });
