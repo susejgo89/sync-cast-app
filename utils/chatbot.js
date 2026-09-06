@@ -163,20 +163,20 @@ function addMessageToUI(role, text, isLoading = false) {
     const div = document.createElement('div');
     const id = 'msg-' + Date.now();
     div.id = id;
-    div.className = `tw-flex tw-w-full ${role === 'user' ? 'tw-justify-end' : 'tw-justify-start'} tw-mb-4`;
+    div.className = `flex tw-flex w-full tw-w-full ${role === 'user' ? 'justify-end tw-justify-end' : 'justify-start tw-justify-start'} mb-3 tw-mb-4`;
     
     const bubble = document.createElement('div');
-    bubble.className = `tw-max-w-[80%] tw-p-3 tw-rounded-lg tw-text-sm ${
+    bubble.className = `max-w-[80%] tw-max-w-[80%] p-3 tw-p-3 rounded-2xl tw-rounded-lg text-sm tw-text-sm leading-relaxed ${
         role === 'user' 
-        ? 'tw-bg-violet-600 tw-text-white tw-rounded-br-none' 
-        : 'tw-bg-gray-100 tw-text-gray-800 tw-rounded-bl-none tw-border tw-border-gray-200'
+        ? 'bg-gradient-to-r from-violet-600 to-indigo-600 tw-bg-violet-600 text-white tw-text-white rounded-br-none tw-rounded-br-none shadow-md' 
+        : 'bg-neutral-800/90 tw-bg-gray-100 text-neutral-200 tw-text-gray-800 rounded-bl-none tw-rounded-bl-none border border-white/10 tw-border tw-border-gray-200 shadow-sm'
     }`;
     
     if (isLoading) {
-        bubble.innerHTML = `<div class="tw-flex tw-space-x-1">
-            <div class="tw-w-2 tw-h-2 tw-bg-gray-400 tw-rounded-full tw-animate-bounce"></div>
-            <div class="tw-w-2 tw-h-2 tw-bg-gray-400 tw-rounded-full tw-animate-bounce" style="animation-delay: 0.1s"></div>
-            <div class="tw-w-2 tw-h-2 tw-bg-gray-400 tw-rounded-full tw-animate-bounce" style="animation-delay: 0.2s"></div>
+        bubble.innerHTML = `<div class="flex tw-flex space-x-1 tw-space-x-1">
+            <div class="w-2 h-2 tw-w-2 tw-h-2 bg-violet-400 tw-bg-gray-400 rounded-full tw-rounded-full animate-bounce tw-animate-bounce"></div>
+            <div class="w-2 h-2 tw-w-2 tw-h-2 bg-violet-400 tw-bg-gray-400 rounded-full tw-rounded-full animate-bounce tw-animate-bounce" style="animation-delay: 0.1s"></div>
+            <div class="w-2 h-2 tw-w-2 tw-h-2 bg-violet-400 tw-bg-gray-400 rounded-full tw-rounded-full animate-bounce tw-animate-bounce" style="animation-delay: 0.2s"></div>
         </div>`;
     } else {
         // Convertir saltos de línea en <br> para mejor lectura

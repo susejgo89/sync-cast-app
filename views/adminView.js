@@ -5,6 +5,7 @@ import { collection, query, where, onSnapshot, doc, getDoc, updateDoc, deleteDoc
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-functions.js";
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 // --- DOM Elements ---
 const usedScreensEl = document.getElementById('reseller-used-screens');
@@ -52,20 +53,21 @@ function formatBytes(bytes) {
 function renderClientsTable() {
     if (!clientsTableBody) return;
     if (clientsData.length === 0) {
-        clientsTableBody.innerHTML = `<tr><td colspan="4" class="px-6 py-10 text-center text-gray-500" data-lang="adminNoClients">${translations[getLang()].adminNoClients}</td></tr>`;
+        clientsTableBody.innerHTML = `<tr><td colspan="4" class="px-6 py-10 text-center text-neutral-400" data-lang="adminNoClients">${translations[getLang()].adminNoClients}</td></tr>`;
         return;
     }
 
     clientsTableBody.innerHTML = '';
     clientsData.forEach(client => {
         const row = document.createElement('tr');
+        row.className = 'hover:bg-white/[0.04] transition-colors border-b border-white/5';
         row.innerHTML = `
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${client.email}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${client.screenLimit}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatBytes(client.storageLimit || 0)}</td>
-            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
-                <button class="edit-client-btn text-violet-600 hover:text-violet-900" data-client-id="${client.id}">Editar</button>
-                <button class="delete-client-btn text-red-600 hover:text-red-900" data-client-id="${client.id}">Eliminar</button>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">${escapeHtml(client.email)}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-400">${escapeHtml(client.screenLimit)}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-400">${formatBytes(client.storageLimit || 0)}</td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-3">
+                <button class="edit-client-btn text-violet-400 hover:text-violet-300 font-semibold transition-colors" data-client-id="${client.id}">Editar</button>
+                <button class="delete-client-btn text-red-400 hover:text-red-300 font-semibold transition-colors" data-client-id="${client.id}">Eliminar</button>
             </td>
         `;
         clientsTableBody.appendChild(row);

@@ -6,6 +6,7 @@ import { ref, uploadBytesResumable, getDownloadURL, deleteObject } from "https:/
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
 import { createMediaCard } from '../components/mediaCard.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 let unsubscribeMedia = null;
 let currentUserMedia = []; // Para almacenar los medios actuales y calcular el peso total
@@ -220,7 +221,7 @@ export function initMediaView(userId, getLang, onUpdateCallback) {
                     onDelete: () => {
                         showConfirmModal(
                             translations[getLang()].confirmDeleteTitle, 
-                            `${translations[getLang()].confirmDeleteMsg} "${media.name}"?`,
+                            `${translations[getLang()].confirmDeleteMsg} "${escapeHtml(media.name)}"?`,
                             () => deleteMediaFile(media.id, media.storagePath, media.thumbnailStoragePath)
                         );
                     }

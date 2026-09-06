@@ -4,6 +4,7 @@ import { db } from '../firebase-config.js';
 import { collection, query, where, onSnapshot, doc, addDoc, deleteDoc, updateDoc, serverTimestamp, arrayUnion, arrayRemove, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 // DOM Elements
 const addGroupBtn = document.getElementById('add-group-btn');
@@ -50,7 +51,7 @@ function renderGroupsList(groups) {
 
 function generateGroupScheduleSummary(rules, allVisualPlaylists, allMusicPlaylists, lang) {
     if (!rules || rules.length === 0) {
-        return `<p class="text-xs text-center text-gray-400 p-2">${translations[lang].scheduleNoRules}</p>`;
+        return `<p class="text-xs text-center text-neutral-400 p-2">${translations[lang].scheduleNoRules}</p>`;
     }
 
     const daysOfWeek = (lang === 'es') ? ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -60,10 +61,10 @@ function generateGroupScheduleSummary(rules, allVisualPlaylists, allMusicPlaylis
         const musicPlaylist = allMusicPlaylists.find(p => p.id === rule.musicPlaylistId);
         const daysStr = rule.days.map(d => daysOfWeek[d % 7]).join(', ');
 
-        const visualText = visualPlaylist ? visualPlaylist.name : (translations[lang].scheduleNoVisualPlaylist || 'Sin playlist visual');
-        const musicText = musicPlaylist ? `🎵 ${musicPlaylist.name}` : '';
+        const visualText = visualPlaylist ? escapeHtml(visualPlaylist.name) : (translations[lang].scheduleNoVisualPlaylist || 'Sin playlist visual');
+        const musicText = musicPlaylist ? `🎵 ${escapeHtml(musicPlaylist.name)}` : '';
 
-        return `<div class="text-xs p-2 bg-white rounded-md border"><p class="font-semibold truncate">${visualText}</p>${musicText ? `<p class="text-gray-500 truncate">${musicText}</p>` : ''}<p class="text-gray-500">${daysStr} | ${rule.startTime} - ${rule.endTime}</p></div>`;
+        return `<div class="text-xs p-2.5 bg-neutral-900/80 rounded-xl border border-white/10 text-white"><p class="font-semibold truncate text-white">${visualText}</p>${musicText ? `<p class="text-violet-400 truncate">${musicText}</p>` : ''}<p class="text-neutral-400">${daysStr} | ${escapeHtml(rule.startTime)} - ${escapeHtml(rule.endTime)}</p></div>`;
     }).join('');
 }
 
@@ -118,8 +119,8 @@ function renderGroupEditor(group) {
         const wrapper = document.createElement('div');
         wrapper.className = 'flex items-center';
         wrapper.innerHTML = `
-            <input id="screen-${screen.id}" type="checkbox" ${isChecked ? 'checked' : ''} data-screen-id="${screen.id}" class="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500">
-            <label for="screen-${screen.id}" class="ml-3 block text-sm font-medium text-gray-700">${screen.name}</label>
+            <input id="screen-${screen.id}" type="checkbox" ${isChecked ? 'checked' : ''} data-screen-id="${screen.id}" class="h-4 w-4 rounded border-white/10 accent-violet-600 bg-neutral-900 focus:ring-violet-500">
+            <label for="screen-${screen.id}" class="ml-3 block text-sm font-medium text-neutral-300">${escapeHtml(screen.name)}</label>
         `;
         groupScreensListEl.appendChild(wrapper);
     });
@@ -238,15 +239,15 @@ export function initGroupsView(userId, langGetter, screensGetter, playlistsGette
 
             // Llenar el modal con los datos y reglas del GRUPO
             playlistSelect.innerHTML = `<option value="">${translations[getLang()].none}</option>`;
-            playlistSelect.innerHTML += getPlaylists().map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            playlistSelect.innerHTML += getPlaylists().map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
             
             musicPlaylistSelect.innerHTML = `<option value="">${translations[getLang()].none}</option>`;
-            musicPlaylistSelect.innerHTML += getMusicPlaylists().map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            musicPlaylistSelect.innerHTML += getMusicPlaylists().map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
 
             const daysContainer = document.getElementById('rule-days-checkboxes');
             const daysOfWeek = (getLang() === 'es') ? ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
             daysContainer.innerHTML = daysOfWeek.map((day, index) => `
-                <label class="flex items-center"><input type="checkbox" value="${index + 1}" class="h-4 w-4 rounded border-gray-300"> <span class="ml-2">${day}</span></label>
+                <label class="flex items-center cursor-pointer text-neutral-300"><input type="checkbox" value="${index + 1}" class="h-4 w-4 rounded border-white/10 accent-violet-600 bg-neutral-900"> <span class="ml-2">${day}</span></label>
             `).join('');
 
             renderGroupScheduleRules(activeGroupData.scheduleRules || []);
@@ -328,7 +329,7 @@ export function initGroupsView(userId, langGetter, screensGetter, playlistsGette
     function renderGroupScheduleRules(rules) {
         const lang = getLang();
         const daysOfWeek = (lang === 'es') ? ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        scheduleRulesListEl.innerHTML = rules.length === 0 ? `<p class="text-gray-500 text-center">No hay reglas de horario.</p>` : '';
+        scheduleRulesListEl.innerHTML = rules.length === 0 ? `<p class="text-neutral-400 text-center py-4 text-sm">No hay reglas de horario.</p>` : '';
         const allVisualPlaylists = getPlaylists();
         const allMusicPlaylists = getMusicPlaylists();
         rules.forEach((rule, index) => {
@@ -336,15 +337,15 @@ export function initGroupsView(userId, langGetter, screensGetter, playlistsGette
             const musicPlaylist = allMusicPlaylists.find(p => p.id === rule.musicPlaylistId);
             const daysStr = rule.days.map(d => daysOfWeek[d % 7]).join(', ');
             const ruleEl = document.createElement('div');
-            ruleEl.className = 'bg-white p-3 rounded-md border flex justify-between items-center';
+            ruleEl.className = 'bg-neutral-950/60 p-3.5 rounded-xl border border-white/10 flex justify-between items-center text-white';
             ruleEl.innerHTML = `
                 <div class="flex-grow">
-                    <p class="font-semibold">${visualPlaylist ? visualPlaylist.name : 'Sin playlist visual'}</p>
-                    <p class="text-sm text-gray-500">${musicPlaylist ? `🎵 ${musicPlaylist.name}` : 'Sin playlist de música'}</p>
-                    <p class="text-sm text-gray-600">${daysStr}</p>
-                    <p class="text-sm text-gray-600">${rule.startTime} - ${rule.endTime}</p>
+                    <p class="font-semibold text-white">${visualPlaylist ? escapeHtml(visualPlaylist.name) : 'Sin playlist visual'}</p>
+                    <p class="text-sm text-violet-400">${musicPlaylist ? `🎵 ${escapeHtml(musicPlaylist.name)}` : 'Sin playlist de música'}</p>
+                    <p class="text-xs text-neutral-400 mt-0.5">${daysStr}</p>
+                    <p class="text-xs text-neutral-400">${escapeHtml(rule.startTime)} - ${escapeHtml(rule.endTime)}</p>
                 </div>
-                <button data-index="${index}" class="delete-rule-btn text-red-500 hover:text-red-700 p-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+                <button data-index="${index}" class="delete-rule-btn text-red-400 hover:text-red-300 p-2 rounded-lg hover:bg-white/5 transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             `;
             scheduleRulesListEl.appendChild(ruleEl);
         });

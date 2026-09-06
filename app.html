@@ -263,10 +263,10 @@
     <!-- =============================================== -->
     <!-- ======== SECCIÓN COMPLETAR PERFIL (OBLIGATORIO) ============= -->
     <!-- =============================================== -->
-    <section id="complete-profile-section" class="page-section hidden fixed inset-0 bg-gray-100 z-50 flex items-center justify-center p-4">
-        <div class="w-full max-w-2xl bg-white p-8 rounded-2xl shadow-xl">
-            <h2 class="text-3xl font-bold text-gray-800 text-center" data-lang="completeProfileTitle">Completa tu Perfil</h2>
-            <p class="text-center text-gray-500 mt-2 mb-8" data-lang="completeProfileSubtitle">Necesitamos algunos datos más para configurar tu cuenta. Es un paso obligatorio.</p>
+    <section id="complete-profile-section" class="page-section hidden fixed inset-0 bg-neutral-950/90 backdrop-blur-xl z-50 flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl bg-neutral-900 border border-white/10 p-8 rounded-2xl shadow-2xl">
+            <h2 class="text-3xl font-bold text-white text-center" data-lang="completeProfileTitle">Completa tu Perfil</h2>
+            <p class="text-center text-neutral-400 mt-2 mb-8" data-lang="completeProfileSubtitle">Necesitamos algunos datos más para configurar tu cuenta. Es un paso obligatorio.</p>
             <!-- El formulario se reutilizará, pero con un ID único para el evento -->
             <form id="complete-profile-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Contenido del formulario se insertará aquí desde la plantilla -->
@@ -279,9 +279,9 @@
     <!-- =============================================== -->
     <template id="account-form-template">
         <!-- SECCIÓN: INFORMACIÓN PERSONAL -->
-        <div class="md:col-span-2 p-4 border rounded-xl bg-gray-50/70 shadow-sm">
-            <h4 class="text-md font-bold text-gray-700 mb-4 flex items-center" data-lang="formSectionPersonal">
-                <svg class="w-5 h-5 mr-2 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+        <div class="md:col-span-2 p-5 border border-white/10 rounded-2xl bg-neutral-900/60 shadow-lg">
+            <h4 class="text-md font-bold text-white mb-4 flex items-center" data-lang="formSectionPersonal">
+                <svg class="w-5 h-5 mr-2 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                 Información Personal
             </h4>
             <div class="space-y-4">
@@ -289,10 +289,10 @@
                 <div>
                     <div class="relative">
                         <label for="profile-fullName" class="sr-only" data-lang="formFullName">Nombre Completo</label>
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg></div>
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none"><svg class="w-5 h-5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg></div>
                         <input type="text" id="profile-fullName" name="fullName" class="form-input-icon transition-all" data-lang-placeholder="formFullName" required autocomplete="name">
                     </div>
-                    <p id="err-fullName" class="text-xs text-red-500 mt-1.5 hidden font-medium flex items-center">
+                    <p id="err-fullName" class="text-xs text-red-400 mt-1.5 hidden font-medium flex items-center">
                         <svg class="w-3.5 h-3.5 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
                         Ingresa un nombre y apellido válido (mínimo 3 letras, sin caracteres especiales).
                     </p>
@@ -301,10 +301,10 @@
                 <div>
                     <div class="relative">
                         <label for="profile-taxId" class="sr-only" data-lang="formTaxId">Información Fiscal (CIF/NIF)</label>
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 012-2h2a2 2 0 012 2v1m-4 0h4"></path></svg></div>
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none"><svg class="w-5 h-5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 012-2h2a2 2 0 012 2v1m-4 0h4"></path></svg></div>
                         <input type="text" id="profile-taxId" name="taxId" class="form-input-icon uppercase transition-all" data-lang-placeholder="formTaxId" required>
                     </div>
-                    <p id="err-taxId" class="text-xs text-red-500 mt-1.5 hidden font-medium flex items-center">
+                    <p id="err-taxId" class="text-xs text-red-400 mt-1.5 hidden font-medium flex items-center">
                         <svg class="w-3.5 h-3.5 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
                         Ingresa un RUT/CIF/NIF o documento fiscal válido (mínimo 5 caracteres).
                     </p>
@@ -313,30 +313,30 @@
         </div>
 
         <!-- SECCIÓN: CONTACTO -->
-        <div class="md:col-span-2 p-4 border rounded-xl bg-gray-50/70 shadow-sm">
-            <h4 class="text-md font-bold text-gray-700 mb-4 flex items-center" data-lang="formSectionContact">
-                <svg class="w-5 h-5 mr-2 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+        <div class="md:col-span-2 p-5 border border-white/10 rounded-2xl bg-neutral-900/60 shadow-lg">
+            <h4 class="text-md font-bold text-white mb-4 flex items-center" data-lang="formSectionContact">
+                <svg class="w-5 h-5 mr-2 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                 Contacto
             </h4>
             <div class="space-y-4">
                 <!-- Email (solo lectura) -->
                 <div class="relative">
                     <label for="profile-email" class="sr-only" data-lang="emailPlaceholder">Correo Electrónico</label>
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.206"></path></svg></div>
-                    <input type="email" id="profile-email" name="email" class="form-input-icon bg-gray-200/80 cursor-not-allowed text-gray-500 font-semibold" data-lang-placeholder="emailPlaceholder" readonly>
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none"><svg class="w-5 h-5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.206"></path></svg></div>
+                    <input type="email" id="profile-email" name="email" class="form-input-icon bg-neutral-950/60 border-white/5 cursor-not-allowed text-neutral-400 font-semibold" data-lang-placeholder="emailPlaceholder" readonly>
                 </div>
                 <!-- Teléfono con selector de código de país -->
                 <div>
-                    <div class="flex rounded-lg shadow-sm">
-                        <select id="profile-phoneCode" class="px-3 py-3 bg-gray-100 border border-r-0 border-gray-300 rounded-l-lg text-sm text-gray-800 font-bold focus:outline-none focus:ring-2 focus:ring-violet-500 shrink-0">
+                    <div class="flex rounded-xl shadow-sm">
+                        <select id="profile-phoneCode" class="px-3.5 py-3 bg-neutral-950/80 border border-r-0 border-white/10 rounded-l-xl text-sm text-white font-bold focus:outline-none focus:ring-2 focus:ring-violet-500 shrink-0">
                             <!-- Opciones insertadas dinámicamente -->
                         </select>
                         <div class="relative flex-1">
                             <label for="profile-phone" class="sr-only" data-lang="formPhone">Teléfono</label>
-                            <input type="tel" id="profile-phone" name="phone" class="w-full pl-4 pr-4 py-3 rounded-r-lg border border-gray-300 text-gray-900 focus:ring-2 focus:ring-violet-500 focus:border-violet-500 focus:outline-none transition-all font-medium" data-lang-placeholder="formPhone" required placeholder="Ej: 987654321">
+                            <input type="tel" id="profile-phone" name="phone" class="w-full pl-4 pr-4 py-3 rounded-r-xl border border-white/10 bg-neutral-950/80 text-white placeholder-neutral-500 focus:ring-2 focus:ring-violet-500 focus:border-violet-500 focus:outline-none transition-all font-medium" data-lang-placeholder="formPhone" required placeholder="Ej: 987654321">
                         </div>
                     </div>
-                    <p id="err-phone" class="text-xs text-red-500 mt-1.5 hidden font-medium flex items-center">
+                    <p id="err-phone" class="text-xs text-red-400 mt-1.5 hidden font-medium flex items-center">
                         <svg class="w-3.5 h-3.5 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
                         Ingresa un número de teléfono válido (solo números, entre 7 y 12 dígitos).
                     </p>
@@ -345,9 +345,9 @@
         </div>
 
         <!-- SECCIÓN: DIRECCIÓN Y UBICACIÓN -->
-        <div class="md:col-span-2 p-4 border rounded-xl bg-gray-50/70 shadow-sm">
-            <h4 class="text-md font-bold text-gray-700 mb-4 flex items-center" data-lang="formSectionAddress">
-                <svg class="w-5 h-5 mr-2 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+        <div class="md:col-span-2 p-5 border border-white/10 rounded-2xl bg-neutral-900/60 shadow-lg">
+            <h4 class="text-md font-bold text-white mb-4 flex items-center" data-lang="formSectionAddress">
+                <svg class="w-5 h-5 mr-2 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                 Dirección y Ubicación
             </h4>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -355,10 +355,10 @@
                 <div class="md:col-span-2">
                     <div class="relative">
                         <label for="profile-address" class="sr-only" data-lang="formAddress">Dirección</label>
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg></div>
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none"><svg class="w-5 h-5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg></div>
                         <input type="text" id="profile-address" name="address" class="form-input-icon transition-all" data-lang-placeholder="formAddress" required autocomplete="street-address">
                     </div>
-                    <p id="err-address" class="text-xs text-red-500 mt-1.5 hidden font-medium flex items-center">
+                    <p id="err-address" class="text-xs text-red-400 mt-1.5 hidden font-medium flex items-center">
                         <svg class="w-3.5 h-3.5 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
                         Ingresa una dirección completa válida (calle, número y oficina/departamento, mínimo 7 caracteres).
                     </p>
@@ -367,12 +367,12 @@
                 <div>
                     <div class="relative">
                         <label for="profile-country" class="sr-only" data-lang="formCountry">País</label>
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10"><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h8a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.737 16.95l.001-.001M16.263 16.95l.001-.001M12 21V11"></path></svg></div>
-                        <select id="profile-country" name="country" class="form-input-icon bg-white text-gray-900 font-semibold transition-all cursor-pointer" required>
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none z-10"><svg class="w-5 h-5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h8a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.737 16.95l.001-.001M16.263 16.95l.001-.001M12 21V11"></path></svg></div>
+                        <select id="profile-country" name="country" class="form-input-icon custom-select transition-all cursor-pointer" required>
                             <!-- Insertado dinámicamente -->
                         </select>
                     </div>
-                    <p id="err-country" class="text-xs text-red-500 mt-1.5 hidden font-medium flex items-center">
+                    <p id="err-country" class="text-xs text-red-400 mt-1.5 hidden font-medium flex items-center">
                         <svg class="w-3.5 h-3.5 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
                         Selecciona un país válido de la lista.
                     </p>
@@ -381,12 +381,12 @@
                 <div>
                     <div class="relative">
                         <label for="profile-city" class="sr-only" data-lang="formCity">Estado / Región / Provincia</label>
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none z-10"><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg></div>
-                        <select id="profile-city" name="city" class="form-input-icon bg-white text-gray-900 font-semibold transition-all cursor-pointer" required>
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none z-10"><svg class="w-5 h-5 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg></div>
+                        <select id="profile-city" name="city" class="form-input-icon custom-select transition-all cursor-pointer" required>
                             <!-- Insertado dinámicamente -->
                         </select>
                     </div>
-                    <p id="err-city" class="text-xs text-red-500 mt-1.5 hidden font-medium flex items-center">
+                    <p id="err-city" class="text-xs text-red-400 mt-1.5 hidden font-medium flex items-center">
                         <svg class="w-3.5 h-3.5 mr-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
                         Selecciona un estado, región o provincia válido.
                     </p>
@@ -396,187 +396,220 @@
 
         <!-- Botón de Envío -->
         <div class="md:col-span-2 text-center mt-4">
-            <button type="submit" id="profile-submit-btn" disabled class="w-full md:w-auto inline-flex items-center justify-center rounded-xl border border-transparent bg-violet-600 py-3.5 px-10 text-base font-bold text-white shadow-lg hover:bg-violet-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed disabled:shadow-none focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 transition-all transform hover:scale-105 active:scale-95">
+            <button type="submit" id="profile-submit-btn" disabled class="btn-primary w-full md:w-auto py-3.5 px-10 text-base font-bold disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none">
                 <svg id="save-btn-icon" class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
                 <span data-lang="saveAndContinue">Guardar y Continuar</span>
             </button>
         </div>
     </template>
 
-    <div id="dashboard-container" style="display: none;" class="h-screen flex flex-col">
-        <header class="lg:hidden bg-neutral-800 text-white flex items-center justify-between p-4 shadow-md z-20">
+    <div id="dashboard-container" style="display: none;" class="h-screen h-[100dvh] flex flex-col">
+        <header class="lg:hidden mobile-header-glass text-white flex items-center justify-between p-4 shadow-md z-20">
             <a href="landing/index.html">
                 <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-10 w-auto">
             </a>
-            <button id="hamburger-btn" class="p-2">
+            <button id="hamburger-btn" class="p-2 rounded-xl text-neutral-300 hover:text-white hover:bg-white/10 transition-colors">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
         </header>
 
         <div class="flex flex-1 overflow-hidden">
-            <aside id="sidebar" class="fixed inset-y-0 left-0 bg-neutral-800 text-neutral-300 flex flex-col flex-shrink-0 w-64 border-r border-neutral-700/50 transform -translate-x-full lg:relative lg:translate-x-0 transition-transform duration-300 ease-in-out z-30">
-                <a href="landing/index.html" class="h-22 hidden lg:flex items-center justify-center border-b border-neutral-700 px-4">
-                    <div class="h-22 flex items-center justify-center">
-                        <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-18 w-auto">
+            <aside id="sidebar" class="sidebar-glass fixed inset-y-0 left-0 text-neutral-300 flex flex-col flex-shrink-0 w-64 transform -translate-x-full lg:relative lg:translate-x-0 transition-all duration-300 ease-in-out z-30">
+                <!-- Logo con resplandor neón -->
+                <a href="landing/index.html" class="h-20 hidden lg:flex items-center justify-center border-b border-white/10 px-4 bg-white/[0.02]">
+                    <div class="flex items-center justify-center">
+                        <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-14 w-auto drop-shadow-[0_0_14px_rgba(124,58,237,0.45)] hover:scale-105 transition-transform duration-300">
                     </div>
                 </a>
-                <nav id="main-nav" class="flex-1 px-4 py-6 space-y-2">
-                    <a href="/dashboard" data-route="/dashboard" class="nav-link flex items-center px-4 py-2.5 rounded-lg bg-neutral-700 text-white"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg><span data-lang="navDashboard">Dashboard</span></a>
-                    <a href="/media" data-route="/media" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span data-lang="navMedia">Medios</span></a>
-                    <a href="/playlists" data-route="/playlists" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span data-lang="navPlaylists">Playlists</span></a>
-                    
 
-                    <a href="/music-playlists" data-route="/music-playlists" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700">
-                        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
-                        </svg>
+                <!-- Navegación Principal del Sidebar -->
+                <nav id="main-nav" class="flex-1 px-3 py-6 space-y-1.5 overflow-y-auto custom-scrollbar">
+                    <a href="/dashboard" data-route="/dashboard" class="nav-link sidebar-link-active">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                        <span data-lang="navDashboard">Dashboard</span>
+                    </a>
+                    <a href="/screens" data-route="/screens" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span data-lang="navScreens">Pantallas</span>
+                    </a>
+                    <a href="/playlists" data-route="/playlists" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span data-lang="navPlaylists">Playlists</span>
+                    </a>
+                    <a href="/music-playlists" data-route="/music-playlists" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
                         <span data-lang="navMusicPlaylists">Playlists de Música</span>
                     </a>
-
-
-                    <a href="/screens" data-route="/screens" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span data-lang="navScreens">Pantallas</span></a>
-
-                    <a href="/groups" data-route="/groups" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700">
-                        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.124-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.124-1.283.356-1.857m0 0a3.002 3.002 0 013.292-2.296M12 10a4 4 0 110-8 4 4 0 010 8zm0 0a2 2 0 100-4 2 2 0 000 4z" /></svg>
-                        <span data-lang="navGroups">Grupos</span>
+                    <a href="/media" data-route="/media" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span data-lang="navMedia">Medios</span>
                     </a>
-
-                    <a href="/admin" data-route="/admin" id="admin-nav-link" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700 hidden">
-                        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197m0 0A5.995 5.995 0 0012 12a5.995 5.995 0 00-3-5.197M15 21a6 6 0 00-9-5.197" /></svg>
+                    <a href="/groups" data-route="/groups" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span data-lang="navScheduleGroups">Horarios & Grupos</span>
+                    </a>
+                    <a href="/admin" data-route="/admin" id="admin-nav-link" class="nav-link hidden">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197m0 0A5.995 5.995 0 0012 12a5.995 5.995 0 00-3-5.197M15 21a6 6 0 00-9-5.197"/></svg>
                         <span data-lang="navAdmin">Gestión de Clientes</span>
                     </a>
                 </nav>
                 
-                <!-- Promo / Upgrade Sidebar Card -->
-                <div id="sidebar-upgrade-card" class="px-4 mb-4">
-                    <a href="/account" data-route="/account" class="block p-4 bg-gradient-to-r from-violet-600/80 to-fuchsia-600/80 hover:from-violet-700/90 hover:to-fuchsia-700/90 rounded-xl shadow-md border border-violet-500/20 text-center transform hover:scale-[1.02] active:scale-[0.98] transition-all group">
+                <!-- Tarjeta Promo / Upgrade estilo Glass Neón -->
+                <div id="sidebar-upgrade-card" class="px-3 mb-3">
+                    <a href="/account" data-route="/account" class="block p-3.5 bg-gradient-to-br from-violet-900/40 via-purple-900/30 to-fuchsia-950/40 hover:from-violet-800/50 hover:to-fuchsia-900/50 rounded-2xl shadow-lg shadow-violet-950/40 border border-violet-500/30 text-center transform hover:scale-[1.02] active:scale-[0.98] transition-all group backdrop-blur-md">
                         <p class="text-xs font-bold text-white uppercase tracking-wider" data-lang="sidebarUpgradeTitle">¿Necesitas más Pantallas?</p>
-                        <p class="text-[10px] text-violet-100 mt-1" data-lang="sidebarUpgradeDesc">Amplía tu plan y sube más archivos al instante</p>
-                        <span class="inline-flex items-center mt-2.5 px-3 py-1 rounded-full text-[10px] font-bold bg-white text-violet-700 shadow-sm group-hover:bg-violet-50 transition-colors">
+                        <p class="text-[10px] text-violet-200 mt-1" data-lang="sidebarUpgradeDesc">Amplía tu plan y sube más archivos al instante</p>
+                        <span class="inline-flex items-center mt-2.5 px-3 py-1 rounded-full text-[10px] font-bold bg-white text-violet-800 shadow-sm group-hover:bg-violet-50 transition-colors">
                             <span data-lang="sidebarUpgradeBtn">Actualizar Plan</span>
                             <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                         </span>
                     </a>
                 </div>
 
-                <div class="px-4 py-6 border-t border-neutral-700">
-                    <a href="/account" data-route="/account" class="nav-link flex items-center p-2 rounded-lg hover:bg-neutral-700 transition-colors duration-200">
+                <!-- Footer del Sidebar: Perfil, Idioma y Salir -->
+                <div class="px-3 py-4 border-t border-white/10 bg-white/[0.01]">
+                    <a href="/account" data-route="/account" class="nav-link flex items-center p-2 rounded-xl hover:bg-white/[0.06] transition-all duration-200">
                         <div id="user-info" class="flex items-center w-full"></div>
                     </a>
-                    <div class="mt-4 pt-4 border-t border-neutral-700/50">
-                        <div class="lang-selector flex justify-around items-center">
-                            <img src="https://flagcdn.com/es.svg" width="30" alt="Español" data-lang-id="es" class="active">
-                            <img src="https://flagcdn.com/gb.svg" width="30" alt="English" data-lang-id="en">
-                            <img src="https://flagcdn.com/br.svg" width="30" alt="Português" data-lang-id="pt">
+                    <div class="mt-3 pt-3 border-t border-white/10">
+                        <div class="lang-selector flex justify-around items-center px-2 py-1.5 rounded-full bg-neutral-900/80 border border-white/10 backdrop-blur-md">
+                            <img src="https://flagcdn.com/es.svg" width="22" height="16" alt="Español" data-lang-id="es" class="cursor-pointer hover:opacity-100 transition-opacity active">
+                            <img src="https://flagcdn.com/gb.svg" width="22" height="16" alt="English" data-lang-id="en" class="cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
+                            <img src="https://flagcdn.com/br.svg" width="22" height="16" alt="Português" data-lang-id="pt" class="cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
                         </div>
                     </div>
-                    <button id="logout-button" class="w-full mt-4 flex items-center justify-center px-4 py-2.5 rounded-lg text-red-400 hover:bg-[#4b0082] hover:text-white transition duration-200"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg><span data-lang="logoutButton">Cerrar Sesión</span></button>
-                    <div class="mt-4 pt-2 border-t border-neutral-700/50 text-center text-xs text-neutral-500 space-x-1">
-                        <a href="/terms.html" target="_blank" class="hover:text-neutral-300" data-lang="termsOfService">Términos de Servicio</a>
+                    <button id="logout-button" class="w-full mt-3 flex items-center justify-center px-4 py-2.5 rounded-xl text-red-400 hover:text-red-200 hover:bg-red-500/15 border border-transparent hover:border-red-500/30 transition-all text-xs font-semibold">
+                        <svg class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                        <span data-lang="logoutButton">Cerrar Sesión</span>
+                    </button>
+                    <div class="mt-3 pt-2 border-t border-white/10 text-center text-[10px] text-neutral-500 space-x-1">
+                        <a href="/terms.html" target="_blank" class="hover:text-neutral-300" data-lang="termsOfService">Términos</a>
                         <span>•</span>
-                        <a href="/privacy.html" target="_blank" class="hover:text-neutral-300" data-lang="privacyPolicy">Política de Privacidad</a>
+                        <a href="/privacy.html" target="_blank" class="hover:text-neutral-300" data-lang="privacyPolicy">Privacidad</a>
                     </div>
                 </div>
             </aside>
             <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden lg:hidden z-20"></div>
 
-            <main class="flex-1 p-6 lg:p-10 overflow-y-auto">
+            <main class="flex-1 p-6 lg:p-10 overflow-y-auto pb-40 lg:pb-10">
                 <div id="dashboard-section" class="page-section">
-                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-8" data-lang="dashboardTitle">Dashboard</h2>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-white mb-8 tracking-tight" data-lang="dashboardTitle">Dashboard</h2>
                     
                     <!-- Stats Grid -->
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                         <!-- Card: Estado de Pantallas -->
-                        <div class="card card-glass p-6 relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
-                                <svg class="w-24 h-24 text-violet-600" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path></svg>
+                        <div class="card card-glass p-6 relative overflow-hidden group border border-white/10 hover:border-violet-500/40">
+                            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-15 transition-opacity pointer-events-none">
+                                <svg class="w-24 h-24 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path></svg>
                             </div>
-                            <h3 class="font-bold text-gray-600 text-sm uppercase tracking-wider" data-lang="dashboardScreenStatus">Estado de Pantallas</h3>
+                            <h3 class="font-bold text-neutral-400 text-xs uppercase tracking-wider" data-lang="dashboardScreenStatus">Estado de Pantallas</h3>
                             <div class="flex items-end gap-6 mt-4 relative z-10">
                                 <div>
-                                    <span id="online-count" class="text-5xl font-extrabold text-emerald-500 tracking-tighter">0</span>
-                                    <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full ml-1 align-top" data-lang="online">Online</span>
+                                    <span id="online-count" class="text-5xl font-extrabold text-emerald-400 tracking-tighter drop-shadow-[0_0_12px_rgba(52,211,153,0.3)]">0</span>
+                                    <span class="text-xs font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full ml-1 align-top" data-lang="online">Online</span>
                                 </div>
                                 <div>
-                                    <span id="offline-count" class="text-5xl font-extrabold text-red-500 tracking-tighter">0</span>
-                                    <span class="text-xs font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded-full ml-1 align-top" data-lang="offline">Offline</span>
+                                    <span id="offline-count" class="text-5xl font-extrabold text-red-400 tracking-tighter">0</span>
+                                    <span class="text-xs font-bold text-red-300 bg-red-950/60 border border-red-500/30 px-2 py-0.5 rounded-full ml-1 align-top" data-lang="offline">Offline</span>
                                 </div>
                             </div>
-                            <a href="/screens" data-route="/screens" class="absolute bottom-4 right-4 text-violet-600 hover:text-violet-800 transition-colors z-10 p-2 hover:bg-violet-50 rounded-full">
+                            <a href="/screens" data-route="/screens" class="absolute bottom-4 right-4 text-violet-400 hover:text-white transition-colors z-10 p-2 hover:bg-white/10 rounded-full">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                             </a>
                         </div>
 
                         <!-- Card: Playlists -->
-                        <div class="card card-glass p-6 relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
-                                <svg class="w-24 h-24 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"></path></svg>
+                        <div class="card card-glass p-6 relative overflow-hidden group border border-white/10 hover:border-cyan-500/40">
+                            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-15 transition-opacity pointer-events-none">
+                                <svg class="w-24 h-24 text-cyan-400" fill="currentColor" viewBox="0 0 20 20"><path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"></path></svg>
                             </div>
-                            <h3 class="font-bold text-gray-600 text-sm uppercase tracking-wider" data-lang="dashboardPlaylists">Playlists</h3>
+                            <h3 class="font-bold text-neutral-400 text-xs uppercase tracking-wider" data-lang="dashboardPlaylists">Playlists</h3>
                             <div class="mt-4 space-y-3 relative z-10">
-                                <div class="flex justify-between items-center border-b border-gray-200/50 pb-2">
-                                    <span class="text-gray-600 font-medium text-sm" data-lang="dashboardVisualPlaylists">Visuales</span>
-                                    <span id="visual-playlist-count" class="text-2xl font-bold text-gray-800">0</span>
+                                <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                                    <span class="text-neutral-400 font-medium text-sm" data-lang="dashboardVisualPlaylists">Visuales</span>
+                                    <span id="visual-playlist-count" class="text-2xl font-bold text-white">0</span>
                                 </div>
                                 <div class="flex justify-between items-center">
-                                    <span class="text-gray-600 font-medium text-sm" data-lang="dashboardMusicPlaylists">Música</span>
-                                    <span id="music-playlist-count" class="text-2xl font-bold text-gray-800">0</span>
+                                    <span class="text-neutral-400 font-medium text-sm" data-lang="dashboardMusicPlaylists">Música</span>
+                                    <span id="music-playlist-count" class="text-2xl font-bold text-white">0</span>
                                 </div>
                             </div>
-                             <a href="/playlists" data-route="/playlists" class="absolute bottom-4 right-4 text-blue-600 hover:text-blue-800 transition-colors z-10 p-2 hover:bg-blue-50 rounded-full">
+                             <a href="/playlists" data-route="/playlists" class="absolute bottom-4 right-4 text-cyan-400 hover:text-white transition-colors z-10 p-2 hover:bg-white/10 rounded-full">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                             </a>
                         </div>
 
                         <!-- Card: Medios -->
-                        <div class="card card-glass p-6 relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
-                                <svg class="w-24 h-24 text-pink-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path></svg>
+                        <div class="card card-glass p-6 relative overflow-hidden group border border-white/10 hover:border-pink-500/40">
+                            <div class="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-15 transition-opacity pointer-events-none">
+                                <svg class="w-24 h-24 text-pink-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path></svg>
                             </div>
-                            <h3 class="font-bold text-gray-600 text-sm uppercase tracking-wider" data-lang="dashboardMediaLibrary">Biblioteca</h3>
+                            <h3 class="font-bold text-neutral-400 text-xs uppercase tracking-wider" data-lang="dashboardMediaLibrary">Biblioteca</h3>
                             <div class="mt-4 relative z-10">
-                                <span id="media-count" class="text-5xl font-extrabold text-gray-800 tracking-tighter">0</span>
-                                <span class="text-sm font-medium text-gray-500 ml-2" data-lang="dashboardTotalFiles">Archivos</span>
+                                <span id="media-count" class="text-5xl font-extrabold text-white tracking-tighter drop-shadow-[0_0_12px_rgba(236,72,153,0.3)]">0</span>
+                                <span class="text-sm font-medium text-neutral-400 ml-2" data-lang="dashboardTotalFiles">Archivos</span>
                             </div>
-                            <!-- NUEVO: Barra de progreso de almacenamiento -->
+                            <!-- Barra de progreso de almacenamiento -->
                             <div class="mt-3 relative z-10 w-3/4">
-                                <div class="w-full bg-gray-200 rounded-full h-1.5 mb-1"><div id="dashboard-storage-bar" class="bg-pink-600 h-1.5 rounded-full" style="width: 0%"></div></div>
-                                <p class="text-xs text-gray-500"><span id="dashboard-storage-used">0 MB</span> / <span id="dashboard-storage-limit">0 MB</span></p>
+                                <div class="w-full bg-neutral-900 rounded-full h-1.5 mb-1 border border-white/5"><div id="dashboard-storage-bar" class="bg-gradient-to-r from-violet-500 to-pink-500 h-1.5 rounded-full" style="width: 0%"></div></div>
+                                <p class="text-xs text-neutral-400"><span id="dashboard-storage-used">0 MB</span> / <span id="dashboard-storage-limit">0 MB</span></p>
                             </div>
-                             <a href="/media" data-route="/media" class="absolute bottom-4 right-4 text-pink-600 hover:text-pink-800 transition-colors z-10 p-2 hover:bg-pink-50 rounded-full">
+                             <a href="/media" data-route="/media" class="absolute bottom-4 right-4 text-pink-400 hover:text-white transition-colors z-10 p-2 hover:bg-white/10 rounded-full">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                             </a>
                         </div>
 
                         <!-- Card: Accesos Rápidos -->
-                        <div class="card card-glass p-6 flex flex-col justify-center space-y-3">
-                            <h3 class="font-bold text-gray-600 text-sm uppercase tracking-wider mb-2" data-lang="dashboardQuickActions">Accesos Rápidos</h3>
-                            <button id="quick-add-screen" class="w-full flex items-center justify-center px-4 py-2.5 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white rounded-xl shadow hover:shadow-lg transform hover:-translate-y-0.5 transition-all font-medium">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                                <span data-lang="addScreen">Añadir Pantalla</span>
+                        <div class="card card-glass p-6 flex flex-col justify-center space-y-3 border border-white/10">
+                            <h3 class="font-bold text-neutral-400 text-xs uppercase tracking-wider mb-0.5 flex items-center gap-2" data-lang="dashboardQuickActions">
+                                <span class="w-2 h-2 rounded-full bg-violet-400 shadow-[0_0_8px_#8b5cf6]"></span>
+                                Accesos Rápidos
+                            </h3>
+                            <button id="quick-add-screen" class="w-full flex items-center justify-between px-4 py-3 bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-2xl shadow-lg shadow-violet-950/60 border border-violet-400/40 transform hover:-translate-y-0.5 transition-all font-semibold group">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-xl bg-white/15 text-white shadow-inner group-hover:scale-110 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                    </div>
+                                    <span class="text-sm" data-lang="addScreen">Añadir Pantalla</span>
+                                </div>
+                                <span class="text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all text-sm font-bold">→</span>
                             </button>
-                            <button id="quick-add-playlist" class="w-full flex items-center justify-center px-4 py-2.5 bg-white border border-gray-200 text-gray-700 rounded-xl shadow-sm hover:bg-gray-50 hover:text-violet-600 hover:border-violet-200 transition-all font-medium">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                <span data-lang="createPlaylist">Crear Playlist</span>
+                            <button id="quick-add-playlist" class="w-full flex items-center justify-between px-4 py-3 bg-white/[0.04] border border-white/10 hover:border-violet-500/50 hover:bg-white/[0.08] text-white rounded-2xl shadow-md transform hover:-translate-y-0.5 transition-all font-semibold group">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-xl bg-violet-500/15 text-violet-400 border border-violet-500/30 group-hover:scale-110 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                    </div>
+                                    <span class="text-sm" data-lang="createPlaylist">Crear Playlist</span>
+                                </div>
+                                <span class="text-white/40 group-hover:text-violet-400 group-hover:translate-x-1 transition-all text-sm font-bold">→</span>
                             </button>
-                             <label for="file-upload" class="w-full flex items-center justify-center px-4 py-2.5 bg-white border border-gray-200 text-gray-700 rounded-xl shadow-sm hover:bg-gray-50 hover:text-violet-600 hover:border-violet-200 transition-all cursor-pointer font-medium">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
-                                <span data-lang="uploadFile">Subir Archivo</span>
+                            <label for="file-upload" class="w-full flex items-center justify-between px-4 py-3 bg-white/[0.04] border border-white/10 hover:border-cyan-500/50 hover:bg-white/[0.08] text-white rounded-2xl shadow-md transform hover:-translate-y-0.5 transition-all cursor-pointer font-semibold group">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 group-hover:scale-110 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                    </div>
+                                    <span class="text-sm" data-lang="uploadFile">Subir Archivo</span>
+                                </div>
+                                <span class="text-white/40 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all text-sm font-bold">↑</span>
                             </label>
-                            <a href="assets/app-release.apk" download class="w-full flex items-center justify-center px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl shadow-md hover:shadow-lg hover:from-emerald-600 hover:to-teal-600 transform hover:-translate-y-0.5 transition-all font-bold">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                                <span data-lang="downloadApk">Descargar App Android</span>
+                            <a href="assets/app-release.apk" download class="w-full flex items-center justify-between px-4 py-3 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white rounded-2xl shadow-lg shadow-emerald-950/50 border border-emerald-400/40 transform hover:-translate-y-0.5 transition-all font-semibold group">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-xl bg-white/15 text-white shadow-inner group-hover:scale-110 transition-transform">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                    </div>
+                                    <span class="text-sm" data-lang="downloadApk">Descargar App Android</span>
+                                </div>
+                                <span class="text-white/60 group-hover:text-white group-hover:translate-y-0.5 transition-all text-sm font-bold">↓</span>
                             </a>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <!-- Recent Uploads -->
-                        <div class="card card-glass p-6 lg:col-span-2">
+                        <div class="card card-glass p-6 lg:col-span-2 border border-white/10">
                             <div class="flex justify-between items-center mb-6">
-                                <h3 class="font-bold text-lg text-gray-800" data-lang="dashboardRecentUploads">Archivos Recientes</h3>
-                                <a href="/media" data-route="/media" class="text-sm text-violet-600 hover:text-violet-800 font-medium hover:underline">Ver todos</a>
+                                <h3 class="font-bold text-lg text-white" data-lang="dashboardRecentUploads">Archivos Recientes</h3>
+                                <a href="/media" data-route="/media" class="text-sm text-cyan-400 hover:text-cyan-300 font-medium hover:underline">Ver todos</a>
                             </div>
                             <div id="recent-uploads-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                                 <!-- Thumbnails will be injected here -->
@@ -584,8 +617,8 @@
                         </div>
 
                         <!-- Recent Activity -->
-                        <div class="card card-glass p-6">
-                            <h3 class="font-bold text-lg text-gray-800 mb-6" data-lang="dashboardRecentActivity">Actividad Reciente</h3>
+                        <div class="card card-glass p-6 border border-white/10">
+                            <h3 class="font-bold text-lg text-white mb-6" data-lang="dashboardRecentActivity">Actividad Reciente</h3>
                             <div id="recent-activity-container" class="space-y-3">
                                 <!-- La actividad reciente se insertará aquí -->
                             </div>
@@ -594,8 +627,8 @@
                 </div>
                 <div id="media-section" class="page-section hidden">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-800" data-lang="mediaTitle">Gestión de Medios</h2>
-                        <div class="flex flex-wrap items-center justify-start sm:justify-end gap-4 mt-4 sm:mt-0">
+                        <h2 class="text-3xl lg:text-4xl font-bold text-white tracking-tight" data-lang="mediaTitle">Gestión de Medios</h2>
+                        <div class="flex flex-wrap items-center justify-start sm:justify-end gap-3 mt-4 sm:mt-0">
                             <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn-gemini">
                                 <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                     <defs>
@@ -614,47 +647,56 @@
                                 <span data-lang="designOnCanva">Diseñar en Canva</span>
                             </a>
                             <label for="file-upload" class="btn-primary cursor-pointer">
-                                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                                 <span data-lang="uploadFile">Subir Archivo</span>
                             </label>
                         </div>
                         <input id="file-upload" type="file" class="hidden" accept="image/jpeg,image/png,video/mp4,audio/mpeg,.mp3,audio/wav,.wav">
                     </div>
-                    <div id="upload-progress-container" class="mt-4 w-full bg-gray-200 rounded-full h-2.5 hidden">
-                        <div id="upload-progress-bar" class="bg-violet-600 h-2.5 rounded-full" style="width: 0%"></div>
+                    <div id="upload-progress-container" class="mt-4 w-full bg-neutral-900 rounded-full h-2.5 hidden border border-white/10">
+                        <div id="upload-progress-bar" class="bg-gradient-to-r from-cyan-400 to-violet-600 h-2.5 rounded-full" style="width: 0%"></div>
                     </div>
                     <!-- Banner de Límite / Compra en Biblioteca de Medios -->
-                    <div id="media-upgrade-banner" class="hidden mt-6 p-4 rounded-xl bg-violet-50 border border-violet-100 flex items-center justify-between gap-4">
+                    <div id="media-upgrade-banner" class="hidden mt-6 p-4 rounded-2xl bg-violet-950/40 border border-violet-500/20 backdrop-blur-md flex items-center justify-between gap-4">
                         <div class="flex items-center space-x-3">
-                            <div class="p-2 bg-violet-600 text-white rounded-lg">
+                            <div class="p-2.5 bg-violet-600/80 text-white rounded-xl shadow-lg shadow-violet-900/50">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                             </div>
                             <div>
-                                <p class="text-xs text-gray-700 font-semibold" data-lang="mediaUpgradeBannerTitle">Límite de Almacenamiento: Plan Gratuito (0MB)</p>
-                                <p class="text-[10px] text-gray-500" data-lang="mediaUpgradeBannerDesc">Aumenta tu espacio de almacenamiento contratando licencias de pantallas en tu cuenta.</p>
+                                <p class="text-xs text-white font-semibold" data-lang="mediaUpgradeBannerTitle">Límite de Almacenamiento: Plan Gratuito (0MB)</p>
+                                <p class="text-[11px] text-neutral-400" data-lang="mediaUpgradeBannerDesc">Aumenta tu espacio de almacenamiento contratando licencias de pantallas en tu cuenta.</p>
                             </div>
                         </div>
-                        <a href="/account" data-route="/account" class="px-4 py-2 bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold rounded-lg shadow transition-colors shrink-0">
+                        <a href="/account" data-route="/account" class="btn-primary text-xs shrink-0">
                             <span data-lang="sidebarUpgradeBtn">Actualizar Plan</span>
                         </a>
                     </div>
                     <div class="mt-8 space-y-10">
                         <div>
-                            <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2" data-lang="mediaImagesTitle">Imágenes</h3>
+                            <h3 class="text-xl font-bold text-white mb-4 border-b border-white/10 pb-3 flex items-center gap-2" data-lang="mediaImagesTitle">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400"></span>
+                                Imágenes
+                            </h3>
                             <div id="media-gallery-images" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
-                                <p class="placeholder-text text-gray-400 col-span-full" data-lang="noImages">No hay imágenes.</p>
+                                <p class="placeholder-text text-neutral-500 col-span-full py-4 text-center" data-lang="noImages">No hay imágenes.</p>
                             </div>
                         </div>
                         <div>
-                            <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2" data-lang="mediaVideosTitle">Videos</h3>
+                            <h3 class="text-xl font-bold text-white mb-4 border-b border-white/10 pb-3 flex items-center gap-2" data-lang="mediaVideosTitle">
+                                <span class="w-2.5 h-2.5 rounded-full bg-violet-400 shadow-sm shadow-violet-400"></span>
+                                Videos
+                            </h3>
                             <div id="media-gallery-videos" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
-                                <p class="placeholder-text text-gray-400 col-span-full" data-lang="noVideos">No hay videos.</p>
+                                <p class="placeholder-text text-neutral-500 col-span-full py-4 text-center" data-lang="noVideos">No hay videos.</p>
                             </div>
                         </div>
                         <div>
-                            <h3 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2" data-lang="mediaAudioTitle">Audio</h3>
+                            <h3 class="text-xl font-bold text-white mb-4 border-b border-white/10 pb-3 flex items-center gap-2" data-lang="mediaAudioTitle">
+                                <span class="w-2.5 h-2.5 rounded-full bg-pink-400 shadow-sm shadow-pink-400"></span>
+                                Audio
+                            </h3>
                             <div id="media-gallery-audio" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
-                                <p class="placeholder-text text-gray-400 col-span-full" data-lang="noAudio">No hay archivos de audio.</p>
+                                <p class="placeholder-text text-neutral-500 col-span-full py-4 text-center" data-lang="noAudio">No hay archivos de audio.</p>
                             </div>
                         </div>
                     </div>
@@ -662,7 +704,7 @@
 
                 <div id="playlists-section" class="page-section hidden h-full flex flex-col">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-800" data-lang="playlistsTitle">Playlists</h2>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-white tracking-tight" data-lang="playlistsTitle">Playlists</h2>
                         <button id="add-playlist-btn" class="btn-primary mt-4 sm:mt-0">
                             <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
@@ -672,21 +714,21 @@
                         </button>
                     </div>
                 
-                    <div class="flex-1 mt-8 flex flex-col lg:flex-row gap-6 lg:h-full lg:overflow-hidden p-4">
+                    <div class="flex-1 mt-8 flex flex-col lg:flex-row gap-6 lg:h-full lg:overflow-hidden p-1">
                 
-                        <div class="w-full lg:w-1/3 xl:w-1/4 flex flex-col card card-glass p-6">
-                            <h3 class="text-xl font-semibold text-gray-800 mb-4" data-lang="myPlaylists">Mis Playlists</h3>
+                        <div class="w-full lg:w-1/3 xl:w-1/4 flex flex-col card card-glass p-6 border border-white/10">
+                            <h3 class="text-xl font-bold text-white mb-4" data-lang="myPlaylists">Mis Playlists</h3>
                             <div id="playlists-list"
-                                class="space-y-2 pr-2 bg-white/60 rounded-md p-2 pb-12 min-h-[200px] lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+                                class="space-y-2 pr-2 bg-neutral-950/40 rounded-xl p-2 pb-12 min-h-[200px] lg:min-h-0 lg:flex-1 lg:overflow-y-auto border border-white/5">
                             </div>
                         </div>
                 
                         <div class="w-full lg:w-2/3 xl:w-3/4 flex flex-col">
                             <div id="playlist-editor" class="flex-1 flex-col hidden h-full">
                                 <div class="flex justify-between items-center mb-4">
-                                    <h3 id="playlist-editor-title" class="text-2xl font-bold text-gray-800"></h3>
+                                    <h3 id="playlist-editor-title" class="text-2xl font-bold text-white"></h3>
                                     <button id="delete-playlist-btn"
-                                        class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-full transition-transform transform hover:scale-110"><svg
+                                        class="bg-red-600/90 hover:bg-red-600 text-white p-2.5 rounded-full transition-transform transform hover:scale-110 shadow-lg shadow-red-950/50"><svg
                                             class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
@@ -694,50 +736,49 @@
                                         </svg></button>
                                 </div>
                 
-                                <div class="flex-1 flex flex-col md:flex-row gap-6 min-h-0 md:h-full md:overflow-hidden p-4">
-                                    <div class="w-full md:w-1/2 flex flex-col card card-glass p-6">
-                                        <h4 class="text-lg font-semibold text-gray-800 mb-3" data-lang="mediaLibrary">Biblioteca de
-                                            Medios y URLs
-                                        </h4>
+                                <div class="flex-1 flex flex-col md:flex-row gap-6 min-h-0 md:h-full md:overflow-hidden">
+                                    <div class="w-full md:w-1/2 flex flex-col card card-glass p-6 border border-white/10">
+                                        <h4 class="text-lg font-semibold text-white mb-3" data-lang="mediaLibrary">Biblioteca de Medios y URLs</h4>
                                         <!-- Sección para Añadir Contenido -->
-                                        <div class="flex-shrink-0 space-y-3 border-b border-gray-300 pb-4 mb-4">
+                                        <div class="flex-shrink-0 space-y-3 border-b border-white/10 pb-4 mb-4">
                                                 <form id="add-url-form">
                                                     <label for="url-input" class="sr-only">Añadir URL</label>
                                                     <input type="url" id="url-input" data-lang-placeholder="addUrlPlaceholder" class="custom-select w-full" placeholder="Pegar URL de YouTube o página web">
-                                                    <button type="submit" class="btn-primary w-full mt-2" data-lang="addUrlButton">Añadir URL</button>
+                                                    <button type="submit" class="btn-primary w-full mt-2" data-lang="addUrlButton">
+                                                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                                                        <span>Añadir URL</span>
+                                                    </button>
                                                 </form>
                                                 <button id="add-clock-item-btn" class="btn-secondary w-full flex items-center justify-center">
-                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                                    <svg class="w-5 h-5 mr-2 text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.6)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                                     <span data-lang="addClock">Añadir Reloj Digital</span>
                                                 </button>
                                                 <button id="add-weather-item-btn" class="btn-secondary w-full flex items-center justify-center">
-                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                                                    <svg class="w-5 h-5 mr-2 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
                                                     <span data-lang="addWeather">Añadir Resumen del Clima</span>
                                                 </button>
                                                 <button id="add-qr-fullscreen-item-btn" class="btn-secondary w-full flex items-center justify-center">
-                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path><path d="M3 10v4M21 10v4M10 3h4M10 21h4"></path></svg>
+                                                    <svg class="w-5 h-5 mr-2 text-fuchsia-400 drop-shadow-[0_0_8px_rgba(232,121,249,0.6)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path><path d="M3 10v4M21 10v4M10 3h4M10 21h4"></path></svg>
                                                     <span data-lang="addQrFullscreen">Añadir QR a Pantalla Completa</span>
                                                 </button>
                                         </div>
-                                        <!-- Sección de la Biblioteca (ahora con más espacio) -->
-                                        <div class="bg-white/60 rounded-md p-2 pb-12 flex-1 overflow-y-auto">
+                                        <!-- Sección de la Biblioteca -->
+                                        <div class="bg-neutral-950/40 rounded-xl p-3 pb-12 flex-1 overflow-y-auto border border-white/5">
                                             <div id="playlist-media-library" class="grid grid-cols-2 gap-3"></div>
                                         </div>
                                     </div>
-                                    <div class="w-full md:w-1/2 flex flex-col card card-glass p-6">
-                                        <h4 class="text-lg font-semibold text-gray-800 mb-3" data-lang="playlistContent">Contenido de la
-                                            Playlist</h4>
+                                    <div class="w-full md:w-1/2 flex flex-col card card-glass p-6 border border-white/10">
+                                        <h4 class="text-lg font-semibold text-white mb-3" data-lang="playlistContent">Contenido de la Playlist</h4>
                                         <div id="playlist-content-area"
-                                            class="space-y-2 bg-white/60 rounded-md p-2 pb-12 min-h-[300px] md:min-h-0 md:flex-1 md:overflow-y-auto">
+                                            class="space-y-2 bg-neutral-950/40 rounded-xl p-3 pb-12 min-h-[300px] md:min-h-0 md:flex-1 md:overflow-y-auto border border-white/5">
                                         </div>
                                     </div>
                                 </div>
                             </div>
                 
                             <div id="playlist-placeholder"
-                                class="flex-1 flex items-center justify-center card card-glass">
-                                <p class="text-gray-500 text-center p-4" data-lang="playlistPlaceholder">Selecciona una playlist para
-                                    editar o crea una nueva.</p>
+                                class="flex-1 flex items-center justify-center card card-glass border border-white/10">
+                                <p class="text-neutral-400 text-center p-4" data-lang="playlistPlaceholder">Selecciona una playlist para editar o crea una nueva.</p>
                             </div>
                         </div>
                     </div>
@@ -746,8 +787,7 @@
 
                 <div id="music-playlists-section" class="page-section hidden h-full flex flex-col">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-800" data-lang="musicPlaylistsTitle">Playlists de Música
-                        </h2>
+                        <h2 class="text-3xl lg:text-4xl font-bold text-white tracking-tight" data-lang="musicPlaylistsTitle">Playlists de Música</h2>
                         <button id="add-music-playlist-btn" class="btn-primary mt-4 sm:mt-0">
                             <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6">
@@ -757,21 +797,20 @@
                         </button>
                     </div>
                 
-                    <div class="flex-1 mt-8 flex flex-col lg:flex-row gap-6 lg:h-full lg:overflow-hidden p-4">
-                        <div class="w-full lg:w-1/3 xl:w-1/4 flex flex-col card card-glass p-6">
-                            <h3 class="text-xl font-semibold text-gray-800 mb-4" data-lang="myMusicPlaylists">Mis Playlists de Música
-                            </h3>
+                    <div class="flex-1 mt-8 flex flex-col lg:flex-row gap-6 lg:h-full lg:overflow-hidden p-1">
+                        <div class="w-full lg:w-1/3 xl:w-1/4 flex flex-col card card-glass p-6 border border-white/10">
+                            <h3 class="text-xl font-bold text-white mb-4" data-lang="myMusicPlaylists">Mis Playlists de Música</h3>
                             <div id="music-playlists-list"
-                                class="space-y-2 pr-2 bg-white/60 rounded-md p-2 pb-12 min-h-[200px] lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+                                class="space-y-2 pr-2 bg-neutral-950/40 rounded-xl p-2 pb-12 min-h-[200px] lg:min-h-0 lg:flex-1 lg:overflow-y-auto border border-white/5">
                             </div>
                         </div>
                 
                         <div class="w-full lg:w-2/3 xl:w-3/4 flex flex-col">
                             <div id="music-playlist-editor" class="flex-1 flex-col hidden h-full">
                                 <div class="flex justify-between items-center mb-4">
-                                    <h3 id="music-playlist-editor-title" class="text-2xl font-bold text-gray-800"></h3>
+                                    <h3 id="music-playlist-editor-title" class="text-2xl font-bold text-white"></h3>
                                     <button id="delete-music-playlist-btn"
-                                        class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-full transition-transform transform hover:scale-110"><svg
+                                        class="bg-red-600/90 hover:bg-red-600 text-white p-2.5 rounded-full transition-transform transform hover:scale-110 shadow-lg shadow-red-950/50"><svg
                                             class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
@@ -779,28 +818,25 @@
                                         </svg></button>
                                 </div>
                 
-                                <div class="flex-1 flex flex-col md:flex-row gap-6 min-h-0 md:h-full md:overflow-hidden p-4">
-                                    <div class="w-full md:w-1/2 flex flex-col card card-glass p-6">
-                                        <h4 class="text-lg font-semibold text-gray-800 mb-3" data-lang="audioLibrary">Biblioteca de
-                                            Audio</h4>
-                                        <div class="bg-white/60 rounded-md p-2 pb-12 min-h-[300px] md:min-h-0 md:flex-1 md:overflow-y-auto">
+                                <div class="flex-1 flex flex-col md:flex-row gap-6 min-h-0 md:h-full md:overflow-hidden">
+                                    <div class="w-full md:w-1/2 flex flex-col card card-glass p-6 border border-white/10">
+                                        <h4 class="text-lg font-semibold text-white mb-3" data-lang="audioLibrary">Biblioteca de Audio</h4>
+                                        <div class="bg-neutral-950/40 rounded-xl p-3 pb-12 min-h-[300px] md:min-h-0 md:flex-1 md:overflow-y-auto border border-white/5">
                                             <div id="music-playlist-media-library" class="grid grid-cols-2 gap-3"></div>
                                         </div>
                                     </div>
-                                    <div class="w-full md:w-1/2 flex flex-col card card-glass p-6">
-                                        <h4 class="text-lg font-semibold text-gray-800 mb-3" data-lang="musicPlaylistContent">Contenido
-                                            de la Playlist</h4>
+                                    <div class="w-full md:w-1/2 flex flex-col card card-glass p-6 border border-white/10">
+                                        <h4 class="text-lg font-semibold text-white mb-3" data-lang="musicPlaylistContent">Contenido de la Playlist</h4>
                                         <div id="music-playlist-content-area"
-                                            class="space-y-2 bg-white/60 rounded-md p-2 pb-12 min-h-[300px] md:min-h-0 md:flex-1 md:overflow-y-auto">
+                                            class="space-y-2 bg-neutral-950/40 rounded-xl p-3 pb-12 min-h-[300px] md:min-h-0 md:flex-1 md:overflow-y-auto border border-white/5">
                                         </div>
                                     </div>
                                 </div>
                             </div>
                 
                             <div id="music-playlist-placeholder"
-                                class="flex-1 flex items-center justify-center card card-glass">
-                                <p class="text-gray-500 text-center p-4" data-lang="musicPlaylistPlaceholder">Selecciona una playlist de
-                                    música para editar o crea una nueva.</p>
+                                class="flex-1 flex items-center justify-center card card-glass border border-white/10">
+                                <p class="text-neutral-400 text-center p-4" data-lang="musicPlaylistPlaceholder">Selecciona una playlist de música para editar o crea una nueva.</p>
                             </div>
                         </div>
                     </div>
@@ -808,21 +844,24 @@
 
                 <div id="screens-section" class="page-section hidden">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-800" data-lang="screensTitle">Gestión de Pantallas</h2>
+                        <h2 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight" data-lang="screensTitle">Gestión de Pantallas</h2>
                         <button id="add-screen-btn" class="btn-primary mt-4 sm:mt-0">
                             <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                             <span data-lang="addScreen">Añadir Pantalla</span>
                         </button>
                     </div>
                     <!-- Banner de Límite / Compra en Pantallas -->
-                    <div id="screens-upgrade-banner" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-r from-violet-500 to-indigo-600 text-white shadow-lg border border-violet-400/20 relative overflow-hidden group">
-                        <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-white/10 rounded-full blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+                    <div id="screens-upgrade-banner" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-r from-violet-950/80 via-indigo-950/70 to-neutral-900/90 text-white shadow-2xl border border-violet-500/30 backdrop-blur-xl relative overflow-hidden group">
+                        <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-violet-600/20 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-500 pointer-events-none"></div>
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
                             <div>
-                                <h3 class="text-lg font-bold" data-lang="screensUpgradeBannerTitle">¡Empieza a conectar tus pantallas!</h3>
-                                <p class="text-xs text-violet-100 mt-1" data-lang="screensUpgradeBannerDesc">Actualmente te encuentras en el Plan Gratuito. Contrata licencias para activar tus pantallas y transmitir contenido.</p>
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2" data-lang="screensUpgradeBannerTitle">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00fff7]"></span>
+                                    ¡Empieza a conectar tus pantallas!
+                                </h3>
+                                <p class="text-xs text-neutral-300 mt-1" data-lang="screensUpgradeBannerDesc">Actualmente te encuentras en el Plan Gratuito. Contrata licencias para activar tus pantallas y transmitir contenido.</p>
                             </div>
-                            <a href="/account" data-route="/account" class="inline-flex items-center justify-center px-5 py-2.5 bg-white text-violet-700 font-bold rounded-xl shadow hover:bg-violet-50 transition-colors shrink-0 text-sm">
+                            <a href="/account" data-route="/account" class="inline-flex items-center justify-center px-5 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-violet-600/30 transition-all shrink-0 text-sm border border-violet-400/30">
                                 <span data-lang="screensUpgradeBannerBtn">Contratar Pantallas</span>
                                 <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                             </a>
@@ -832,7 +871,7 @@
                 </div>
                 <div id="groups-section" class="page-section hidden h-full flex flex-col">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-                        <h2 class="text-3xl lg:text-4xl font-bold text-gray-800" data-lang="groupsTitle">Grupos de Pantallas</h2>
+                        <h2 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight" data-lang="groupsTitle">Grupos de Pantallas</h2>
                         <button id="add-group-btn" class="btn-primary mt-4 sm:mt-0">
                             <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                             <span data-lang="createGroup">Crear Grupo</span>
@@ -840,104 +879,112 @@
                     </div>
                 
                     <div class="flex-1 mt-8 flex flex-col lg:flex-row gap-6 lg:h-full lg:overflow-hidden p-4">
-                        <div class="w-full lg:w-1/3 xl:w-1/4 flex flex-col card card-glass p-6">
-                            <h3 class="text-xl font-semibold text-gray-800 mb-4" data-lang="myGroups">Mis Grupos</h3>
-                            <div id="groups-list" class="space-y-2 pr-2 bg-white/60 rounded-md p-2 pb-12 min-h-[200px] lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+                        <div class="w-full lg:w-1/3 xl:w-1/4 flex flex-col card card-glass p-6 border border-white/10">
+                            <h3 class="text-xl font-semibold text-white mb-4" data-lang="myGroups">Mis Grupos</h3>
+                            <div id="groups-list" class="space-y-2 pr-2 bg-neutral-950/40 rounded-xl p-2 pb-12 min-h-[200px] lg:min-h-0 lg:flex-1 lg:overflow-y-auto border border-white/5">
                                 <!-- La lista de grupos se insertará aquí -->
                             </div>
                         </div>
                 
                         <div class="w-full lg:w-2/3 xl:w-3/4 flex flex-col">
-                            <div id="group-editor" class="flex-1 flex-col hidden h-full card card-glass p-6">
+                            <div id="group-editor" class="flex-1 flex-col hidden h-full card card-glass p-6 border border-white/10">
                                 <div class="flex justify-between items-center mb-6">
-                                    <h3 id="group-editor-title" class="text-2xl font-bold text-gray-800"></h3>
-                                    <button id="delete-group-btn" class="bg-red-600 hover:bg-red-700 text-white p-2 rounded-full transition-transform transform hover:scale-110" title="Eliminar Grupo">
+                                    <h3 id="group-editor-title" class="text-2xl font-bold text-white"></h3>
+                                    <button id="delete-group-btn" class="bg-red-600/80 hover:bg-red-600 text-white p-2.5 rounded-full transition-all transform hover:scale-110 shadow-lg shadow-red-600/20 border border-red-500/30" title="Eliminar Grupo">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                                     </button>
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                                     <div>
-                                        <h4 class="text-lg font-semibold text-gray-700 mb-3" data-lang="groupAssignPlaylist">Asignar Playlist al Grupo</h4>
+                                        <h4 class="text-lg font-semibold text-white mb-3" data-lang="groupAssignPlaylist">Asignar Playlist al Grupo</h4>
                                         <!-- Selector de Modo de Programación para Grupos -->
-                                        <div class="flex items-center gap-4 mb-4">
-                                            <label class="flex items-center text-sm"><input type="radio" name="group-scheduling-mode" value="simple" class="group-scheduling-mode-radio"> <span class="ml-2" data-lang="simpleMode">Simple</span></label>
-                                            <label class="flex items-center text-sm"><input type="radio" name="group-scheduling-mode" value="advanced" class="group-scheduling-mode-radio"> <span class="ml-2" data-lang="advancedMode">Avanzado</span></label>
+                                        <div class="flex items-center gap-4 mb-4 text-neutral-300">
+                                            <label class="flex items-center text-sm cursor-pointer"><input type="radio" name="group-scheduling-mode" value="simple" class="group-scheduling-mode-radio accent-violet-500"> <span class="ml-2" data-lang="simpleMode">Simple</span></label>
+                                            <label class="flex items-center text-sm cursor-pointer"><input type="radio" name="group-scheduling-mode" value="advanced" class="group-scheduling-mode-radio accent-violet-500"> <span class="ml-2" data-lang="advancedMode">Avanzado</span></label>
                                         </div>
                                         <!-- Contenedor para modo Simple del Grupo -->
                                         <div id="group-simple-schedule-container" class="space-y-3">
                                             <div class="space-y-3">
                                                 <div>
-                                                    <label for="group-music-playlist-select" class="text-sm font-medium text-gray-600" data-lang="musicPlaylist">Playlist de Música</label>
+                                                    <label for="group-music-playlist-select" class="text-sm font-medium text-neutral-300" data-lang="musicPlaylist">Playlist de Música</label>
                                                     <select id="group-music-playlist-select" class="custom-select mt-1"></select>
                                                 </div>
                                                 <div>
-                                                    <label for="group-playlist-select" class="text-sm font-medium text-gray-600" data-lang="visualPlaylist">Playlist Visual</label>
+                                                    <label for="group-playlist-select" class="text-sm font-medium text-neutral-300" data-lang="visualPlaylist">Playlist Visual</label>
                                                     <select id="group-playlist-select" class="custom-select mt-1"></select>
                                                 </div>
                                             </div>
                                         </div>
                                         <!-- Contenedor para modo Avanzado del Grupo -->
                                         <div id="group-advanced-schedule-container" class="hidden">
-                                            <div id="group-schedule-summary-list" class="space-y-2 mb-2 max-h-24 overflow-y-auto pr-1 border rounded-md p-1 bg-gray-50">
+                                            <div id="group-schedule-summary-list" class="space-y-2 mb-3 max-h-32 overflow-y-auto pr-1 border border-white/10 rounded-xl p-2 bg-neutral-950/60">
                                                 <!-- El resumen de los horarios se insertará aquí -->
                                             </div>
                                             <button id="manage-group-schedule-btn" class="w-full btn-secondary" data-lang="manageSchedule">Gestionar Horarios</button>
                                         </div>
                                     </div>
                                     <div>
-                                        <h4 class="text-lg font-semibold text-gray-700 mb-3" data-lang="groupScreens">Pantallas en este Grupo</h4>
-                                        <div id="group-screens-list" class="space-y-2 max-h-64 overflow-y-auto bg-white/60 p-3 pb-12 rounded-md border"></div>
+                                        <h4 class="text-lg font-semibold text-white mb-3" data-lang="groupScreens">Pantallas en este Grupo</h4>
+                                        <div id="group-screens-list" class="space-y-2 max-h-64 overflow-y-auto bg-neutral-950/40 p-3 pb-12 rounded-xl border border-white/5"></div>
                                     </div>
                                 </div>
                             </div>
-                            <div id="group-placeholder" class="flex-1 flex items-center justify-center card card-glass">
-                                <p class="text-gray-500 text-center p-4" data-lang="groupPlaceholder">Selecciona un grupo para editar o crea uno nuevo.</p>
+                            <div id="group-placeholder" class="flex-1 flex items-center justify-center card card-glass border border-white/10">
+                                <p class="text-neutral-400 text-center p-4" data-lang="groupPlaceholder">Selecciona un grupo para editar o crea uno nuevo.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div id="admin-section" class="page-section hidden">
-                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-6" data-lang="adminTitle">Gestión de Clientes</h2>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-6" data-lang="adminTitle">Gestión de Clientes</h2>
                 
                     <!-- Resumen del Pool de Recursos -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                        <div class="card card-glass p-6">
-                            <h3 class="font-bold text-lg text-gray-800" data-lang="adminScreensPool">Pool de Pantallas</h3>
-                            <p class="mt-2 text-4xl font-bold text-gray-800">
+                        <div class="card card-glass p-6 border border-white/10 relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-cyan-500/10 rounded-full blur-xl pointer-events-none"></div>
+                            <h3 class="font-bold text-lg text-white flex items-center gap-2" data-lang="adminScreensPool">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00fff7]"></span>
+                                Pool de Pantallas
+                            </h3>
+                            <p class="mt-3 text-4xl font-extrabold text-cyan-400 drop-shadow-[0_0_12px_rgba(0,255,247,0.3)]">
                                 <span id="reseller-used-screens">0</span> / <span id="reseller-total-screens">0</span>
                             </p>
-                            <p class="text-sm text-gray-500" data-lang="adminAssigned">asignadas</p>
+                            <p class="text-sm text-neutral-400 mt-1" data-lang="adminAssigned">asignadas</p>
                         </div>
-                        <div class="card card-glass p-6">
-                            <h3 class="font-bold text-lg text-gray-800" data-lang="adminStoragePool">Pool de Almacenamiento</h3>
-                            <p class="mt-2 text-4xl font-bold text-gray-800">
+                        <div class="card card-glass p-6 border border-white/10 relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-violet-500/10 rounded-full blur-xl pointer-events-none"></div>
+                            <h3 class="font-bold text-lg text-white flex items-center gap-2" data-lang="adminStoragePool">
+                                <span class="w-2 h-2 rounded-full bg-violet-400 shadow-[0_0_8px_#8b5cf6]"></span>
+                                Pool de Almacenamiento
+                            </h3>
+                            <p class="mt-3 text-4xl font-extrabold text-violet-400 drop-shadow-[0_0_12px_rgba(139,92,246,0.3)]">
                                 <span id="reseller-used-storage">0 GB</span> / <span id="reseller-total-storage">0 GB</span>
                             </p>
-                            <p class="text-sm text-gray-500" data-lang="adminAssigned">asignado</p>
+                            <p class="text-sm text-neutral-400 mt-1" data-lang="adminAssigned">asignado</p>
                         </div>
                     </div>
                 
                     <!-- Tabla de Clientes -->
-                    <div class="card card-glass p-0">
-                        <div class="flex justify-between items-center p-6">
-                            <h3 class="text-xl font-bold text-gray-800" data-lang="adminClientsList">Lista de Clientes</h3>
+                    <div class="card card-glass p-0 border border-white/10 overflow-hidden">
+                        <div class="flex justify-between items-center p-6 border-b border-white/10">
+                            <h3 class="text-xl font-bold text-white" data-lang="adminClientsList">Lista de Clientes</h3>
                             <button id="add-client-btn" class="btn-primary">
                                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                                 <span data-lang="adminAddClient">Crear Cliente</span>
                             </button>
                         </div>
                         <div class="overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-200">
-                                <thead class="bg-gray-50">
+                            <table class="min-w-full divide-y divide-white/10">
+                                <thead class="bg-neutral-950/70">
                                     <tr>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" data-lang="adminClientAccount">Cuenta</th>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" data-lang="adminClientScreens">Pantallas</th>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" data-lang="adminClientStorage">Almacenamiento</th>
-                                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" data-lang="adminClientActions">Acciones</th>
+                                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-neutral-400 uppercase tracking-wider" data-lang="adminClientAccount">Cuenta</th>
+                                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-neutral-400 uppercase tracking-wider" data-lang="adminClientScreens">Pantallas</th>
+                                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-neutral-400 uppercase tracking-wider" data-lang="adminClientStorage">Almacenamiento</th>
+                                        <th scope="col" class="px-6 py-3.5 text-left text-xs font-semibold text-neutral-400 uppercase tracking-wider" data-lang="adminClientActions">Acciones</th>
                                     </tr>
                                 </thead>
-                                <tbody id="reseller-clients-table-body" class="bg-white divide-y divide-gray-200">
+                                <tbody id="reseller-clients-table-body" class="bg-neutral-900/30 divide-y divide-white/5">
                                     <!-- Las filas de los clientes se insertarán aquí -->
                                 </tbody>
                             </table>
@@ -949,34 +996,34 @@
                 <!-- ======== SECCIÓN MI CUENTA ==================== -->
                 <!-- =============================================== -->
                 <div id="account-section" class="page-section hidden">
-                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-6" data-lang="accountTitle">Mi Cuenta</h2>
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-6" data-lang="accountTitle">Mi Cuenta</h2>
                     <div class="max-w-2xl mx-auto space-y-6">
-                        <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <div class="card card-glass p-8 border border-white/10">
                             <form id="account-form" class="grid grid-cols-1 md:grid-cols-2 gap-6"></form>
                         </div>
                         
                         <!-- Suscripción / Plan de Pantallas -->
-                        <div class="bg-gradient-to-br from-white to-violet-50/20 p-8 rounded-3xl border border-violet-100 shadow-xl space-y-8 relative overflow-hidden group">
+                        <div class="card card-glass p-8 border border-white/10 space-y-8 relative overflow-hidden group">
                             <!-- Fondo decorativo abstracto con degradado suave -->
-                            <div class="absolute -top-12 -right-12 w-32 h-32 bg-violet-100/40 rounded-full blur-2xl pointer-events-none group-hover:scale-110 transition-transform duration-500"></div>
+                            <div class="absolute -top-12 -right-12 w-40 h-40 bg-violet-600/20 rounded-full blur-3xl pointer-events-none group-hover:scale-110 transition-transform duration-500"></div>
                             
                             <div class="flex items-center space-x-3">
-                                <div class="p-3 bg-violet-600 text-white rounded-2xl shadow-lg shadow-violet-600/20">
+                                <div class="p-3 bg-gradient-to-br from-violet-600 to-indigo-600 text-white rounded-2xl shadow-lg shadow-violet-600/30 border border-violet-400/20">
                                     <!-- Icono de TV/Pantalla -->
                                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                                 </div>
                                 <div>
-                                    <h3 class="text-2xl font-extrabold text-gray-800 tracking-tight" data-lang="subscriptionSectionTitle">Mi Plan de Pantallas</h3>
-                                    <p class="text-xs text-gray-400" data-lang="pricingSubtitle">Precios dinámicos por volumen</p>
+                                    <h3 class="text-2xl font-extrabold text-white tracking-tight" data-lang="subscriptionSectionTitle">Mi Plan de Pantallas</h3>
+                                    <p class="text-xs text-neutral-400" data-lang="pricingSubtitle">Precios dinámicos por volumen</p>
                                 </div>
                             </div>
 
-                            <div id="subscription-status-container" class="p-5 rounded-2xl bg-neutral-50 border border-neutral-100 flex justify-between items-center transition-all duration-300 hover:shadow-inner">
+                            <div id="subscription-status-container" class="p-5 rounded-2xl bg-neutral-950/60 border border-white/10 flex justify-between items-center transition-all duration-300">
                                 <div>
-                                    <span class="text-xs text-gray-400 uppercase tracking-wider font-bold block" data-lang="currentPlanLabel">Plan actual:</span>
-                                    <span id="current-plan-name" class="font-extrabold text-lg text-violet-600 mt-1 block">Plan Gratuito (0 TVs / 0MB)</span>
+                                    <span class="text-xs text-neutral-400 uppercase tracking-wider font-bold block" data-lang="currentPlanLabel">Plan actual:</span>
+                                    <span id="current-plan-name" class="font-extrabold text-lg text-white mt-1 block">Plan Gratuito (0 TVs / 0MB)</span>
                                 </div>
-                                <div class="px-3 py-1 text-xs font-semibold rounded-full bg-violet-50 text-violet-700 animate-pulse border border-violet-100" id="current-plan-badge">
+                                <div class="px-3 py-1 text-xs font-semibold rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30" id="current-plan-badge">
                                     Gratis
                                 </div>
                             </div>
@@ -984,30 +1031,30 @@
                             <!-- Contenedor de Compra (Checkout) -->
                             <div id="checkout-pricing-container" class="space-y-6">
                                 <div class="space-y-2">
-                                    <h4 class="text-sm font-bold text-gray-700" data-lang="pricingTitle">Elige tu Plan de Pantallas</h4>
+                                    <h4 class="text-sm font-bold text-neutral-200" data-lang="pricingTitle">Elige tu Plan de Pantallas</h4>
                                     <!-- Contenedor con selector interactivo más estilizado -->
-                                    <div class="flex items-center justify-between p-4 bg-white border border-gray-100 rounded-2xl shadow-sm hover:border-violet-200 transition-colors">
+                                    <div class="flex items-center justify-between p-4 bg-neutral-950/60 border border-white/10 rounded-2xl">
                                         <div class="flex items-center space-x-3">
-                                            <label for="checkout-screens-qty" class="text-sm text-gray-500 font-medium" data-lang="screensCount">Número de Pantallas:</label>
-                                            <input type="number" id="checkout-screens-qty" min="1" max="100" value="1" class="w-16 px-2 py-1.5 font-bold text-center border-b-2 border-violet-600 focus:outline-none focus:border-violet-700 text-lg text-gray-800 transition-colors">
+                                            <label for="checkout-screens-qty" class="text-sm text-neutral-300 font-medium" data-lang="screensCount">Número de Pantallas:</label>
+                                            <input type="number" id="checkout-screens-qty" min="1" max="100" value="1" class="w-16 px-2 py-1.5 font-bold text-center border-b-2 border-violet-500 bg-neutral-900/80 focus:outline-none focus:border-cyan-400 text-lg text-white transition-colors rounded-t-lg">
                                         </div>
-                                        <span id="checkout-price-preview" class="text-xl font-black text-gray-900 tracking-tight"></span>
+                                        <span id="checkout-price-preview" class="text-xl font-black text-white tracking-tight"></span>
                                     </div>
                                 </div>
                                 
-                                <div class="bg-violet-50/50 p-4 rounded-xl border border-violet-100/50 space-y-1">
-                                    <p class="text-xs text-violet-700 font-semibold flex items-center">
-                                        <svg class="w-4 h-4 mr-1.5 text-violet-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                                <div class="bg-violet-950/40 p-4 rounded-xl border border-violet-500/20 space-y-1.5">
+                                    <p class="text-xs text-violet-300 font-semibold flex items-center">
+                                        <svg class="w-4 h-4 mr-1.5 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
                                         Escalado dinámico:
                                     </p>
-                                    <ul class="text-[11px] text-violet-600/80 pl-5 list-disc leading-relaxed">
+                                    <ul class="text-[11px] text-neutral-300 pl-5 list-disc leading-relaxed">
                                         <li>1-5 pantallas: Tarifa base local (ej. R$ 79.99 c/u)</li>
                                         <li>6+ pantallas: Tarifa con descuento de volumen (ej. R$ 49.99 c/u)</li>
                                     </ul>
                                 </div>
                                 
-                                <p class="text-[10px] text-gray-400 text-center" data-lang="currencyNote">Precios detectados automáticamente para tu moneda local</p>
-                                <button id="checkout-btn" class="w-full mt-2 px-6 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-violet-600/20 hover:shadow-xl hover:shadow-violet-600/30 transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center space-x-2">
+                                <p class="text-[10px] text-neutral-500 text-center" data-lang="currencyNote">Precios detectados automáticamente para tu moneda local</p>
+                                <button id="checkout-btn" class="w-full mt-2 btn-primary py-4 text-base font-bold shadow-xl shadow-violet-600/30 flex items-center justify-center space-x-2">
                                     <span data-lang="subscribeBtn">Contratar Licencias</span>
                                     <svg class="w-5 h-5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                                 </button>
@@ -1015,7 +1062,7 @@
 
                             <!-- Contenedor para Administrar (Ya suscrito) -->
                             <div id="manage-subscription-container" class="hidden">
-                                <button id="manage-billing-btn" class="w-full px-6 py-4 border-2 border-violet-600 text-violet-600 hover:bg-violet-50 font-bold rounded-2xl shadow-sm hover:shadow-md transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center space-x-2">
+                                <button id="manage-billing-btn" class="w-full px-6 py-4 border border-violet-500/40 bg-violet-500/10 text-violet-300 hover:bg-violet-500/20 font-bold rounded-2xl shadow-sm transition-all transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center space-x-2">
                                     <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
                                     <span data-lang="manageBillingBtn">Gestionar Facturación y Cancelar</span>
                                 </button>
@@ -1023,238 +1070,267 @@
                         </div>
                         
                         <!-- Zona de Peligro: Eliminar Cuenta -->
-                        <div class="bg-red-50/40 border border-red-200/60 p-8 rounded-2xl shadow-lg">
-                            <h3 class="text-xl font-bold text-red-700" data-lang="dangerZoneTitle">Zona de Peligro</h3>
-                            <p class="text-sm text-gray-500 mt-2" data-lang="deleteAccountDesc">Una vez que elimines tu cuenta, se borrarán de forma permanente todos tus datos, archivos multimedia, pantallas y listas de reproducción. Esta acción no se puede deshacer.</p>
-                            <button id="delete-account-btn" class="mt-4 px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow-md transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+                        <div class="card bg-red-950/20 border border-red-500/30 p-8 rounded-2xl shadow-2xl relative overflow-hidden">
+                            <h3 class="text-xl font-bold text-red-400 flex items-center gap-2" data-lang="dangerZoneTitle">
+                                <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                Zona de Peligro
+                            </h3>
+                            <p class="text-sm text-red-200/90 mt-2" data-lang="deleteAccountDesc">Una vez que elimines tu cuenta, se borrarán de forma permanente todos tus datos, archivos multimedia, pantallas y listas de reproducción. Esta acción no se puede deshacer.</p>
+                            <button id="delete-account-btn" class="mt-5 px-6 py-3 bg-red-600/80 hover:bg-red-600 text-white font-semibold rounded-xl shadow-lg shadow-red-600/20 border border-red-500/30 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
                                 <span data-lang="deleteAccountBtn">Eliminar mi Cuenta</span>
                             </button>
                         </div>
                     </div>
                 </div>
+                <!-- Espaciador de seguridad inferior para evitar que el dock tape contenido al final del scroll -->
+                <div class="h-28 w-full flex-shrink-0 pointer-events-none" aria-hidden="true"></div>
             </main>
         </div>
 
-    <div id="confirm-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-sm">
-            <h3 id="confirm-modal-title" class="text-lg font-medium text-gray-900" data-lang="confirmAction">Confirmar Acción</h3>
-            <p id="confirm-modal-body" class="mt-2 text-sm text-gray-600">¿Estás seguro?</p>
-            <div class="mt-4 flex justify-end space-x-2">
-                <button id="confirm-modal-cancel" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300" data-lang="cancel">Cancelar</button>
-                <button id="confirm-modal-confirm" class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700" data-lang="confirm">Confirmar</button>
+        <!-- BARRA DE NAVEGACIÓN FLOTANTE INFERIOR (VISIBLE EN ESCRITORIO Y MÓVILES) -->
+        <nav id="bottom-nav-bar" class="floating-bottom-nav" aria-label="Navegación rápida">
+            <a href="/screens" data-route="/screens" class="bottom-nav-tab">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span data-lang="navScreens">Pantallas</span>
+            </a>
+            <a href="/playlists" data-route="/playlists" class="bottom-nav-tab">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span data-lang="navPlaylists">Playlists</span>
+            </a>
+            <a href="/groups" data-route="/groups" class="bottom-nav-tab">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span data-lang="navSchedule">Horarios</span>
+            </a>
+            <a href="/dashboard" data-route="/dashboard" class="bottom-nav-tab active">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                <span data-lang="navDashboard">Métricas</span>
+            </a>
+            <a href="/account" data-route="/account" class="bottom-nav-tab">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span data-lang="navConfig">Ajustes</span>
+            </a>
+        </nav>
+    </div>
+
+    <div id="confirm-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-sm text-white">
+            <h3 id="confirm-modal-title" class="text-lg font-bold text-white" data-lang="confirmAction">Confirmar Acción</h3>
+            <p id="confirm-modal-body" class="mt-2 text-sm text-neutral-400">¿Estás seguro?</p>
+            <div class="mt-5 flex justify-end space-x-2">
+                <button id="confirm-modal-cancel" class="px-4 py-2 bg-neutral-800 text-neutral-300 rounded-xl hover:bg-neutral-700 transition-colors text-sm font-medium" data-lang="cancel">Cancelar</button>
+                <button id="confirm-modal-confirm" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl shadow-lg shadow-red-600/30 transition-colors text-sm font-medium" data-lang="confirm">Confirmar</button>
             </div>
         </div>
     </div>
-    <div id="reauth-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-sm">
-            <h3 class="text-lg font-medium text-gray-900" data-lang="reauthTitle">Confirmar Identidad</h3>
-            <p class="mt-2 text-sm text-gray-600" data-lang="reauthDesc">Para eliminar tu cuenta por seguridad, por favor introduce tu contraseña actual.</p>
+    <div id="reauth-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-sm text-white">
+            <h3 class="text-lg font-bold text-white" data-lang="reauthTitle">Confirmar Identidad</h3>
+            <p class="mt-2 text-sm text-neutral-400" data-lang="reauthDesc">Para eliminar tu cuenta por seguridad, por favor introduce tu contraseña actual.</p>
             <form id="reauth-form" class="mt-4">
                 <label for="reauth-password" class="sr-only">Contraseña</label>
-                <input type="password" id="reauth-password" required class="w-full px-4 py-3 rounded-lg bg-gray-100 border border-gray-300 text-gray-800 focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="reauthPasswordPlaceholder" placeholder="Contraseña actual">
+                <input type="password" id="reauth-password" required class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500" data-lang-placeholder="reauthPasswordPlaceholder" placeholder="Contraseña actual">
                 <div class="mt-6 flex justify-end space-x-2">
-                    <button type="button" id="reauth-cancel" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300" data-lang="cancel">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700" data-lang="confirm">Confirmar</button>
+                    <button type="button" id="reauth-cancel" class="px-4 py-2 bg-neutral-800 text-neutral-300 rounded-xl hover:bg-neutral-700 transition-colors text-sm font-medium" data-lang="cancel">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl shadow-lg shadow-red-600/30 transition-colors text-sm font-medium" data-lang="confirm">Confirmar</button>
                 </div>
             </form>
         </div>
     </div>
-    <div id="add-playlist-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-sm">
-            <h3 class="text-lg font-medium text-gray-900" data-lang="createPlaylistTitle">Crear Nueva Playlist</h3>
+    <div id="add-playlist-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-sm text-white">
+            <h3 class="text-lg font-bold text-white" data-lang="createPlaylistTitle">Crear Nueva Playlist</h3>
             <form id="add-playlist-form">
                 <label for="new-playlist-name" class="sr-only">Nombre de la Playlist</label>
-                <input id="new-playlist-name" name="new-playlist-name" type="text" required class="mt-4 w-full px-4 py-3 rounded-lg bg-gray-100 border border-gray-300 text-gray-800 focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="playlistNamePlaceholder">
-                <div class="mt-4 flex justify-end space-x-2">
-                    <button type="button" id="add-playlist-cancel" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300" data-lang="cancel">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-violet-600 text-white rounded-md hover:bg-violet-700" data-lang="save">Guardar</button>
+                <input id="new-playlist-name" name="new-playlist-name" type="text" required class="mt-4 w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500" data-lang-placeholder="playlistNamePlaceholder">
+                <div class="mt-5 flex justify-end space-x-2">
+                    <button type="button" id="add-playlist-cancel" class="px-4 py-2 bg-neutral-800 text-neutral-300 rounded-xl hover:bg-neutral-700 transition-colors text-sm font-medium" data-lang="cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary text-sm font-medium" data-lang="save">Guardar</button>
                 </div>
-                
             </form>
         </div>
     </div>
-    <div id="add-group-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-sm">
-            <h3 class="text-lg font-medium text-gray-900" data-lang="createGroupTitle">Crear Nuevo Grupo</h3>
+    <div id="add-group-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-sm text-white">
+            <h3 class="text-lg font-bold text-white" data-lang="createGroupTitle">Crear Nuevo Grupo</h3>
             <form id="add-group-form">
                 <label for="new-group-name" class="sr-only">Nombre del Grupo</label>
-                <input id="new-group-name" type="text" required class="mt-4 w-full px-4 py-3 rounded-lg bg-gray-100 border border-gray-300 text-gray-800 focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="groupNamePlaceholder">
-                <div class="mt-4 flex justify-end space-x-2">
-                    <button type="button" id="add-group-cancel" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300" data-lang="cancel">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-violet-600 text-white rounded-md hover:bg-violet-700" data-lang="save">Guardar</button>
+                <input id="new-group-name" type="text" required class="mt-4 w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500" data-lang-placeholder="groupNamePlaceholder">
+                <div class="mt-5 flex justify-end space-x-2">
+                    <button type="button" id="add-group-cancel" class="px-4 py-2 bg-neutral-800 text-neutral-300 rounded-xl hover:bg-neutral-700 transition-colors text-sm font-medium" data-lang="cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary text-sm font-medium" data-lang="save">Guardar</button>
                 </div>
             </form>
         </div>
     </div>
-    <div id="schedule-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-3xl flex flex-col">
-            <h3 class="text-xl font-bold text-gray-900 mb-4" data-lang="scheduleTitle">Gestionar Horarios</h3>
+    <div id="schedule-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-3xl flex flex-col text-white">
+            <h3 class="text-xl font-bold text-white mb-4" data-lang="scheduleTitle">Gestionar Horarios</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Columna para añadir reglas -->
-                <div class="bg-gray-50 p-4 rounded-lg border">
-                    <h4 class="text-lg font-semibold mb-3" data-lang="scheduleAddRule">Añadir Nueva Regla</h4>
+                <div class="bg-neutral-950/60 p-4 rounded-xl border border-white/10">
+                    <h4 class="text-lg font-semibold text-white mb-3" data-lang="scheduleAddRule">Añadir Nueva Regla</h4>
                     <form id="add-schedule-rule-form" class="space-y-4">
                         <div>
-                            <label for="rule-music-playlist-select" class="block text-sm font-medium text-gray-700" data-lang="musicPlaylist">Playlist de Música</label>
+                            <label for="rule-music-playlist-select" class="block text-sm font-medium text-neutral-300" data-lang="musicPlaylist">Playlist de Música</label>
                             <select id="rule-music-playlist-select" class="custom-select mt-1"></select>
                         </div>
                         <div>
-                            <label for="rule-playlist-select" class="block text-sm font-medium text-gray-700" data-lang="visualPlaylist">Playlist Visual</label>
+                            <label for="rule-playlist-select" class="block text-sm font-medium text-neutral-300" data-lang="visualPlaylist">Playlist Visual</label>
                             <select id="rule-playlist-select" class="custom-select mt-1"></select>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700" data-lang="scheduleDays">Días de la Semana</label>
-                            <div id="rule-days-checkboxes" class="mt-2 grid grid-cols-3 sm:grid-cols-4 gap-2 text-sm">
+                            <label class="block text-sm font-medium text-neutral-300" data-lang="scheduleDays">Días de la Semana</label>
+                            <div id="rule-days-checkboxes" class="mt-2 grid grid-cols-3 sm:grid-cols-4 gap-2 text-sm text-neutral-300">
                                 <!-- Checkboxes de días se insertarán aquí -->
                             </div>
                         </div>
                         <div class="flex gap-4">
                             <div class="flex-1">
-                                <label for="rule-start-time" class="block text-sm font-medium text-gray-700" data-lang="scheduleStartTime">Hora Inicio</label>
+                                <label for="rule-start-time" class="block text-sm font-medium text-neutral-300" data-lang="scheduleStartTime">Hora Inicio</label>
                                 <input type="time" id="rule-start-time" required class="custom-select mt-1">
                             </div>
                             <div class="flex-1">
-                                <label for="rule-end-time" class="block text-sm font-medium text-gray-700" data-lang="scheduleEndTime">Hora Fin</label>
+                                <label for="rule-end-time" class="block text-sm font-medium text-neutral-300" data-lang="scheduleEndTime">Hora Fin</label>
                                 <input type="time" id="rule-end-time" required class="custom-select mt-1">
                             </div>
                         </div>
-                        <button type="submit" class="btn-primary w-full" data-lang="scheduleAddRuleBtn">Añadir Regla</button>
+                        <button type="submit" class="btn-primary w-full mt-2" data-lang="scheduleAddRuleBtn">Añadir Regla</button>
                     </form>
                 </div>
                 <!-- Columna para ver reglas existentes -->
                 <div id="schedule-rules-list" class="space-y-3 max-h-96 overflow-y-auto pr-2"></div>
             </div>
-            <button id="schedule-modal-close" class="mt-6 ml-auto px-5 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300" data-lang="close">Cerrar</button>
+            <button id="schedule-modal-close" class="mt-6 ml-auto px-5 py-2.5 bg-neutral-800 text-neutral-300 rounded-xl hover:bg-neutral-700 transition-colors text-sm font-medium" data-lang="close">Cerrar</button>
         </div>
     </div>
-    <div id="add-music-playlist-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-sm">
-            <h3 class="text-lg font-medium text-gray-900" data-lang="createMusicPlaylist">Crear Playlist de Música</h3>
+    <div id="add-music-playlist-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-sm text-white">
+            <h3 class="text-lg font-bold text-white" data-lang="createMusicPlaylist">Crear Playlist de Música</h3>
             <form id="add-music-playlist-form">
                 <label for="new-music-playlist-name" class="sr-only">Nombre de la Playlist de Música</label>
                 <input id="new-music-playlist-name" name="new-music-playlist-name" type="text" required
-                    class="mt-4 w-full px-4 py-3 rounded-lg bg-gray-100 border border-gray-300 text-gray-800 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                    class="mt-4 w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500"
                     data-lang-placeholder="playlistNamePlaceholder">
-                <div class="mt-4 flex justify-end space-x-2">
+                <div class="mt-5 flex justify-end space-x-2">
                     <button type="button" id="add-music-playlist-cancel"
-                        class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300"
+                        class="px-4 py-2 bg-neutral-800 text-neutral-300 rounded-xl hover:bg-neutral-700 transition-colors text-sm font-medium"
                         data-lang="cancel">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-violet-600 text-white rounded-md hover:bg-violet-700"
+                    <button type="submit" class="btn-primary text-sm font-medium"
                         data-lang="save">Guardar</button>
                 </div>
             </form>
         </div>
     </div>
-    <div id="add-screen-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-sm">
-            <h3 class="text-lg font-medium text-gray-900" data-lang="addScreenTitle">Añadir Nueva Pantalla</h3>
+    <div id="add-screen-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-sm text-white">
+            <h3 class="text-lg font-bold text-white" data-lang="addScreenTitle">Añadir Nueva Pantalla</h3>
             <form id="add-screen-form">
                 <label for="new-screen-name" class="sr-only">Nombre de la Pantalla</label>
-                <input id="new-screen-name" name="new-screen-name" type="text" required class="mt-4 w-full px-4 py-3 rounded-lg bg-gray-100 border border-gray-300 text-gray-800 focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="screenNamePlaceholder">
-                <div class="mt-4 flex justify-end space-x-2">
-                    <button type="button" id="add-screen-cancel" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300" data-lang="cancel">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-violet-600 text-white rounded-md hover:bg-violet-700" data-lang="save">Guardar</button>
+                <input id="new-screen-name" name="new-screen-name" type="text" required class="mt-4 w-full px-4 py-3 rounded-xl bg-neutral-950 border border-white/10 text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500" data-lang-placeholder="screenNamePlaceholder">
+                <div class="mt-5 flex justify-end space-x-2">
+                    <button type="button" id="add-screen-cancel" class="px-4 py-2 bg-neutral-800 text-neutral-300 rounded-xl hover:bg-neutral-700 transition-colors text-sm font-medium" data-lang="cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary text-sm font-medium" data-lang="save">Guardar</button>
                 </div>
             </form>
         </div>
     </div>
-    <div id="pairing-code-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-8 w-11/12 max-w-sm text-center">
-            <h3 class="text-lg font-medium text-gray-900" data-lang="screenCreatedTitle">Pantalla Creada</h3>
-            <p class="mt-2 text-sm text-gray-600" data-lang="pairingCodeInstruction">Usa el siguiente código para emparejar tu dispositivo:</p>
-            <p id="pairing-code-display" class="my-4 text-5xl font-bold text-violet-600 tracking-widest bg-gray-100 p-4 rounded-lg"></p>
-            <button id="pairing-code-close" class="w-full px-4 py-2 bg-gray-800 text-white rounded-md hover:bg-gray-900" data-lang="gotIt">Entendido</button>
+    <div id="pairing-code-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-8 w-11/12 max-w-sm text-center text-white">
+            <h3 class="text-xl font-bold text-white" data-lang="screenCreatedTitle">Pantalla Creada</h3>
+            <p class="mt-2 text-sm text-neutral-400" data-lang="pairingCodeInstruction">Usa el siguiente código para emparejar tu dispositivo:</p>
+            <p id="pairing-code-display" class="my-5 text-5xl font-extrabold text-cyan-400 tracking-widest bg-neutral-950/80 p-4 rounded-xl border border-white/10 shadow-[0_0_20px_rgba(0,255,247,0.2)]"></p>
+            <button id="pairing-code-close" class="w-full btn-primary py-3 font-semibold" data-lang="gotIt">Entendido</button>
         </div>
     </div>
 
     <!-- Modal para Editar Elemento de Playlist -->
-    <div id="edit-item-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-sm max-h-[90vh] overflow-y-auto">
-            <h3 class="text-lg font-medium text-gray-900 mb-4">Editar Elemento</h3>
+    <div id="edit-item-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-sm max-h-[90vh] overflow-y-auto text-white">
+            <h3 class="text-lg font-bold text-white mb-4">Editar Elemento</h3>
             <form id="edit-item-form">
-                <p class="text-sm font-semibold mb-4 text-gray-700" id="edit-item-name"></p>
+                <p class="text-sm font-semibold mb-4 text-violet-400" id="edit-item-name"></p>
                 
                 <div class="mb-4">
-                    <label for="edit-item-duration" class="block text-sm font-medium text-gray-700 mb-1">Duración (segundos)</label>
-                    <input type="number" id="edit-item-duration" min="1" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+                    <label for="edit-item-duration" class="block text-sm font-medium text-neutral-300 mb-1">Duración (segundos)</label>
+                    <input type="number" id="edit-item-duration" min="1" class="w-full px-3 py-2 bg-neutral-950 border border-white/10 rounded-xl text-white focus:outline-none focus:border-violet-500">
                 </div>
 
                 <div id="edit-item-location-container" class="hidden mb-4">
-                    <label for="edit-item-location" class="block text-sm font-medium text-gray-700 mb-1" data-lang="weatherLocation">Ubicación (Clima)</label>
-                    <input type="text" id="edit-item-location" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="weatherLocationPlaceholder">
+                    <label for="edit-item-location" class="block text-sm font-medium text-neutral-300 mb-1" data-lang="weatherLocation">Ubicación (Clima)</label>
+                    <input type="text" id="edit-item-location" class="w-full px-3 py-2 bg-neutral-950 border border-white/10 rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500" data-lang-placeholder="weatherLocationPlaceholder">
                 </div>
 
                 <div id="edit-item-qr-container" class="hidden mb-4 space-y-3">
                     <div>
-                        <label for="edit-item-qr-text" class="block text-sm font-medium text-gray-700 mb-1" data-lang="qrCodeText">Texto de llamada a la acción</label>
-                        <input type="text" id="edit-item-qr-text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" data-lang-placeholder="qrTextPlaceholder">
+                        <label for="edit-item-qr-text" class="block text-sm font-medium text-neutral-300 mb-1" data-lang="qrCodeText">Texto de llamada a la acción</label>
+                        <input type="text" id="edit-item-qr-text" class="w-full px-3 py-2 bg-neutral-950 border border-white/10 rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500" data-lang-placeholder="qrTextPlaceholder">
                     </div>
                     <div>
-                        <label for="edit-item-qr-type" class="block text-sm font-medium text-gray-700 mb-1">Tipo de Contenido</label>
-                        <select id="edit-item-qr-type" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500">
+                        <label for="edit-item-qr-type" class="block text-sm font-medium text-neutral-300 mb-1">Tipo de Contenido</label>
+                        <select id="edit-item-qr-type" class="custom-select mt-1">
                             <option value="url">Enlazar a una URL</option>
                             <option value="menu">Mostrar Menú de Medios</option>
                         </select>
                     </div>
                     <div id="edit-item-qr-url-container">
-                        <label for="edit-item-qr-url" class="block text-sm font-medium text-gray-700 mb-1">URL de destino</label>
-                        <input type="url" id="edit-item-qr-url" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-violet-500" placeholder="https://ejemplo.com">
+                        <label for="edit-item-qr-url" class="block text-sm font-medium text-neutral-300 mb-1">URL de destino</label>
+                        <input type="url" id="edit-item-qr-url" class="w-full px-3 py-2 bg-neutral-950 border border-white/10 rounded-xl text-white placeholder-neutral-500 focus:outline-none focus:border-violet-500" placeholder="https://ejemplo.com">
                     </div>
                     <div id="edit-item-qr-menu-container" class="hidden">
-                        <button type="button" id="edit-item-qr-select-media-btn" class="w-full py-2 px-4 bg-violet-100 text-violet-700 rounded-md hover:bg-violet-200 transition-colors font-medium" data-lang="selectQrContent">Seleccionar Contenido</button>
+                        <button type="button" id="edit-item-qr-select-media-btn" class="w-full py-2.5 px-4 btn-secondary text-sm font-medium rounded-xl" data-lang="selectQrContent">Seleccionar Contenido</button>
                     </div>
                 </div>
 
                 <input type="hidden" id="edit-item-index">
 
                 <div class="flex justify-end space-x-2 mt-6">
-                    <button type="button" id="edit-item-cancel" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300" data-lang="cancel">Cancelar</button>
-                    <button type="submit" class="px-4 py-2 bg-violet-600 text-white rounded-md hover:bg-violet-700" data-lang="save">Guardar</button>
+                    <button type="button" id="edit-item-cancel" class="px-4 py-2 bg-neutral-800 text-neutral-300 rounded-xl hover:bg-neutral-700 transition-colors text-sm font-medium" data-lang="cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary text-sm font-medium" data-lang="save">Guardar</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <div id="client-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-md">
-            <h3 id="client-modal-title" class="text-lg font-medium text-gray-900">Crear Nuevo Cliente</h3>
+    <div id="client-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-md text-white">
+            <h3 id="client-modal-title" class="text-lg font-bold text-white">Crear Nuevo Cliente</h3>
             <form id="client-form" class="mt-4 space-y-4">
                 <input type="hidden" id="client-id">
                 <div>
-                    <label for="client-email" class="block text-sm font-medium text-gray-700" data-lang="emailPlaceholder">Correo Electrónico</label>
+                    <label for="client-email" class="block text-sm font-medium text-neutral-300" data-lang="emailPlaceholder">Correo Electrónico</label>
                     <input id="client-email" type="email" required class="custom-input mt-1">
                 </div>
                 <div id="client-password-container">
-                    <label for="client-password" id="client-password-label" class="block text-sm font-medium text-gray-700" data-lang="passwordPlaceholder6Chars">Contraseña (mín. 6 caracteres)</label>
+                    <label for="client-password" id="client-password-label" class="block text-sm font-medium text-neutral-300" data-lang="passwordPlaceholder6Chars">Contraseña (mín. 6 caracteres)</label>
                     <input id="client-password" type="password" class="custom-input mt-1">
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label for="client-screen-limit" class="block text-sm font-medium text-gray-700" data-lang="adminClientScreens">Límite de Pantallas</label>
+                        <label for="client-screen-limit" class="block text-sm font-medium text-neutral-300" data-lang="adminClientScreens">Límite de Pantallas</label>
                         <input id="client-screen-limit" type="number" required min="0" class="custom-input mt-1">
                     </div>
                     <div>
-                        <label for="client-storage-limit" class="block text-sm font-medium text-gray-700" data-lang="adminClientStorageGB">Almacenamiento (GB)</label>
+                        <label for="client-storage-limit" class="block text-sm font-medium text-neutral-300" data-lang="adminClientStorageGB">Almacenamiento (GB)</label>
                         <input id="client-storage-limit" type="number" required min="0" step="0.1" class="custom-input mt-1">
                     </div>
                 </div>
                 <div class="mt-6 flex justify-end space-x-2">
-                    <button type="button" id="client-modal-cancel" class="btn-secondary" data-lang="cancel">Cancelar</button>
-                    <button type="submit" class="btn-primary" data-lang="save">Guardar</button>
+                    <button type="button" id="client-modal-cancel" class="btn-secondary text-sm font-medium" data-lang="cancel">Cancelar</button>
+                    <button type="submit" class="btn-primary text-sm font-medium" data-lang="save">Guardar</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <div id="qr-content-modal" class="modal fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl p-6 w-11/12 max-w-4xl h-[90vh] flex flex-col">
-            <h3 class="text-xl font-bold text-gray-900 mb-4" data-lang="qrMenuContent">Contenido del Menú QR</h3>
-            <div id="qr-content-media-library" class="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 p-4 bg-gray-100 rounded-lg">
+    <div id="qr-content-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+        <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-4xl h-[90vh] flex flex-col text-white">
+            <h3 class="text-xl font-bold text-white mb-4" data-lang="qrMenuContent">Contenido del Menú QR</h3>
+            <div id="qr-content-media-library" class="flex-1 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 p-4 bg-neutral-950/60 rounded-xl border border-white/10">
                 <!-- Media cards with checkboxes will be injected here -->
             </div>
             <div class="mt-6 flex justify-end space-x-3">
-                <button type="button" id="qr-content-cancel" class="px-5 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300" data-lang="cancel">Cancelar</button>
-                <button type="button" id="qr-content-save" class="px-5 py-2 bg-violet-600 text-white rounded-md hover:bg-violet-700" data-lang="save">Guardar</button>
+                <button type="button" id="qr-content-cancel" class="px-5 py-2.5 bg-neutral-800 text-neutral-300 rounded-xl hover:bg-neutral-700 transition-colors text-sm font-medium" data-lang="cancel">Cancelar</button>
+                <button type="button" id="qr-content-save" class="btn-primary px-5 py-2.5 text-sm font-medium" data-lang="save">Guardar</button>
             </div>
         </div>
     </div>
@@ -1263,40 +1339,60 @@
     <!-- ======== CHATBOT FLOTANTE (GEMINI) ============ -->
     <!-- =============================================== -->
     
-    <!-- Botón Flotante (Global) -->
-    <button id="chatbot-toggle-btn" class="fixed bottom-6 right-6 z-[9999] bg-violet-600 hover:bg-violet-700 text-white p-4 rounded-full shadow-lg transition-transform transform hover:scale-110 flex items-center justify-center group">
-        <!-- Icono de Chat -->
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-        <span class="absolute right-full mr-3 bg-gray-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap" data-lang="chatbotLabel">Ayuda IA</span>
+    <!-- Botón Flotante de Nexus IA (Global) -->
+    <button id="chatbot-toggle-btn" class="fixed bottom-24 lg:bottom-8 right-5 lg:right-8 z-[999] p-2 rounded-full transition-all duration-300 transform hover:scale-110 active:scale-95 flex items-center justify-center group" aria-label="Ayuda IA">
+        <!-- Anillo de halo neón pulsante -->
+        <span class="absolute -inset-1 rounded-full bg-gradient-to-r from-violet-600 via-indigo-500 to-cyan-400 opacity-70 blur-md group-hover:opacity-100 animate-pulse transition duration-500 pointer-events-none"></span>
+        <!-- Cuerpo del orbe del botón -->
+        <span class="relative z-10 w-14 h-14 rounded-full bg-gradient-to-br from-violet-600 via-indigo-600 to-cyan-500 p-[1.5px] shadow-[0_0_25px_rgba(139,92,246,0.65),0_0_45px_rgba(0,255,247,0.35)] flex items-center justify-center">
+            <span class="w-full h-full rounded-full bg-neutral-950/80 backdrop-blur-md flex items-center justify-center text-white relative">
+                <!-- Icono de Chat con micro-rotación en hover -->
+                <svg class="w-7 h-7 text-cyan-300 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                </svg>
+                <!-- Badge de chispa IA -->
+                <span class="absolute -top-1 -right-1 flex h-4 w-4">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-4 w-4 bg-cyan-400 text-[9px] font-black text-black items-center justify-center shadow-sm">✦</span>
+                </span>
+            </span>
+        </span>
+        <!-- Tooltip flotante con cristal -->
+        <span class="absolute right-full mr-3.5 bg-neutral-950/95 border border-white/15 text-white text-xs font-semibold px-3 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap shadow-2xl backdrop-blur-md" data-lang="chatbotLabel">Ayuda IA (Nexus)</span>
     </button>
 
     <!-- Ventana del Chat (Oculta por defecto) -->
-    <div id="chatbot-container" class="fixed z-[9999] bottom-4 md:bottom-24 left-4 right-4 md:left-auto md:right-6 md:w-96 h-[500px] max-h-[80vh] bg-white rounded-2xl shadow-2xl flex-col hidden border border-gray-200 overflow-hidden font-sans">
-        <!-- Header -->
-        <div class="bg-violet-600 p-4 flex justify-between items-center text-white">
-            <div class="flex items-center gap-2">
-                <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                <h3 class="font-bold" data-lang="chatbotTitle">Nexus</h3>
+    <div id="chatbot-container" class="fixed z-[9999] bottom-24 lg:bottom-8 left-4 right-4 md:left-auto md:right-8 md:w-96 h-[520px] max-h-[80vh] bg-neutral-950/95 backdrop-blur-2xl rounded-3xl shadow-2xl flex-col hidden border border-white/15 overflow-hidden font-sans text-white">
+        <!-- Header con barra neón -->
+        <div class="bg-neutral-950/90 p-4 flex justify-between items-center text-white border-b border-white/10 relative">
+            <div class="flex items-center gap-2.5">
+                <div class="w-3 h-3 bg-emerald-400 rounded-full shadow-[0_0_10px_#34d399] animate-pulse"></div>
+                <div>
+                    <h3 class="font-bold text-white text-base leading-tight flex items-center gap-1.5" data-lang="chatbotTitle">
+                        Nexus <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">AI</span>
+                    </h3>
+                    <p class="text-[10px] text-neutral-400">Asistente Inteligente de SyncCast</p>
+                </div>
             </div>
-            <button id="chatbot-close-btn" class="hover:bg-violet-700 p-1 rounded">
+            <button id="chatbot-close-btn" class="hover:bg-white/10 p-2 rounded-xl text-neutral-400 hover:text-white transition-colors" title="Cerrar">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>
 
         <!-- Área de Mensajes -->
-        <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto bg-gray-50">
+        <div id="chatbot-messages" class="flex-1 p-4 overflow-y-auto bg-neutral-950/50 space-y-3">
             <!-- Mensaje de bienvenida -->
-            <div class="flex w-full justify-start mb-4">
-                <div class="max-w-[80%] p-3 rounded-lg text-sm bg-gray-100 text-gray-800 rounded-bl-none border border-gray-200" data-lang="chatbotGreeting">
-                    Hola, soy Nexus, y estoy aquí para ayudarte.
+            <div class="flex w-full justify-start mb-2">
+                <div class="max-w-[85%] p-3.5 rounded-2xl text-sm bg-neutral-900/90 text-neutral-200 rounded-bl-none border border-white/10 shadow-lg" data-lang="chatbotGreeting">
+                    Hola, soy Nexus, tu copiloto de SyncCast. ¿En qué te puedo ayudar hoy?
                 </div>
             </div>
         </div>
 
-        <!-- Input Area -->
-        <div class="p-3 border-t border-gray-200 bg-white flex gap-2">
-            <input type="text" id="chatbot-input" data-lang-placeholder="chatbotInputPlaceholder" placeholder="Escribe tu pregunta..." class="flex-1 px-4 py-2 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-violet-500 text-sm">
-            <button id="chatbot-send-btn" class="bg-violet-600 hover:bg-violet-700 text-white p-2 rounded-full transition-colors">
+        <!-- Input Area con Píldora -->
+        <div class="p-3 border-t border-white/10 bg-neutral-950/90 flex gap-2">
+            <input type="text" id="chatbot-input" data-lang-placeholder="chatbotInputPlaceholder" placeholder="Escribe tu pregunta..." class="flex-1 px-4 py-2.5 bg-neutral-900/90 border border-white/10 rounded-full focus:outline-none focus:border-violet-500 text-sm text-white placeholder-neutral-500 shadow-inner">
+            <button id="chatbot-send-btn" class="btn-primary p-3 rounded-full flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5 transform rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
             </button>
         </div>

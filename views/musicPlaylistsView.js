@@ -5,6 +5,7 @@ import { collection, query, where, onSnapshot, doc, getDoc, addDoc, deleteDoc, u
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
 import { createMediaCard } from '../components/mediaCard.js';
+import { escapeHtml } from '../utils/sanitize.js';
 
 // --- Estado del módulo (fuera de la función para evitar eventos duplicados) ---
 let listenersAttached = false;
@@ -43,21 +44,21 @@ const addMusicPlaylistCancelBtn = document.getElementById('add-music-playlist-ca
     // Crea un elemento de lista compacto para un audio, con drag-and-drop y botón de eliminar.
     function createCompactAudioItem(mediaData, index, onDeleteCallback) {
         const el = document.createElement('div');
-        el.className = 'flex items-center justify-between bg-white/60 border border-white/50 shadow-sm p-3 rounded-xl cursor-grab mb-3 transition-all hover:bg-white/90 hover:shadow-md hover:scale-[1.01] group';
+        el.className = 'flex items-center justify-between bg-neutral-900/70 border border-white/10 shadow-md p-3 rounded-xl cursor-grab mb-3 transition-all hover:bg-neutral-800/80 hover:border-violet-500/30 hover:scale-[1.01] group';
         el.dataset.index = index;
         el.draggable = true;
 
         el.innerHTML = `
             <div class="flex items-center min-w-0 w-full">
-                <div class="w-10 h-10 bg-gradient-to-br from-violet-100 to-fuchsia-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0 text-violet-600 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                <div class="w-10 h-10 bg-gradient-to-br from-violet-900/60 to-indigo-900/60 rounded-full flex items-center justify-center mr-4 flex-shrink-0 text-cyan-400 border border-white/10 shadow-inner group-hover:scale-110 transition-transform duration-300">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"></path></svg>
                 </div>
                 <div class="flex flex-col min-w-0">
-                    <p class="text-sm font-bold text-gray-800 truncate tracking-tight group-hover:text-violet-700 transition-colors" title="${mediaData.name}">${mediaData.name}</p>
-                    <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mt-0.5">Audio</p>
+                    <p class="text-sm font-bold text-white truncate tracking-tight group-hover:text-violet-300 transition-colors" title="${escapeHtml(mediaData.name)}">${escapeHtml(mediaData.name)}</p>
+                    <p class="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mt-0.5">Audio</p>
                 </div>
             </div>
-            <button class="remove-item-btn text-gray-300 hover:text-red-500 p-2 rounded-full hover:bg-red-50 transition-all ml-2">
+            <button class="remove-item-btn text-neutral-500 hover:text-red-400 p-2 rounded-full hover:bg-red-500/10 transition-all ml-2">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
             </button>
         `;
