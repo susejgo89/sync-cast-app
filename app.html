@@ -404,135 +404,94 @@
     </template>
 
     <div id="dashboard-container" style="display: none;" class="h-screen flex flex-col">
-        <header class="lg:hidden bg-neutral-800 text-white flex items-center justify-between p-4 shadow-md z-20">
+        <header class="lg:hidden mobile-header-glass text-white flex items-center justify-between p-4 shadow-md z-20">
             <a href="landing/index.html">
                 <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-10 w-auto">
             </a>
-            <button id="hamburger-btn" class="p-2">
+            <button id="hamburger-btn" class="p-2 rounded-xl text-neutral-300 hover:text-white hover:bg-white/10 transition-colors">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
         </header>
 
         <div class="flex flex-1 overflow-hidden">
-            <aside id="sidebar" class="fixed inset-y-0 left-0 bg-neutral-800 text-neutral-300 flex flex-col flex-shrink-0 w-64 border-r border-neutral-700/50 transform -translate-x-full lg:relative lg:translate-x-0 transition-transform duration-300 ease-in-out z-30">
-                <a href="landing/index.html" class="h-22 hidden lg:flex items-center justify-center border-b border-neutral-700 px-4">
-                    <div class="h-22 flex items-center justify-center">
-                        <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-18 w-auto">
+            <aside id="sidebar" class="sidebar-glass fixed inset-y-0 left-0 text-neutral-300 flex flex-col flex-shrink-0 w-64 transform -translate-x-full lg:relative lg:translate-x-0 transition-all duration-300 ease-in-out z-30">
+                <!-- Logo con resplandor neón -->
+                <a href="landing/index.html" class="h-20 hidden lg:flex items-center justify-center border-b border-white/10 px-4 bg-white/[0.02]">
+                    <div class="flex items-center justify-center">
+                        <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-14 w-auto drop-shadow-[0_0_14px_rgba(124,58,237,0.45)] hover:scale-105 transition-transform duration-300">
                     </div>
                 </a>
-                <nav id="main-nav" class="flex-1 px-4 py-6 space-y-2">
-                    <a href="/dashboard" data-route="/dashboard" class="nav-link flex items-center px-4 py-2.5 rounded-lg bg-neutral-700 text-white"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg><span data-lang="navDashboard">Dashboard</span></a>
-                    <a href="/media" data-route="/media" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span data-lang="navMedia">Medios</span></a>
-                    <a href="/playlists" data-route="/playlists" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span data-lang="navPlaylists">Playlists</span></a>
-                    
 
-                    <a href="/music-playlists" data-route="/music-playlists" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700">
-                        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
-                        </svg>
+                <!-- Navegación Principal del Sidebar -->
+                <nav id="main-nav" class="flex-1 px-3 py-6 space-y-1.5 overflow-y-auto custom-scrollbar">
+                    <a href="/dashboard" data-route="/dashboard" class="nav-link sidebar-link-active">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                        <span data-lang="navDashboard">Dashboard</span>
+                    </a>
+                    <a href="/screens" data-route="/screens" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span data-lang="navScreens">Pantallas</span>
+                    </a>
+                    <a href="/playlists" data-route="/playlists" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span data-lang="navPlaylists">Playlists</span>
+                    </a>
+                    <a href="/music-playlists" data-route="/music-playlists" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/></svg>
                         <span data-lang="navMusicPlaylists">Playlists de Música</span>
                     </a>
-
-
-                    <a href="/screens" data-route="/screens" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span data-lang="navScreens">Pantallas</span></a>
-
-                    <a href="/groups" data-route="/groups" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700">
-                        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.124-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.124-1.283.356-1.857m0 0a3.002 3.002 0 013.292-2.296M12 10a4 4 0 110-8 4 4 0 010 8zm0 0a2 2 0 100-4 2 2 0 000 4z" /></svg>
-                        <span data-lang="navGroups">Grupos</span>
+                    <a href="/media" data-route="/media" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span data-lang="navMedia">Medios</span>
                     </a>
-
-                    <a href="/admin" data-route="/admin" id="admin-nav-link" class="nav-link flex items-center px-4 py-2.5 rounded-lg hover:bg-neutral-700 hidden">
-                        <svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197m0 0A5.995 5.995 0 0012 12a5.995 5.995 0 00-3-5.197M15 21a6 6 0 00-9-5.197" /></svg>
+                    <a href="/groups" data-route="/groups" class="nav-link">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span data-lang="navScheduleGroups">Horarios & Grupos</span>
+                    </a>
+                    <a href="/admin" data-route="/admin" id="admin-nav-link" class="nav-link hidden">
+                        <svg class="h-5 w-5 mr-3 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197m0 0A5.995 5.995 0 0012 12a5.995 5.995 0 00-3-5.197M15 21a6 6 0 00-9-5.197"/></svg>
                         <span data-lang="navAdmin">Gestión de Clientes</span>
                     </a>
                 </nav>
                 
-                <!-- Promo / Upgrade Sidebar Card -->
-                <div id="sidebar-upgrade-card" class="px-4 mb-4">
-                    <a href="/account" data-route="/account" class="block p-4 bg-gradient-to-r from-violet-600/80 to-fuchsia-600/80 hover:from-violet-700/90 hover:to-fuchsia-700/90 rounded-xl shadow-md border border-violet-500/20 text-center transform hover:scale-[1.02] active:scale-[0.98] transition-all group">
+                <!-- Tarjeta Promo / Upgrade estilo Glass Neón -->
+                <div id="sidebar-upgrade-card" class="px-3 mb-3">
+                    <a href="/account" data-route="/account" class="block p-3.5 bg-gradient-to-br from-violet-900/40 via-purple-900/30 to-fuchsia-950/40 hover:from-violet-800/50 hover:to-fuchsia-900/50 rounded-2xl shadow-lg shadow-violet-950/40 border border-violet-500/30 text-center transform hover:scale-[1.02] active:scale-[0.98] transition-all group backdrop-blur-md">
                         <p class="text-xs font-bold text-white uppercase tracking-wider" data-lang="sidebarUpgradeTitle">¿Necesitas más Pantallas?</p>
-                        <p class="text-[10px] text-violet-100 mt-1" data-lang="sidebarUpgradeDesc">Amplía tu plan y sube más archivos al instante</p>
-                        <span class="inline-flex items-center mt-2.5 px-3 py-1 rounded-full text-[10px] font-bold bg-white text-violet-700 shadow-sm group-hover:bg-violet-50 transition-colors">
+                        <p class="text-[10px] text-violet-200 mt-1" data-lang="sidebarUpgradeDesc">Amplía tu plan y sube más archivos al instante</p>
+                        <span class="inline-flex items-center mt-2.5 px-3 py-1 rounded-full text-[10px] font-bold bg-white text-violet-800 shadow-sm group-hover:bg-violet-50 transition-colors">
                             <span data-lang="sidebarUpgradeBtn">Actualizar Plan</span>
                             <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                         </span>
                     </a>
                 </div>
 
-                <div class="px-4 py-6 border-t border-neutral-700">
-                    <a href="/account" data-route="/account" class="nav-link flex items-center p-2 rounded-lg hover:bg-neutral-700 transition-colors duration-200">
+                <!-- Footer del Sidebar: Perfil, Idioma y Salir -->
+                <div class="px-3 py-4 border-t border-white/10 bg-white/[0.01]">
+                    <a href="/account" data-route="/account" class="nav-link flex items-center p-2 rounded-xl hover:bg-white/[0.06] transition-all duration-200">
                         <div id="user-info" class="flex items-center w-full"></div>
                     </a>
-                    <div class="mt-4 pt-4 border-t border-neutral-700/50">
-                        <div class="lang-selector flex justify-around items-center">
-                            <img src="https://flagcdn.com/es.svg" width="30" alt="Español" data-lang-id="es" class="active">
-                            <img src="https://flagcdn.com/gb.svg" width="30" alt="English" data-lang-id="en">
-                            <img src="https://flagcdn.com/br.svg" width="30" alt="Português" data-lang-id="pt">
+                    <div class="mt-3 pt-3 border-t border-white/10">
+                        <div class="lang-selector flex justify-around items-center px-2 py-1.5 rounded-full bg-neutral-900/80 border border-white/10 backdrop-blur-md">
+                            <img src="https://flagcdn.com/es.svg" width="22" height="16" alt="Español" data-lang-id="es" class="cursor-pointer hover:opacity-100 transition-opacity active">
+                            <img src="https://flagcdn.com/gb.svg" width="22" height="16" alt="English" data-lang-id="en" class="cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
+                            <img src="https://flagcdn.com/br.svg" width="22" height="16" alt="Português" data-lang-id="pt" class="cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
                         </div>
                     </div>
-                    <button id="logout-button" class="w-full mt-4 flex items-center justify-center px-4 py-2.5 rounded-lg text-red-400 hover:bg-[#4b0082] hover:text-white transition duration-200"><svg class="h-6 w-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg><span data-lang="logoutButton">Cerrar Sesión</span></button>
-                    <div class="mt-4 pt-2 border-t border-neutral-700/50 text-center text-xs text-neutral-500 space-x-1">
-                        <a href="/terms.html" target="_blank" class="hover:text-neutral-300" data-lang="termsOfService">Términos de Servicio</a>
+                    <button id="logout-button" class="w-full mt-3 flex items-center justify-center px-4 py-2.5 rounded-xl text-red-400 hover:text-red-200 hover:bg-red-500/15 border border-transparent hover:border-red-500/30 transition-all text-xs font-semibold">
+                        <svg class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                        <span data-lang="logoutButton">Cerrar Sesión</span>
+                    </button>
+                    <div class="mt-3 pt-2 border-t border-white/10 text-center text-[10px] text-neutral-500 space-x-1">
+                        <a href="/terms.html" target="_blank" class="hover:text-neutral-300" data-lang="termsOfService">Términos</a>
                         <span>•</span>
-                        <a href="/privacy.html" target="_blank" class="hover:text-neutral-300" data-lang="privacyPolicy">Política de Privacidad</a>
+                        <a href="/privacy.html" target="_blank" class="hover:text-neutral-300" data-lang="privacyPolicy">Privacidad</a>
                     </div>
                 </div>
             </aside>
             <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden lg:hidden z-20"></div>
 
-            <main class="flex-1 p-4 md:p-6 lg:p-8 overflow-y-auto pb-28 lg:pb-12">
-                <!-- DOCK FLOTANTE DE CONTROL CENTRALIZADO (ESTILO MENISCUS) -->
-                <div class="sticky top-2 z-20 hidden md:flex justify-center mb-6 pointer-events-none">
-                    <div class="pointer-events-auto app-meniscus-dock-wrapper mx-auto">
-                        <div class="app-meniscus-dock" id="appMeniscusDock">
-                            <svg class="app-meniscus-svg" id="appMeniscusSvg" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="appMeniscusStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.8" />
-                                        <stop offset="50%" stop-color="#00fff7" stop-opacity="0.9" />
-                                        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.8" />
-                                    </linearGradient>
-                                    <linearGradient id="appMeniscusBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#18181b" stop-opacity="0.95" />
-                                        <stop offset="100%" stop-color="#09090b" stop-opacity="0.95" />
-                                    </linearGradient>
-                                </defs>
-                                <path id="appMeniscusPath" fill="url(#appMeniscusBgGrad)" stroke="url(#appMeniscusStrokeGrad)" stroke-width="1.2" />
-                            </svg>
-                            <div class="app-meniscus-pill" id="appMeniscusPill">
-                                <div class="app-meniscus-pill-inner"></div>
-                            </div>
-                            <nav class="flex items-center gap-1 relative z-10" aria-label="Menú de control principal">
-                                <a href="/dashboard" data-route="/dashboard" class="dock-nav-link active">
-                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-                                    <span data-lang="navDashboard">Dashboard</span>
-                                </a>
-                                <a href="/screens" data-route="/screens" class="dock-nav-link">
-                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                                    <span data-lang="navScreens">Pantallas</span>
-                                </a>
-                                <a href="/playlists" data-route="/playlists" class="dock-nav-link">
-                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                                    <span data-lang="navPlaylists">Playlists</span>
-                                </a>
-                                <a href="/media" data-route="/media" class="dock-nav-link">
-                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                    <span data-lang="navMedia">Medios</span>
-                                </a>
-                                <a href="/groups" data-route="/groups" class="dock-nav-link">
-                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                    <span data-lang="navScheduleGroups">Horarios & Grupos</span>
-                                </a>
-                                <a href="/account" data-route="/account" class="dock-nav-link">
-                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                    <span data-lang="navAccount">Ajustes</span>
-                                </a>
-                            </nav>
-                        </div>
-                    </div>
-                </div>
-
+            <main class="flex-1 p-6 lg:p-10 overflow-y-auto pb-28 lg:pb-10">
                 <div id="dashboard-section" class="page-section">
                     <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-8" data-lang="dashboardTitle">Dashboard</h2>
                     

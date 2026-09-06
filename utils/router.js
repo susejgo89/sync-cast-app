@@ -17,7 +17,7 @@ export function showPage(path) {
     const targetId = cleanPath === '/' || cleanPath === '' ? 'dashboard' : cleanPath.substring(1);
     
     pageSections.forEach(s => s.classList.add('hidden'));
-    sidebarNavLinks.forEach(l => l.classList.remove('bg-neutral-700', 'text-white'));
+    sidebarNavLinks.forEach(l => l.classList.remove('bg-neutral-700', 'text-white', 'sidebar-link-active'));
     dockNavLinks.forEach(l => l.classList.remove('active'));
     bottomNavTabs.forEach(t => t.classList.remove('active'));
 
@@ -36,12 +36,12 @@ export function showPage(path) {
 
     // Actualizar enlaces activos
     if (activeSidebarLink) {
-        activeSidebarLink.classList.add('bg-neutral-700', 'text-white');
+        activeSidebarLink.classList.add('sidebar-link-active', 'text-white');
         const spanText = activeSidebarLink.querySelector('span');
         if (spanText) document.title = `${spanText.textContent} - NexusRePlay`;
     } else {
         const defaultSidebarLink = document.querySelector('#sidebar .nav-link[data-route="/dashboard"]');
-        if (defaultSidebarLink) defaultSidebarLink.classList.add('bg-neutral-700', 'text-white');
+        if (defaultSidebarLink) defaultSidebarLink.classList.add('sidebar-link-active', 'text-white');
     }
 
     if (activeDockLink) {
