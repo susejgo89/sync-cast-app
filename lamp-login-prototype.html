@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamp Login Animation - NexusRePlay / SyncCast Prototype</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            500: '#7c3aed',
+                            600: '#6d28d9',
+                            cyan: '#00fff7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            /* Tema Clásico Ámbar (Default) */
+            --light-color-core: #fff7d6;
+            --light-color-mid: rgba(253, 224, 71, 0.45);
+            --light-color-cone: rgba(234, 179, 8, 0.22);
+            --light-color-glow: rgba(250, 204, 21, 0.35);
+            --light-ambient-glow: rgba(245, 158, 11, 0.12);
+            --card-border-light: rgba(253, 224, 71, 0.3);
+            --card-shadow-light: 0 25px 60px -15px rgba(234, 179, 8, 0.18);
+        }
+
+        [data-theme="neon"] {
+            /* Tema SyncCast Neón (Violeta & Cian) */
+            --light-color-core: #ffffff;
+            --light-color-mid: rgba(168, 85, 247, 0.55);
+            --light-color-cone: rgba(139, 92, 246, 0.25);
+            --light-color-glow: rgba(192, 132, 252, 0.45);
+            --light-ambient-glow: rgba(124, 58, 237, 0.18);
+            --card-border-light: rgba(168, 85, 247, 0.45);
+            --card-shadow-light: 0 25px 60px -15px rgba(147, 51, 234, 0.28);
+        }
+
+        body {
+            background-color: #07080b;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* Simulación del haz volumétrico cónico */
+        .light-cone {
+            opacity: 0;
+            transform-origin: 220px 185px;
+            transform: scale(0.95);
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            filter: blur(14px);
+            mix-blend-mode: screen;
+        }
+
+        .lamp-on .light-cone {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Resplandor ambiental */
+        .ambient-glow {
+            position: absolute;
+            width: 750px;
+            height: 750px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--light-ambient-glow) 0%, rgba(0,0,0,0) 70%);
+            opacity: 0;
+            transition: opacity 0.7s ease;
+            pointer-events: none;
+        }
+
+        .lamp-on .ambient-glow {
+            opacity: 1;
+        }
+
+        /* Destello y Bombilla */
+        .lamp-bulb {
+            transition: fill 0.3s ease, filter 0.3s ease;
+        }
+        .lamp-on .lamp-bulb {
+            fill: var(--light-color-core);
+            filter: drop-shadow(0 0 16px var(--light-color-glow)) drop-shadow(0 0 45px var(--light-color-glow));
+        }
+
+        /* Animación física del cordel (Pull-String) */
+        .pull-string {
+            cursor: grab;
+            transform-origin: top center;
+            transition: transform 0.15s ease-out;
+        }
+
+        .pull-string:hover {
+            cursor: pointer;
+        }
+
+        .pull-string:active {
+            cursor: grabbing;
+        }
+
+        /* Rebote de cordel */
+        @keyframes cordSpring {
+            0% { transform: translateY(0); }
+            30% { transform: translateY(28px); }
+            50% { transform: translateY(-8px) rotate(4deg); }
+            70% { transform: translateY(5px) rotate(-3deg); }
+            85% { transform: translateY(-2px) rotate(1.5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .pulling {
+            animation: cordSpring 0.7s cubic-bezier(0.25, 1.4, 0.5, 1) forwards;
+        }
+
+        /* Micro-parpadeo ultra-realista al encender */
+        @keyframes bulbFlicker {
+            0% { opacity: 0; }
+            10% { opacity: 0.8; }
+            20% { opacity: 0.1; }
+            35% { opacity: 0.95; }
+            45% { opacity: 0.4; }
+            60% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+
+        .flickering .light-cone,
+        .flickering .lamp-bulb {
+            animation: bulbFlicker 0.32s ease forwards;
+        }
+
+        /* Tarjeta de Login */
+        .login-card-wrapper {
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), 
+                        filter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Estado apagado de la tarjeta */
+        .login-card-wrapper.dark-state {
+            opacity: 0.12;
+            transform: translateY(12px) scale(0.98);
+            filter: blur(4px) brightness(0.6);
+            pointer-events: none;
+        }
+
+        /* Estado iluminado de la tarjeta */
+        .login-card-wrapper.lit-state {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0px) brightness(1);
+            pointer-events: auto;
+        }
+
+        /* Efecto de borde iluminado y sombra dinámica */
+        .login-card {
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+            transition: border-color 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .lamp-on .login-card {
+            border-color: var(--card-border-light);
+            box-shadow: var(--card-shadow-light), 0 30px 60px -12px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Hint pulsante */
+        @keyframes subtlePulse {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.05); }
+        }
+        .pulse-hint {
+            animation: subtlePulse 2.4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-neutral-200 font-sans flex flex-col justify-between relative selection:bg-violet-600 selection:text-white">
+
+    <!-- BARRA SUPERIOR DE CONTROL / PROTOTIPO -->
+    <header class="w-full px-6 py-4 flex flex-wrap items-center justify-between z-30 border-b border-white/5 bg-black/40 backdrop-blur-md">
+        <div class="flex items-center space-x-3">
+            <a href="landing/index.html" class="flex items-center space-x-2">
+                <img src="assets/Sync (vert blan).png" alt="SyncCast" class="h-8 w-auto">
+            </a>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-violet-950/80 border border-violet-500/40 text-violet-300 font-medium tracking-wide">
+                PROTOTIPO INTERACTIVO
+            </span>
+        </div>
+
+        <div class="flex items-center space-x-4 mt-3 sm:mt-0 text-sm">
+            <!-- Selector de Tema Lumínico -->
+            <div class="flex items-center bg-neutral-900/90 p-1 rounded-xl border border-neutral-800">
+                <button id="theme-warm" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span> Ámbar Cálido
+                </button>
+                <button id="theme-neon" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-neutral-400 hover:text-white flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-violet-400"></span> Neón SyncCast
+                </button>
+            </div>
+
+            <!-- Toggle Sonido -->
+            <button id="toggle-sound" class="p-2 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 hover:text-white transition-colors" title="Activar/desactivar sonido">
+                <svg id="sound-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+                <svg id="sound-icon-off" class="w-4 h-4 hidden text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                </svg>
+            </button>
+
+            <!-- Botón Volver a la App -->
+            <a href="app.html" class="text-xs text-neutral-400 hover:text-white transition-colors underline decoration-neutral-700 underline-offset-4">
+                Volver a la App
+            </a>
+        </div>
+    </header>
+
+    <!-- ESCENARIO PRINCIPAL -->
+    <main id="stage" class="lamp-on relative flex-1 flex items-center justify-center px-4 py-8 overflow-hidden">
+        
+        <!-- Halo Ambiental Cálido/Neón -->
+        <div class="ambient-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+        <!-- CONTENEDOR CENTRAL: LÁMPARA + CONO + LOGIN -->
+        <div class="relative w-full max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 z-20 min-h-[580px]">
+            
+            <!-- ÁREA DE LA LÁMPARA -->
+            <div class="relative flex flex-col items-center select-none w-[280px] sm:w-[320px] shrink-0">
+                
+                <!-- Indicador de acción (Hint superior) -->
+                <div id="hint-text" class="absolute -top-7 text-xs font-semibold tracking-wider text-amber-300/80 transition-all duration-300 pointer-events-none flex items-center gap-1.5 opacity-0">
+                    <svg class="w-3.5 h-3.5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                    <span>¡TIRA DE LA CUERDA O TOCA LA LÁMPARA!</span>
+                </div>
+
+                <!-- SVG LÁMPARA CON DETALLES PREMIUM -->
+                <svg id="lamp-svg" class="w-full h-[480px] drop-shadow-2xl overflow-visible cursor-pointer" viewBox="0 0 300 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Gradiente del poste metálico -->
+                        <linearGradient id="poleGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#1f242d" />
+                            <stop offset="50%" stop-color="#475569" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+
+                        <!-- Gradiente de la campana / pantalla -->
+                        <linearGradient id="hoodGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#2d3748" />
+                            <stop offset="50%" stop-color="#1a202c" />
+                            <stop offset="100%" stop-color="#10141d" />
+                        </linearGradient>
+
+                        <!-- Gradiente de la perla del cordón -->
+                        <linearGradient id="cordBeadGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fbbf24" />
+                            <stop offset="50%" stop-color="#f59e0b" />
+                            <stop offset="100%" stop-color="#b45309" />
+                        </linearGradient>
+
+                        <!-- Sombra base -->
+                        <radialGradient id="baseShadow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="rgba(0,0,0,0.85)" />
+                            <stop offset="100%" stop-color="rgba(0,0,0,0)" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Sombra en el suelo -->
+                    <ellipse cx="150" cy="465" rx="90" ry="14" fill="url(#baseShadow)" />
+
+                    <!-- Base de la lámpara (Plataforma redonda estilizada) -->
+                    <path d="M90 460 C90 452 115 448 150 448 C185 448 210 452 210 460 L204 464 C185 468 115 468 96 464 Z" fill="url(#hoodGrad)" stroke="#334155" stroke-width="1.5" />
+                    <ellipse cx="150" cy="452" rx="45" ry="4" fill="#475569" opacity="0.4" />
+
+                    <!-- Poste vertical -->
+                    <rect x="147" y="165" width="6" height="285" rx="3" fill="url(#poleGrad)" stroke="#1e293b" stroke-width="0.5" />
+
+                    <!-- Conector y soporte superior -->
+                    <rect x="144" y="155" width="12" height="12" rx="2" fill="#334155" />
+                    <rect x="142" y="150" width="16" height="6" rx="1.5" fill="#64748b" />
+
+                    <!-- Pantalla / Campana de la Lámpara -->
+                    <!-- Borde exterior de la campana moderna -->
+                    <path d="M85 145 C85 130 115 120 150 120 C185 120 215 130 215 145 L225 156 C225 162 195 168 150 168 C105 168 75 162 75 156 Z" 
+                          fill="url(#hoodGrad)" stroke="#475569" stroke-width="1.5" />
+
+                    <!-- Bisel inferior pulido -->
+                    <ellipse cx="150" cy="158" rx="72" ry="9" fill="#0f172a" stroke="#64748b" stroke-width="1" />
+
+                    <!-- Bombilla / Difusor Emisor de Luz -->
+                    <ellipse id="lamp-diffuser" class="lamp-bulb" cx="150" cy="158" rx="58" ry="7" fill="#334155" />
+
+                    <!-- CORDÓN CON TIRADOR (PULL-STRING) -->
+                    <g id="pull-cord" class="pull-string" transform="translate(0, 0)">
+                        <!-- Agujero de salida del cordel -->
+                        <circle cx="188" cy="160" r="2.5" fill="#94a3b8" />
+                        
+                        <!-- Línea del cordel -->
+                        <line x1="188" y1="160" x2="188" y2="225" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="2 1.5" />
+                        
+                        <!-- Anillo de conexión -->
+                        <circle cx="188" cy="225" r="2" fill="#f59e0b" />
+                        
+                        <!-- Tirador ergonómico metálico / perla -->
+                        <path d="M184.5 228 C184.5 226 191.5 226 191.5 228 L192.5 242 C192.5 246 183.5 246 183.5 242 Z" 
+                              fill="url(#cordBeadGrad)" stroke="#fef08a" stroke-width="0.8" />
+                        
+                        <!-- Brillo del tirador -->
+                        <line x1="186.5" y1="229" x2="186.5" y2="241" stroke="#ffffff" stroke-width="0.8" opacity="0.8" stroke-linecap="round" />
+
+                        <!-- Indicador visual interactivo sobre la perla cuando está apagado -->
+                        <circle id="cord-pulse" class="pulse-hint" cx="188" cy="235" r="14" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--light-color-glow);" />
+                    </g>
+                </svg>
+
+                <!-- Texto de ayuda bajo la lámpara -->
+                <p class="text-xs text-neutral-400 text-center -mt-2 select-none tracking-wide">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 animate-ping"></span>
+                    Haz clic en el tirador o la lámpara
+                </p>
+            </div>
+
+            <!-- CONO DE LUZ VOLUMÉTRICO (PROYECCIÓN VISUAL) -->
+            <!-- Se dibuja como una máscara de gradiente que cubre el área hacia la tarjeta -->
+            <div id="light-beam" class="light-cone absolute inset-0 pointer-events-none z-10">
+                <svg class="w-full h-full" viewBox="0 0 1000 650" preserveAspectRatio="none" fill="none">
+                    <defs>
+                        <!-- Gradiente del haz de luz -->
+                        <radialGradient id="beamGradient" cx="280" cy="220" r="600" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="var(--light-color-mid)" stop-opacity="0.9" />
+                            <stop offset="35%" stop-color="var(--light-color-cone)" stop-opacity="0.6" />
+                            <stop offset="70%" stop-color="var(--light-color-cone)" stop-opacity="0.15" />
+                            <stop offset="100%" stop-color="transparent" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    <!-- Polígono del haz de luz simulando la inclinación hacia el formulario -->
+                    <polygon points="255,200 890,60 980,590 285,215" fill="url(#beamGradient)" />
+                </svg>
+            </div>
+
+            <!-- FORMULARIO DE ACCESO (WELCOME BACK) -->
+            <div id="login-container" class="login-card-wrapper lit-state relative z-20 w-full max-w-[390px]">
+                
+                <div class="login-card relative rounded-2xl bg-neutral-900/85 backdrop-blur-xl p-8 space-y-6 shadow-2xl">
+                    
+                    <!-- Header del Formulario -->
+                    <div class="text-center space-y-1.5">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-violet-600/20 border border-violet-500/30 text-violet-400 mb-2">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-2xl font-bold tracking-tight text-white">Bienvenido de nuevo</h2>
+                        <p class="text-xs text-neutral-400">Ingresa tus credenciales para acceder a tus pantallas</p>
+                    </div>
+
+                    <!-- Campos del Formulario -->
+                    <form id="dummy-login-form" class="space-y-4" onsubmit="event.preventDefault(); simulateSuccess();">
+                        <!-- Email -->
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-neutral-300 block uppercase tracking-wider">Correo Electrónico</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-500 pointer-events-none">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+                                    </svg>
+                                </span>
+                                <input type="email" value="admin@nexusreplay.com" required 
+                                       class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-neutral-950/70 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-500/80 focus:border-violet-500 transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Contraseña -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-semibold text-neutral-300 uppercase tracking-wider">Contraseña</label>
+                                <a href="#" class="text-xs text-violet-400 hover:text-violet-300 transition-colors">¿Olvidaste tu clave?</a>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-500 pointer-events-none">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                    </svg>
+                                </span>
+                                <input type="password" value="••••••••••••" required 
+                                       class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-neutral-950/70 border border-neutral-700/80 text-white text-sm placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-violet-500/80 focus:border-violet-500 transition-all">
+                            </div>
+                        </div>
+
+                        <!-- Botón de Envío -->
+                        <button type="submit" 
+                                class="w-full py-3 px-4 rounded-xl text-white font-semibold text-sm bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 transition-all duration-300 transform active:scale-[0.98] shadow-lg shadow-violet-600/25 flex items-center justify-center gap-2 group">
+                            <span>Iniciar Sesión</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Divisor -->
+                    <div class="relative flex items-center justify-center">
+                        <div class="border-t border-neutral-800 w-full"></div>
+                        <span class="bg-neutral-900 px-3 text-[11px] text-neutral-500 uppercase tracking-widest font-semibold">o continuar con</span>
+                        <div class="border-t border-neutral-800 w-full"></div>
+                    </div>
+
+                    <!-- Botón de Google -->
+                    <button type="button" class="w-full py-2.5 px-4 rounded-xl bg-neutral-800/80 hover:bg-neutral-700/80 border border-neutral-700/60 text-white text-xs font-medium transition-all flex items-center justify-center gap-2.5 shadow-sm">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                        </svg>
+                        <span>Continuar con Google</span>
+                    </button>
+
+                    <p class="text-center text-xs text-neutral-400">
+                        ¿No tienes cuenta? <a href="#" class="text-violet-400 hover:underline font-medium">Regístrate gratis</a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER EXPLICATIVO -->
+    <footer class="w-full px-6 py-4 text-center text-xs text-neutral-500 border-t border-white/5 bg-black/30 backdrop-blur-sm z-20">
+        <p>Prototipo de concepto UI/UX • Animación basada en física de cordón e iluminación volumétrica en CSS</p>
+    </footer>
+
+    <!-- SCRIPT DE INTERACTIVIDAD Y AUDIO SINTETIZADO -->
+    <script>
+        // Estado de la luz
+        let isLightOn = true;
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        // Elementos DOM
+        const stage = document.getElementById('stage');
+        const pullCord = document.getElementById('pull-cord');
+        const lampSvg = document.getElementById('lamp-svg');
+        const loginContainer = document.getElementById('login-container');
+        const hintText = document.getElementById('hint-text');
+        const cordPulse = document.getElementById('cord-pulse');
+
+        // Botones de controles
+        const themeWarmBtn = document.getElementById('theme-warm');
+        const themeNeonBtn = document.getElementById('theme-neon');
+        const toggleSoundBtn = document.getElementById('toggle-sound');
+        const soundIconOn = document.getElementById('sound-icon-on');
+        const soundIconOff = document.getElementById('sound-icon-off');
+
+        // Función de sonido realista con Web Audio API (Sin dependencias externas)
+        function playLampClickSound(turnOn) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+
+                // 1. Clic mecánico principal (Oscilador)
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(turnOn ? 420 : 320, now);
+                osc.frequency.exponentialRampToValueAtTime(turnOn ? 180 : 120, now + 0.05);
+
+                gain.gain.setValueAtTime(0.4, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.07);
+
+                // 2. Ruido sutil de impacto del resorte/cuerda
+                const bufferSize = audioCtx.sampleRate * 0.03;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const noiseFilter = audioCtx.createBiquadFilter();
+                noiseFilter.type = 'bandpass';
+                noiseFilter.frequency.setValueAtTime(turnOn ? 1200 : 850, now);
+                noiseFilter.Q.setValueAtTime(3, now);
+
+                const noiseGain = audioCtx.createGain();
+                noiseGain.gain.setValueAtTime(0.18, now);
+                noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+                noise.connect(noiseFilter);
+                noiseFilter.connect(noiseGain);
+                noiseGain.connect(audioCtx.destination);
+
+                noise.start(now);
+            } catch (err) {
+                console.warn('Audio no disponible:', err);
+            }
+        }
+
+        // Función para cambiar el estado de la lámpara
+        function toggleLamp() {
+            // Animación de tirón del cordel
+            pullCord.classList.remove('pulling');
+            void pullCord.offsetWidth; // Trigger reflow
+            pullCord.classList.add('pulling');
+
+            isLightOn = !isLightOn;
+
+            // Reproducir sonido
+            playLampClickSound(isLightOn);
+
+            if (isLightOn) {
+                // Encender
+                stage.classList.add('flickering');
+                setTimeout(() => {
+                    stage.classList.remove('flickering');
+                }, 350);
+
+                stage.classList.add('lamp-on');
+                loginContainer.classList.remove('dark-state');
+                loginContainer.classList.add('lit-state');
+                hintText.classList.add('opacity-0');
+                if (cordPulse) cordPulse.style.display = 'none';
+            } else {
+                // Apagar
+                stage.classList.remove('lamp-on');
+                loginContainer.classList.remove('lit-state');
+                loginContainer.classList.add('dark-state');
+                hintText.classList.remove('opacity-0');
+                if (cordPulse) cordPulse.style.display = 'block';
+            }
+        }
+
+        // Listeners del tirador y la lámpara
+        pullCord.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleLamp();
+        });
+
+        lampSvg.addEventListener('click', () => {
+            toggleLamp();
+        });
+
+        // Soporte de tecla Espacio para toggle rápido
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+                e.preventDefault();
+                toggleLamp();
+            }
+        });
+
+        // Cambio de Temas
+        themeWarmBtn.addEventListener('click', () => {
+            document.documentElement.removeAttribute('data-theme');
+            themeWarmBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm flex items-center gap-1.5';
+            themeNeonBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-neutral-400 hover:text-white flex items-center gap-1.5';
+        });
+
+        themeNeonBtn.addEventListener('click', () => {
+            document.documentElement.setAttribute('data-theme', 'neon');
+            themeNeonBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-violet-500/20 text-violet-300 border border-violet-500/40 shadow-sm flex items-center gap-1.5';
+            themeWarmBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-neutral-400 hover:text-white flex items-center gap-1.5';
+        });
+
+        // Toggle de Sonido
+        toggleSoundBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            if (soundEnabled) {
+                soundIconOn.classList.remove('hidden');
+                soundIconOff.classList.add('hidden');
+            } else {
+                soundIconOn.classList.add('hidden');
+                soundIconOff.classList.remove('hidden');
+            }
+        });
+
+        // Simulación de submit exitoso
+        function simulateSuccess() {
+            alert('¡Login simulado con éxito en el prototipo!');
+        }
+
+        // Estado inicial de la perla luminosa en on
+        if (cordPulse) {
+            cordPulse.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
