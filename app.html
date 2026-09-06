@@ -403,7 +403,7 @@
         </div>
     </template>
 
-    <div id="dashboard-container" style="display: none;" class="h-screen flex flex-col">
+    <div id="dashboard-container" style="display: none;" class="h-screen h-[100dvh] flex flex-col">
         <header class="lg:hidden mobile-header-glass text-white flex items-center justify-between p-4 shadow-md z-20">
             <a href="landing/index.html">
                 <img src="assets/Sync (vert blan).png" alt="NexusRePlay Logo" class="h-10 w-auto">
@@ -491,7 +491,7 @@
             </aside>
             <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden lg:hidden z-20"></div>
 
-            <main class="flex-1 p-6 lg:p-10 overflow-y-auto pb-28 lg:pb-10">
+            <main class="flex-1 p-6 lg:p-10 overflow-y-auto pb-40 lg:pb-10">
                 <div id="dashboard-section" class="page-section">
                     <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-8" data-lang="dashboardTitle">Dashboard</h2>
                     
@@ -1042,6 +1042,8 @@
                         </div>
                     </div>
                 </div>
+                <!-- Espaciador de seguridad inferior para dispositivos móviles (despeje de la barra flotante inferior) -->
+                <div class="h-28 lg:hidden w-full flex-shrink-0 pointer-events-none" aria-hidden="true"></div>
             </main>
 
             <!-- BARRA DE NAVEGACIÓN FLOTANTE INFERIOR (MÓVILES / TABLETS) -->

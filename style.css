@@ -858,3 +858,24 @@ input[type=number] {
     background: #00fff7;
     box-shadow: 0 0 6px #00fff7;
 }
+
+/* ============================================================ */
+/* ESPACIADO INFERIOR PARA MÓVILES (Despeje de la barra flotante)*/
+/* ============================================================ */
+@media (max-width: 1023px) {
+    #dashboard-container {
+        height: 100vh;
+        height: 100dvh;
+        min-height: -webkit-fill-available;
+    }
+
+    #dashboard-container main {
+        padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px)) !important;
+        scroll-padding-bottom: 8.5rem;
+    }
+
+    .page-section {
+        margin-bottom: 2rem;
+    }
+}
+
