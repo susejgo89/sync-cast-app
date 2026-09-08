@@ -743,7 +743,7 @@
                                         <div class="flex-shrink-0 space-y-3 border-b border-white/10 pb-4 mb-4">
                                                 <form id="add-url-form">
                                                     <label for="url-input" class="sr-only">Añadir URL</label>
-                                                    <input type="url" id="url-input" data-lang-placeholder="addUrlPlaceholder" class="custom-select w-full" placeholder="Pegar URL de YouTube o página web">
+                                                    <input type="url" id="url-input" data-lang-placeholder="addUrlPlaceholder" class="custom-input w-full" placeholder="Pegar URL de YouTube o página web">
                                                     <button type="submit" class="btn-primary w-full mt-2" data-lang="addUrlButton">
                                                         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
                                                         <span>Añadir URL</span>
@@ -1187,11 +1187,11 @@
                         <div class="flex gap-4">
                             <div class="flex-1">
                                 <label for="rule-start-time" class="block text-sm font-medium text-neutral-300" data-lang="scheduleStartTime">Hora Inicio</label>
-                                <input type="time" id="rule-start-time" required class="custom-select mt-1">
+                                <input type="time" id="rule-start-time" required class="custom-input custom-time-input mt-1">
                             </div>
                             <div class="flex-1">
                                 <label for="rule-end-time" class="block text-sm font-medium text-neutral-300" data-lang="scheduleEndTime">Hora Fin</label>
-                                <input type="time" id="rule-end-time" required class="custom-select mt-1">
+                                <input type="time" id="rule-end-time" required class="custom-input custom-time-input mt-1">
                             </div>
                         </div>
                         <button type="submit" class="btn-primary w-full mt-2" data-lang="scheduleAddRuleBtn">Añadir Regla</button>

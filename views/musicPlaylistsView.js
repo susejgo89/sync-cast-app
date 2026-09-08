@@ -116,7 +116,7 @@ const addMusicPlaylistCancelBtn = document.getElementById('add-music-playlist-ca
         // LA MAGIA: Filtramos para mostrar SOLO archivos de audio
         const audioFiles = getMediaData().filter(media => media.type.startsWith('audio'));
         
-        playlistMediaLibrary.innerHTML = audioFiles.length === 0 ? `<p class="text-gray-500 col-span-full text-center">${translations[getLang()].emptyAudioLibrary}</p>` : '';
+        playlistMediaLibrary.innerHTML = audioFiles.length === 0 ? `<p class="text-neutral-400 col-span-full text-center">${translations[getLang()].emptyAudioLibrary}</p>` : '';
         audioFiles.forEach(media => {
             const card = createMediaCard(media, { 
                 isDraggable: true,
@@ -129,7 +129,7 @@ const addMusicPlaylistCancelBtn = document.getElementById('add-music-playlist-ca
 async function renderPlaylistItems(itemIds) {
         playlistContentArea.innerHTML = '';
         if (!itemIds || itemIds.length === 0) {
-            playlistContentArea.innerHTML = `<p class="text-gray-500 text-center p-4">Arrastra audios aquí.</p>`;
+            playlistContentArea.innerHTML = `<p class="text-neutral-400 text-center p-4">Arrastra audios aquí.</p>`;
             return;
         };
 

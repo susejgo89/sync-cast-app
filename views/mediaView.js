@@ -212,7 +212,7 @@ export function initMediaView(userId, getLang, onUpdateCallback) {
         const renderCategory = (galleryEl, items, noItemsKey) => {
             galleryEl.innerHTML = '';
             if (items.length === 0) {
-                galleryEl.innerHTML = `<p class="placeholder-text text-gray-400 col-span-full">${translations[getLang()][noItemsKey]}</p>`;
+                galleryEl.innerHTML = `<p class="placeholder-text text-neutral-400 col-span-full">${translations[getLang()][noItemsKey]}</p>`;
                 return;
             }
             items.forEach(media => {

@@ -51,7 +51,7 @@ const RSS_PRESETS = [
 
 function generateScheduleSummary(rules, type, allPlaylists, lang) {
     if (!rules || rules.length === 0) {
-        return `<p class="text-xs text-center text-gray-400 p-2">${translations[lang].scheduleNoRules || 'No hay reglas de horario.'}</p>`;
+        return `<p class="text-xs text-center text-neutral-400 p-2">${translations[lang].scheduleNoRules || 'No hay reglas de horario.'}</p>`;
     }
 
     const daysOfWeek = (lang === 'es') ? ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -477,7 +477,7 @@ export function initScreensView(userId, getPlaylists, getMusicPlaylists, getLang
                 const lang = getLang();
                 const daysOfWeek = (lang === 'es') ? ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
                 daysContainer.innerHTML = daysOfWeek.map((day, index) => `
-                    <label class="flex items-center"><input type="checkbox" value="${index + 1}" class="h-4 w-4 rounded border-gray-300"> <span class="ml-2">${day}</span></label>
+                    <label class="flex items-center cursor-pointer text-neutral-300"><input type="checkbox" value="${index + 1}" class="h-4 w-4 rounded border-white/10 accent-violet-600 bg-neutral-900"> <span class="ml-2">${day}</span></label>
                 `).join('');
 
                 // Render existing rules
@@ -650,24 +650,24 @@ export function initScreensView(userId, getPlaylists, getMusicPlaylists, getLang
     function renderScheduleRules(rules, type) {
         const lang = getLang();
         const daysOfWeek = (lang === 'es') ? ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        scheduleRulesListEl.innerHTML = rules.length === 0 ? `<p class="text-gray-500 text-center">No hay reglas de horario.</p>` : '';
+        scheduleRulesListEl.innerHTML = rules.length === 0 ? `<p class="text-neutral-400 text-center py-4 text-sm">${translations[lang]?.scheduleNoRules || 'No hay reglas de horario.'}</p>` : '';
         rules.forEach((rule, index) => {
             const playlistId = type === 'visual' ? rule.playlistId : rule.musicPlaylistId;
             const playlistList = type === 'visual' ? allVisualPlaylists : allMusicPlaylists;
             const playlist = playlistList.find(p => p.id === playlistId);
             const daysStr = rule.days.map(d => daysOfWeek[d % 7]).join(', ');
             const ruleEl = document.createElement('div');
-            ruleEl.className = 'bg-white p-3 rounded-md border flex justify-between items-center';
+            ruleEl.className = 'bg-neutral-950/60 p-3.5 rounded-xl border border-white/10 flex justify-between items-center text-white';
             
-            const playlistName = playlist ? escapeHtml(playlist.name) : (translations[lang].playlistDeleted || 'Playlist eliminada');
+            const playlistName = playlist ? escapeHtml(playlist.name) : (translations[lang]?.playlistDeleted || 'Playlist eliminada');
 
             ruleEl.innerHTML = `
                 <div class="flex-grow">
-                    <p class="font-semibold">${type === 'music' ? '🎵 ' : ''}${playlistName}</p>
-                    <p class="text-sm text-gray-600">${daysStr}</p>
-                    <p class="text-sm text-gray-600">${escapeHtml(rule.startTime)} - ${escapeHtml(rule.endTime)}</p>
+                    <p class="font-semibold text-white">${type === 'music' ? '🎵 ' : ''}${playlistName}</p>
+                    <p class="text-xs text-violet-400 mt-0.5">${daysStr}</p>
+                    <p class="text-xs text-neutral-400 mt-0.5">${escapeHtml(rule.startTime)} - ${escapeHtml(rule.endTime)}</p>
                 </div>
-                <button data-index="${index}" class="delete-rule-btn text-red-500 hover:text-red-700 p-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+                <button data-index="${index}" class="delete-rule-btn text-red-400 hover:text-red-300 p-2 rounded-lg hover:bg-white/5 transition-colors" title="Eliminar"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             `;
             scheduleRulesListEl.appendChild(ruleEl);
         });

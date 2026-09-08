@@ -54,18 +54,24 @@ body.auth-bg::before {
 
 /* --- Custom Styled Select Dropdowns & Inputs --- */
 select.custom-select,
-.custom-input {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
+.custom-input,
+input[type="time"],
+input[type="date"] {
+    color-scheme: dark;
     width: 100%;
-    background-color: rgba(20, 20, 32, 0.85);
+    background-color: rgba(20, 20, 32, 0.85) !important;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+    color: #ffffff !important;
     font-size: 0.875rem;
     border-radius: 1rem !important;
     padding: 0.75rem 1rem;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+select.custom-select,
+.custom-input:not([type="time"]):not([type="date"]) {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
 }
 select.custom-select {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23a1a1aa' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
@@ -75,7 +81,9 @@ select.custom-select {
     padding-right: 2.75rem;
 }
 select.custom-select:focus,
-.custom-input:focus {
+.custom-input:focus,
+input[type="time"]:focus,
+input[type="date"]:focus {
     outline: none;
     border-color: #8b5cf6;
     box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35), 0 0 15px rgba(139, 92, 246, 0.2);
@@ -83,6 +91,17 @@ select.custom-select:focus,
 select.custom-select option {
     background-color: #121218;
     color: #ffffff;
+}
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(1.2);
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+}
+input[type="time"]::-webkit-calendar-picker-indicator:hover,
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
 }
 
 /* --- Modern Neon Pill Button Styles --- */
