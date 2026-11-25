@@ -23,7 +23,9 @@
       "firestore.indexes.json",
       "*.log",
       "**/*.md",
-      "scratch/**"
+      "scratch/**",
+      "Guia_NexusRePlay.pdf",
+      "guia_nexus_replay.html"
     ],
     "headers": [
       {
