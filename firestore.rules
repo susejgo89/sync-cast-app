@@ -3,48 +3,65 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // --- FUNCIÓN DE AYUDA (SIN CAMBIOS) ---
+    // --- FUNCIONES DE AYUDA ---
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isReseller() {
+      return isAuthenticated() &&
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller';
+    }
+
     function isOwnerOrReseller(resourceUserId) {
-      let isOwner = request.auth.uid == resourceUserId;
-      let isReseller = exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-                       get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller' &&
-                       exists(/databases/$(database)/documents/users/$(resourceUserId)) &&
-                       get(/databases/$(database)/documents/users/$(resourceUserId)).data.ownerId == request.auth.uid;
-      return isOwner || isReseller;
+      let isOwner = isAuthenticated() && request.auth.uid == resourceUserId;
+      let isResellerOfOwner = isReseller() &&
+                              exists(/databases/$(database)/documents/users/$(resourceUserId)) &&
+                              get(/databases/$(database)/documents/users/$(resourceUserId)).data.ownerId == request.auth.uid;
+      return isOwner || isResellerOfOwner;
     }
 
     // --- REGLAS PARA 'users' ---
     match /users/{userId} {
-      allow get: if request.auth.uid == userId ||
-                   (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-                    get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller' &&
-                    resource.data.ownerId == request.auth.uid);
-                    
-      allow list: if exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-                   get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller';
-                   
-      allow create: if request.auth.uid == userId &&
+      allow get: if isAuthenticated() &&
+                   (request.auth.uid == userId ||
+                    (isReseller() && resource.data.ownerId == request.auth.uid));
+
+      // Cada reseller solo puede listar sus propios clientes (ownerId == su UID).
+      allow list: if isReseller() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isAuthenticated() &&
+                       request.auth.uid == userId &&
                        request.resource.data.ownerId == null &&
                        request.resource.data.role == 'client' &&
                        request.resource.data.screenLimit == 0 &&
-                       request.resource.data.storageLimit == 0;
-      
-      allow update: if 
-          // CASO 1: Un usuario normal actualiza su propio perfil (desde "Mi Cuenta")
-          // Se le permite guardar su nombre, teléfono, etc., PERO bloqueamos los datos críticos.
-          (request.auth.uid == userId &&
-           request.resource.data.role == resource.data.role &&
-           request.resource.data.ownerId == resource.data.ownerId &&
-           request.resource.data.screenLimit == resource.data.screenLimit &&
-           request.resource.data.storageLimit == resource.data.storageLimit) 
+                       request.resource.data.storageLimit == 0 &&
+                       !request.resource.data.keys().hasAny(['totalScreenLimit', 'totalStorageLimit', 'hasAiAgent', 'stripeId']);
+
+      allow update: if
+          // CASO 1: Un usuario actualiza su propio perfil (Mi Cuenta / Completar Perfil / WhiteLabel)
+          // Puede editar datos de contacto y marca, pero no escalar roles, límites ni flags de pago.
+          (isAuthenticated() &&
+           request.auth.uid == userId &&
+           !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+             'role', 'ownerId', 'screenLimit', 'storageLimit',
+             'totalScreenLimit', 'totalStorageLimit', 'hasAiAgent', 'stripeId', 'status'
+           ]))
           ||
-          // CASO 2: Un RESELLER actualiza la cuenta de SU cliente (desde "Gestión de Clientes").
-          // Como es el reseller, NO le ponemos las restricciones de arriba, él SÍ puede cambiar límites.
-          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller' &&
-           resource.data.ownerId == request.auth.uid);
-           
-      allow delete: if request.auth != null && request.auth.uid == userId && resource.data.role != 'reseller';
+          // CASO 2: Un RESELLER actualiza las cuotas de SU cliente (desde "Gestión de Clientes").
+          // Solo puede modificar screenLimit y storageLimit dentro de los límites de su pool.
+          (isReseller() &&
+           resource.data.ownerId == request.auth.uid &&
+           request.resource.data.diff(resource.data).affectedKeys().hasOnly(['screenLimit', 'storageLimit']) &&
+           request.resource.data.screenLimit is number &&
+           request.resource.data.screenLimit >= 0 &&
+           request.resource.data.storageLimit is number &&
+           request.resource.data.storageLimit >= 0 &&
+           request.resource.data.screenLimit <= get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('totalScreenLimit', 0) &&
+           request.resource.data.storageLimit <= get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('totalStorageLimit', 0));
+
+      allow delete: if isAuthenticated() && request.auth.uid == userId && resource.data.role != 'reseller';
     }
 
     // --- REGLAS PARA 'screens' (VERSIÓN FINAL Y LIMPIA) ---
@@ -101,8 +118,7 @@ service cloud.firestore {
 
     // --- OTRAS COLECCIONES ---
     match /groups/{groupId} {
-      allow get: if isOwnerOrReseller(resource.data.userId);
-      allow list: if request.auth.uid == request.query.userId || (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'reseller');
+      allow get, list: if isAuthenticated() && isOwnerOrReseller(resource.data.userId);
       
       // SOLUCIÓN: Separamos la lógica de escritura
       allow create: if request.auth != null && isOwnerOrReseller(request.resource.data.userId);
