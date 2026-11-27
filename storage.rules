@@ -3,14 +3,6 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
 
-    function hasStorageQuota(userId) {
-      let userDoc = firestore.get(/databases/(default)/documents/users/$(userId));
-      return userDoc != null && (
-        userDoc.data.get('role', '') == 'reseller' ||
-        userDoc.data.get('storageLimit', 0) > 0
-      );
-    }
-
     function isAllowedMediaType() {
       return request.resource.contentType != null &&
              request.resource.contentType.matches('image/(jpeg|png|webp)|video/mp4|audio/(mpeg|mp3|wav|x-wav)');
@@ -18,14 +10,13 @@ service firebase.storage {
 
     // --- REGLAS PARA LOS ARCHIVOS DE MEDIOS DE LOS USUARIOS ---
     // Permitir lectura a todos (para que el panel de control, miniaturas y pantallas de TV puedan mostrar las imágenes y videos).
-    // La subida está restringida por propietario, tamaño (100 MB), tipo MIME permitido y cuota > 0; el borrado (request.resource == null) sigue permitido al propietario.
+    // La subida está restringida por propietario, tamaño (100 MB) y tipo MIME permitido; el borrado (request.resource == null) sigue permitido al propietario.
     match /media/{userId}/{allPaths=**} {
       allow read: if true;
       allow write: if request.auth != null && request.auth.uid == userId && (
         request.resource == null || (
           request.resource.size <= 100 * 1024 * 1024 &&
-          isAllowedMediaType() &&
-          hasStorageQuota(userId)
+          isAllowedMediaType()
         )
       );
     }
