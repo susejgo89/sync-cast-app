@@ -16,6 +16,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         import { createMediaCard } from './components/mediaCard.js';
         import { initChatbot } from './utils/chatbot.js';
         import { LOCATION_DATA } from './utils/locationData.js';
+        import { escapeHtml } from './utils/sanitize.js';
         
         /**
          * Lógica de White-Labeling (Marca Personalizada).
@@ -499,7 +500,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
                 console.log("Perfil completo. Cargando app...");
                 authContainer.style.display = 'none';
                 dashboardContainer.style.display = 'flex';
-                userInfo.innerHTML = `<div class="w-10 h-10 bg-violet-600 rounded-full flex items-center justify-center font-bold text-white mr-3 flex-shrink-0 pointer-events-none">${user.email.charAt(0).toUpperCase()}</div><span class="text-sm font-medium text-white truncate pointer-events-none" title="${user.email}">${user.email}</span>`;
+                const safeEmail = escapeHtml(user.email || '');
+                const safeInitial = escapeHtml((user.email || '?').charAt(0).toUpperCase());
+                userInfo.innerHTML = `<div class="w-10 h-10 bg-violet-600 rounded-full flex items-center justify-center font-bold text-white mr-3 flex-shrink-0 pointer-events-none">${safeInitial}</div><span class="text-sm font-medium text-white truncate pointer-events-none" title="${safeEmail}">${safeEmail}</span>`;
                 initializeAppForUser(user, userDoc.data());
             } else if (!window.location.pathname.includes('landing')) {
                 // CASO 3: Ya estamos en app.html y el perfil está INCOMPLETO -> Muestra formulario obligatorio
@@ -1073,7 +1076,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
                         activityEl.innerHTML = `
                             ${icon}
                             <div class="flex-grow min-w-0">
-                                <p class="font-semibold truncate text-white">${activity.name}</p>
+                                <p class="font-semibold truncate text-white">${escapeHtml(activity.name)}</p>
                                 <p class="text-xs text-neutral-400 mt-0.5">${timeAgo}</p>
                             </div>
                         `;

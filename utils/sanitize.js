@@ -14,3 +14,24 @@ export function escapeHtml(str) {
         .replace(/'/g, '&#039;');
 }
 
+/**
+ * Valida que una URL use protocolo http: o https: y la devuelve sin re-codificarla
+ * para preservar tokens y rutas codificadas de Firebase Storage.
+ * @param {string|null|undefined} url - La URL a validar.
+ * @returns {string} La URL validada o una cadena vacía si es inválida o insegura.
+ */
+export function sanitizeUrl(url) {
+    if (typeof url !== 'string') return '';
+    const trimmed = url.trim();
+    if (!trimmed) return '';
+    try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return trimmed;
+        }
+        return '';
+    } catch {
+        return '';
+    }
+}
+

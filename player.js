@@ -2,6 +2,7 @@ import { db } from './firebase-config.js';
 import { collection, query, where, getDocs, doc, updateDoc, onSnapshot, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { translations } from './utils/translations.js';
 import { WEATHER_API_KEY } from './weather-config.js';
+import { escapeHtml, sanitizeUrl } from './utils/sanitize.js';
 
 // --- DOM Elements ---
 const pairingScreen = document.getElementById('pairing-screen');
@@ -281,11 +282,13 @@ async function updateWeather(location, lang) {
         }
         const data = await response.json();
         
+        const safeIcon = escapeHtml(data.weather[0].icon || '');
+        const safeDesc = escapeHtml(data.weather[0].description || '');
         weatherWidget.innerHTML = `
-            <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png" alt="${data.weather[0].description}" style="width: 60px; height: 60px; filter: drop-shadow(0 0 4px rgba(0,0,0,0.6));">
+            <img src="https://openweathermap.org/img/wn/${safeIcon}@2x.png" alt="${safeDesc}" style="width: 60px; height: 60px; filter: drop-shadow(0 0 4px rgba(0,0,0,0.6));">
             <div>
                 <div style="font-size: 2.2rem; font-weight: 700; line-height: 1;">${Math.round(data.main.temp)}°C</div>
-                <div style="font-size: 1rem; text-transform: capitalize; margin-top: 4px;">${data.weather[0].description}</div>
+                <div style="font-size: 1rem; text-transform: capitalize; margin-top: 4px;">${safeDesc}</div>
             </div>
         `;
         weatherWidget.style.display = 'flex';
@@ -1124,13 +1127,17 @@ function displayMedia(item, playbackId) {
                 const data = await response.json();
 
                 // Pronóstico por horas (primeras 5 predicciones, cada 3 horas)
-                const hourlyForecast = data.list.slice(0, 5).map(forecast => `
+                const hourlyForecast = data.list.slice(0, 5).map(forecast => {
+                    const icon = escapeHtml(forecast.weather[0].icon || '');
+                    const desc = escapeHtml(forecast.weather[0].description || '');
+                    return `
                     <div class="text-center p-2 bg-white/10 rounded-lg">
                         <p class="text-lg">${new Date(forecast.dt * 1000).toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' })}</p>
-                        <img src="https://openweathermap.org/img/wn/${forecast.weather[0].icon}.png" alt="${forecast.weather[0].description}" class="mx-auto">
+                        <img src="https://openweathermap.org/img/wn/${icon}.png" alt="${desc}" class="mx-auto">
                         <p class="font-bold text-xl">${Math.round(forecast.main.temp)}°</p>
                     </div>
-                `).join('');
+                `;
+                }).join('');
 
                 // Pronóstico por días (agrupando por día y tomando el mediodía)
                 const dailyForecasts = {};
@@ -1141,17 +1148,21 @@ function displayMedia(item, playbackId) {
                     }
                 });
 
-                const dailyForecast = Object.values(dailyForecasts).slice(1, 6).map(forecast => `
+                const dailyForecast = Object.values(dailyForecasts).slice(1, 6).map(forecast => {
+                    const icon = escapeHtml(forecast.weather[0].icon || '');
+                    const desc = escapeHtml(forecast.weather[0].description || '');
+                    return `
                     <div class="flex justify-between items-center p-2 bg-white/10 rounded-lg">
                         <p class="text-lg w-1/3">${new Date(forecast.dt * 1000).toLocaleDateString(lang, { weekday: 'short' })}</p>
-                        <img src="https://openweathermap.org/img/wn/${forecast.weather[0].icon}.png" alt="${forecast.weather[0].description}" class="w-10 h-10">
+                        <img src="https://openweathermap.org/img/wn/${icon}.png" alt="${desc}" class="w-10 h-10">
                         <p class="font-bold text-lg w-1/3 text-right">${Math.round(forecast.main.temp_max)}° / ${Math.round(forecast.main.temp_min)}°</p>
                     </div>
-                `).join('');
+                `;
+                }).join('');
 
                 weatherContainer.innerHTML = `
                     <div class="w-full max-w-4xl mx-auto">
-                        <h2 class="text-4xl font-bold mb-6 text-center">Pronóstico para ${data.city.name}</h2>
+                        <h2 class="text-4xl font-bold mb-6 text-center">Pronóstico para ${escapeHtml(data.city?.name || '')}</h2>
                         <div class="grid grid-cols-5 gap-4 mb-8">
                             ${hourlyForecast}
                         </div>
@@ -1333,11 +1344,17 @@ function displayMedia(item, playbackId) {
                 window.youtubePlayerQueue.push(createPlayer);
             }
     } else if (item.type === 'iframe') {
+        const safeIframeUrl = sanitizeUrl(item.url);
+        if (!safeIframeUrl) {
+            safePlayNext();
+            return;
+        }
         isVisualAudioActive = true; // Semáforo rojo (Los iframes pueden tener sonido)
         audioPlayer.pause();
         const iframe = document.createElement('iframe');
-        iframe.src = item.url;
+        iframe.src = safeIframeUrl;
         iframe.setAttribute('frameborder', '0');
+        iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-forms');
         iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
         iframe.setAttribute('allowfullscreen', 'true');
         iframe.className = 'w-full h-full';
@@ -1371,7 +1388,11 @@ function loadYouTubeAPI() {
 
 // Función para mostrar mensajes en la pantalla de contenido (ej. errores)
 function displayMessage(text) {
-    contentScreen.innerHTML = `<div class="w-full h-full flex items-center justify-center text-3xl text-neutral-500">${text}</div>`;
+    contentScreen.innerHTML = '';
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'w-full h-full flex items-center justify-center text-3xl text-neutral-500';
+    msgDiv.textContent = text;
+    contentScreen.appendChild(msgDiv);
 }
 
 

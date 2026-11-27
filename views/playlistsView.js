@@ -5,7 +5,7 @@ import { collection, query, where, onSnapshot, doc, getDoc, addDoc, deleteDoc, u
 import { showConfirmModal } from '../utils/modals.js';
 import { translations } from '../utils/translations.js';
 import { createMediaCard } from '../components/mediaCard.js';
-import { escapeHtml } from '../utils/sanitize.js';
+import { escapeHtml, sanitizeUrl } from '../utils/sanitize.js';
 
 // DOM Elements specific to this view
 const addPlaylistBtn = document.getElementById('add-playlist-btn');
@@ -84,10 +84,13 @@ function createPlaylistItemElement(item, index, currentLang) {
                       item.type === 'weather' ? 'Clima' :
                       item.type === 'qrcode' ? 'QR' : item.type.toUpperCase();
 
+    const safeItemUrl = escapeHtml(sanitizeUrl(item.url));
+    const safeThumbUrl = escapeHtml(sanitizeUrl(item.thumbnailUrl));
+
     el.innerHTML = `
         <div class="w-14 h-14 bg-neutral-950 rounded-lg mr-4 flex-shrink-0 flex items-center justify-center text-neutral-400 overflow-hidden border border-white/10 shadow-inner group-hover:border-violet-500/40 transition-colors">
-            ${item.type.startsWith('image') ? `<img src="${item.url}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.classList.add('hidden');">` : ''}
-            ${item.type.startsWith('video') ? (item.thumbnailUrl ? `<img src="${item.thumbnailUrl}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.classList.add('hidden');">` : `<svg class="w-6 h-6 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm3 2h6v4H7V5z"></path></svg>`) : ''}
+            ${item.type.startsWith('image') ? `<img src="${safeItemUrl}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.classList.add('hidden');">` : ''}
+            ${item.type.startsWith('video') ? (safeThumbUrl ? `<img src="${safeThumbUrl}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" onerror="this.classList.add('hidden');">` : `<svg class="w-6 h-6 text-violet-400" fill="currentColor" viewBox="0 0 20 20"><path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm3 2h6v4H7V5z"></path></svg>`) : ''}
             ${item.type === 'youtube' ? `<svg class="w-6 h-6 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>` : ''}
             ${item.type === 'iframe' ? `<svg class="w-6 h-6 text-cyan-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0l-1.5-1.5a.5.5 0 01.707-.707l1.5 1.5a1 1 0 001.414 0l3-3z" clip-rule="evenodd"></path><path fill-rule="evenodd" d="M4.086 15.414a2 2 0 010-2.828l3-3a2 2 0 012.828 0l1.5 1.5a.5.5 0 01-.707.707l-1.5-1.5a1 1 0 00-1.414 0l-3 3a1 1 0 000 1.414 1 1 0 001.414 0l.5-.5a.5.5 0 11.707.707l-.5.5a2 2 0 01-2.828 0z" clip-rule="evenodd"></path></svg>` : ''}
             ${item.type === 'clock' ? `<svg class="w-6 h-6 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path></svg>` : ''}
@@ -167,11 +170,17 @@ async function selectPlaylist(playlistId) {
         const url = newUrlInput.value.trim();
         if (!url) return;
 
+        const validUrl = sanitizeUrl(url);
+        if (!validUrl) {
+            alert('Por favor, ingresa una URL válida que comience con https:// o http://.');
+            return;
+        }
+
         let itemData = {
             type: 'iframe',
-            url: url,
+            url: validUrl,
             duration: 15,
-            name: `Web: ${new URL(url).hostname}` // Añadimos un nombre por defecto
+            name: `Web: ${new URL(validUrl).hostname}` // Añadimos un nombre por defecto
         };
 
         const youtubeRegex = /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^\/\n\s]+\/\S+\/|(?:v|e(?:mbed)?)\/|\S*?[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;

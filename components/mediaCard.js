@@ -1,5 +1,5 @@
 // components/mediaCard.js
-import { escapeHtml } from '../utils/sanitize.js';
+import { escapeHtml, sanitizeUrl } from '../utils/sanitize.js';
 
 /**
  * Crea y devuelve un elemento de tarjeta de medio con su lógica interna.
@@ -29,8 +29,8 @@ export function createMediaCard(media, options = {}) {
     }
 
     const safeName = escapeHtml(media.name || 'Archivo');
-    const safeUrl = media.url || '';
-    const safeThumbUrl = media.thumbnailUrl || '';
+    const safeUrl = escapeHtml(sanitizeUrl(media.url));
+    const safeThumbUrl = escapeHtml(sanitizeUrl(media.thumbnailUrl));
     const formattedSize = media.size ? (media.size > 1024 * 1024 ? (media.size / (1024 * 1024)).toFixed(1) + ' MB' : (media.size / 1024).toFixed(0) + ' KB') : '';
     const hasThumbnail = Boolean(safeThumbUrl);
 
@@ -82,7 +82,7 @@ export function createMediaCard(media, options = {}) {
         <div class="p-3 h-16 flex flex-col justify-between bg-neutral-950/50 backdrop-blur-sm">
             <p class="text-white text-sm font-medium line-clamp-1 leading-snug" title="${safeName}">${safeName}</p>
             <div class="flex items-center justify-between text-[11px] text-neutral-400">
-                <span class="text-violet-400 font-semibold tracking-wide">${media.type ? (media.type.split('/')[1] || media.type).toUpperCase() : 'ARCHIVO'}</span>
+                <span class="text-violet-400 font-semibold tracking-wide">${media.type ? escapeHtml((media.type.split('/')[1] || media.type).toUpperCase()) : 'ARCHIVO'}</span>
                 ${formattedSize ? `<span>${formattedSize}</span>` : ''}
             </div>
         </div>

@@ -48,6 +48,7 @@
     <script type="module">
         import { db } from './firebase-config.js';
         import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { sanitizeUrl } from './utils/sanitize.js';
 
         const loader = document.getElementById('loader');
         const galleryContainer = document.getElementById('gallery-container');
@@ -87,16 +88,28 @@
                         const itemEl = document.createElement('div');
                         itemEl.className = 'gallery-item bg-white rounded-lg shadow overflow-hidden';
                         
+                        const safeMediaUrl = sanitizeUrl(media.url);
                         if (media.type.startsWith('image')) {
-                            itemEl.innerHTML = `<img src="${media.url}" class="w-full h-48 object-cover">`;
+                            const img = document.createElement('img');
+                            if (safeMediaUrl) img.src = safeMediaUrl;
+                            img.className = 'w-full h-48 object-cover';
+                            itemEl.appendChild(img);
                         } else if (media.type.startsWith('video')) {
-                            itemEl.innerHTML = `
-                                <div class="relative w-full h-48">
-                                    <video src="${media.url}" class="w-full h-full object-cover" muted loop></video>
-                                    <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-                                        <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"></path></svg>
-                                    </div>
-                                </div>`;
+                            const wrapper = document.createElement('div');
+                            wrapper.className = 'relative w-full h-48';
+
+                            const video = document.createElement('video');
+                            if (safeMediaUrl) video.src = safeMediaUrl;
+                            video.className = 'w-full h-full object-cover';
+                            video.muted = true;
+                            video.loop = true;
+
+                            const overlay = document.createElement('div');
+                            overlay.className = 'absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center';
+                            overlay.innerHTML = '<svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"></path></svg>';
+
+                            wrapper.append(video, overlay);
+                            itemEl.appendChild(wrapper);
                         }
                         itemEl.addEventListener('click', () => showInLightbox(media));
                         galleryGrid.appendChild(itemEl);
@@ -121,10 +134,19 @@
 
         function showInLightbox(media) {
             lightboxContentContainer.innerHTML = '';
+            const safeMediaUrl = sanitizeUrl(media.url);
             if (media.type.startsWith('image')) {
-                lightboxContentContainer.innerHTML = `<img src="${media.url}" class="lightbox-content object-contain">`;
+                const img = document.createElement('img');
+                if (safeMediaUrl) img.src = safeMediaUrl;
+                img.className = 'lightbox-content object-contain';
+                lightboxContentContainer.appendChild(img);
             } else if (media.type.startsWith('video')) {
-                lightboxContentContainer.innerHTML = `<video src="${media.url}" class="lightbox-content" controls autoplay></video>`;
+                const video = document.createElement('video');
+                if (safeMediaUrl) video.src = safeMediaUrl;
+                video.className = 'lightbox-content';
+                video.controls = true;
+                video.autoplay = true;
+                lightboxContentContainer.appendChild(video);
             }
             lightbox.classList.add('active');
         }

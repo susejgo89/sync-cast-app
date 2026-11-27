@@ -22,7 +22,7 @@
                 window.Sentry.init({
                     dsn: SENTRY_DSN,
                     environment: this.environment,
-                    tracesSampleRate: 1.0, // 100% capturado para pruebas
+                    tracesSampleRate: this.environment === 'development' ? 1.0 : 0.1,
                 });
                 console.log("[NexusLogger] Sentry inicializado correctamente.");
             } else {
