@@ -1,0 +1,7 @@
+{
+  "name": "nexusreplay-web",
+  "private": true,
+  "scripts": {
+    "build:css": "npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i src/tailwind-app.css -o assets/tailwind.min.css --minify && npx --yes tailwindcss@3.4.17 -c tailwind.landing.config.js -i src/tailwind-landing.css -o assets/tailwind-landing.min.css --minify"
+  }
+}

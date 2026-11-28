@@ -9,20 +9,25 @@
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nexusreplay.com/app.html">
     <meta property="og:title" content="NexusRePlay - Software de Cartelería Digital y TV Corporativa">
     <meta property="og:description" content="Gestiona el contenido de tus pantallas de forma remota. Sube archivos, crea playlists y controla tu red de pantallas desde un solo lugar.">
-    <meta property="og:image" content="assets/Sync (vert blan).png">
+    <meta property="og:image" content="https://nexusreplay.com/assets/og-nexusreplay.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="NexusRePlay - Web Development & Smart Digital Signage">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="NexusRePlay - Software de Cartelería Digital">
-    <meta property="twitter:description" content="Gestiona el contenido de tus pantallas de forma remota. Solución integral para Digital Signage.">
-    <meta property="twitter:image" content="assets/Sync (vert blan).png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NexusRePlay - Software de Cartelería Digital">
+    <meta name="twitter:description" content="Gestiona el contenido de tus pantallas de forma remota. Solución integral para Digital Signage.">
+    <meta name="twitter:image" content="https://nexusreplay.com/assets/og-nexusreplay.jpg">
 
     <title>NexusRePlay - Software de Cartelería Digital y TV Corporativa</title>
     
     <link id="favicon" rel="icon" href="assets/Sync (3).png">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/tailwind.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,7 +42,7 @@
         <div class="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-violet-500"></div>
     </div>
 
-    <div id="auth-container" style="display: none;" class="min-h-screen flex flex-col items-center justify-center p-4 relative z-10">
+    <div id="auth-container" data-clarity-mask="true" style="display: none;" class="min-h-screen flex flex-col items-center justify-center p-4 relative z-10">
         
         <!-- Botón para volver a la página principal (Landing) -->
         <a href="landing/index.html" class="absolute top-5 left-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-neutral-900/80 border border-neutral-800 text-xs font-semibold text-neutral-300 hover:text-white hover:bg-neutral-800/90 hover:border-violet-500/40 transition-all backdrop-blur-md shadow-lg group z-20">
@@ -263,7 +268,7 @@
     <!-- =============================================== -->
     <!-- ======== SECCIÓN COMPLETAR PERFIL (OBLIGATORIO) ============= -->
     <!-- =============================================== -->
-    <section id="complete-profile-section" class="page-section hidden fixed inset-0 bg-neutral-950/90 backdrop-blur-xl z-50 flex items-center justify-center p-4">
+    <section id="complete-profile-section" data-clarity-mask="true" class="page-section hidden fixed inset-0 bg-neutral-950/90 backdrop-blur-xl z-50 flex items-center justify-center p-4">
         <div class="w-full max-w-2xl bg-neutral-900 border border-white/10 p-8 rounded-2xl shadow-2xl">
             <h2 class="text-3xl font-bold text-white text-center" data-lang="completeProfileTitle">Completa tu Perfil</h2>
             <p class="text-center text-neutral-400 mt-2 mb-8" data-lang="completeProfileSubtitle">Necesitamos algunos datos más para configurar tu cuenta. Es un paso obligatorio.</p>
@@ -469,7 +474,7 @@
                 <!-- Footer del Sidebar: Perfil, Idioma y Salir -->
                 <div class="px-3 py-4 border-t border-white/10 bg-white/[0.01]">
                     <a href="/account" data-route="/account" class="nav-link flex items-center p-2 rounded-xl hover:bg-white/[0.06] transition-all duration-200">
-                        <div id="user-info" class="flex items-center w-full"></div>
+                        <div id="user-info" data-clarity-mask="true" class="flex items-center w-full"></div>
                     </a>
                     <div class="mt-3 pt-3 border-t border-white/10">
                         <div class="lang-selector flex justify-around items-center px-2 py-1.5 rounded-full bg-neutral-900/80 border border-white/10 backdrop-blur-md">
@@ -936,7 +941,7 @@
                     </div>
                 </div>
 
-                <div id="admin-section" class="page-section hidden">
+                <div id="admin-section" data-clarity-mask="true" class="page-section hidden">
                     <h2 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-6" data-lang="adminTitle">Gestión de Clientes</h2>
                 
                     <!-- Resumen del Pool de Recursos -->
@@ -995,7 +1000,7 @@
                 <!-- =============================================== -->
                 <!-- ======== SECCIÓN MI CUENTA ==================== -->
                 <!-- =============================================== -->
-                <div id="account-section" class="page-section hidden">
+                <div id="account-section" data-clarity-mask="true" class="page-section hidden">
                     <h2 class="text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-6" data-lang="accountTitle">Mi Cuenta</h2>
                     <div class="max-w-2xl mx-auto space-y-6">
                         <div class="card card-glass p-8 border border-white/10">
@@ -1122,7 +1127,7 @@
             </div>
         </div>
     </div>
-    <div id="reauth-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+    <div id="reauth-modal" data-clarity-mask="true" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
         <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-sm text-white">
             <h3 class="text-lg font-bold text-white" data-lang="reauthTitle">Confirmar Identidad</h3>
             <p class="mt-2 text-sm text-neutral-400" data-lang="reauthDesc">Para eliminar tu cuenta por seguridad, por favor introduce tu contraseña actual.</p>
@@ -1291,7 +1296,7 @@
         </div>
     </div>
 
-    <div id="client-modal" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
+    <div id="client-modal" data-clarity-mask="true" class="modal fixed inset-0 bg-black/70 backdrop-blur-sm items-center justify-center z-50">
         <div class="bg-neutral-900 border border-white/10 rounded-2xl shadow-2xl p-6 w-11/12 max-w-md text-white">
             <h3 id="client-modal-title" class="text-lg font-bold text-white">Crear Nuevo Cliente</h3>
             <form id="client-form" class="mt-4 space-y-4">

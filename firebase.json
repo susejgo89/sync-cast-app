@@ -26,7 +26,11 @@
       "scratch/**",
       "Guia_NexusRePlay.pdf",
       "guia_nexus_replay.html",
-      "utils/secrets.js"
+      "utils/secrets.js",
+      "package.json",
+      "package-lock.json",
+      "tailwind*.config.js",
+      "src/**"
     ],
     "headers": [
       {
@@ -65,11 +69,11 @@
         "destination": "/robots.txt"
       },
       {
-        "source": "/@(dashboard|media|playlists|music-playlists|screens|groups|admin|account){,/**}",
+        "source": "/@(app|dashboard|media|playlists|music-playlists|screens|groups|admin|account){,/**}",
         "destination": "/app.html"
       },
       {
-        "source": "**",
+        "source": "/",
         "destination": "/landing/index.html"
       }
     ]
