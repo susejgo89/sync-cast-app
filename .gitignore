@@ -8,3 +8,6 @@ utils/secrets.js
 # Guías locales generadas
 Guia_NexusRePlay.pdf
 guia_nexus_replay.html
+# Logs de Firebase CLI
+firebase-debug.log
+firebase-debug.*.log
