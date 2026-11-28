@@ -17,6 +17,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         import { initChatbot } from './utils/chatbot.js';
         import { LOCATION_DATA } from './utils/locationData.js';
         import { escapeHtml } from './utils/sanitize.js';
+        import { initAnalytics, trackEvent } from './utils/analytics.js';
         
         /**
          * Lógica de White-Labeling (Marca Personalizada).
@@ -47,6 +48,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
         }
         
         document.addEventListener('DOMContentLoaded', async () => {
+            // Inicializar analítica condicionada al consentimiento de cookies
+            initAnalytics();
+
             // Inicializar el Chatbot de IA
             initChatbot();
 
@@ -658,6 +662,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
                 termsAcceptedAt: serverTimestamp(), // VITAL para respaldo legal
                 termsVersion: '1.0' // Versión de los términos aceptada
             }).then(() => {
+                trackEvent('sign_up', { method: 'email' });
                 // Una vez creado el perfil, enviamos el email de verificación
                 sendEmailVerification(user, getVerificationActionCodeSettings())
                     .then(() => {
@@ -1501,6 +1506,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
                         cancel_url: window.location.origin + "/app.html?session=cancel",
                     }
                 );
+                trackEvent('begin_checkout', { quantity: qty, currency: userCurrency });
 
                 const unsubCheckout = onSnapshot(checkoutSessionRef, (snap) => {
                     const data = snap.data();

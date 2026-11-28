@@ -15,13 +15,17 @@
   <meta property="og:url" content="https://nexusreplay.com/">
   <meta property="og:title" content="NexusRePlay - Ecosistema de Tecnología: Desarrollo Web & TV Corporativa">
   <meta property="og:description" content="Moderniza la presencia física y digital de tu negocio. Sitios web que convierten y pantallas inteligentes en tu local.">
-  <meta property="og:image" content="https://nexusreplay.com/assets/Sync%20(vert%20blan).png">
+  <meta property="og:image" content="https://nexusreplay.com/assets/og-nexusreplay.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="NexusRePlay - Web Development & Smart Digital Signage">
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NexusRePlay - Desarrollo Web & TV Corporativa">
   <meta name="twitter:description" content="Soluciones integrales de tecnología y comunicación para tu negocio.">
-  <meta name="twitter:image" content="https://nexusreplay.com/assets/Sync%20(vert%20blan).png">
+  <meta name="twitter:image" content="https://nexusreplay.com/assets/og-nexusreplay.jpg">
 
   <!-- Datos Estructurados JSON-LD para Google (Schema.org) -->
   <script type="application/ld+json">
@@ -47,14 +51,8 @@
   <!-- Bootstrap Icons (para los iconos de características) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- Tailwind CSS (Configurado para no interferir con Bootstrap) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      prefix: 'tw-', // Prefijo para aislar Tailwind
-      corePlugins: { preflight: false } // Evita resetear Bootstrap
-    }
-  </script>
+  <!-- Tailwind CSS precompilado (aislado con prefijo tw- para no interferir con Bootstrap) -->
+  <link rel="stylesheet" href="../assets/tailwind-landing.min.css">
 
   <style>
     /* =============================================== */
@@ -436,7 +434,7 @@
 
     /* Fondo de la página */
     body {
-      background-image: url('../assets/background.png');
+      background-image: url('../assets/background.webp');
       background-size: cover;
       background-attachment: fixed;
       background-position: center center;
@@ -505,10 +503,10 @@
     }
 
     /* Asignamos cada imagen y un retraso en la animación (ahora funciona correctamente) */
-    .hero-background:nth-child(1) { background-image: url('../assets/1.png'); animation-delay: 0s; }
-    .hero-background:nth-child(2) { background-image: url('../assets/2.png'); animation-delay: 5s; }
-    .hero-background:nth-child(3) { background-image: url('../assets/3.png'); animation-delay: 10s; }
-    .hero-background:nth-child(4) { background-image: url('../assets/4.png'); animation-delay: 15s; }
+    .hero-background:nth-child(1) { background-image: url('../assets/1.webp'); animation-delay: 0s; }
+    .hero-background:nth-child(2) { background-image: url('../assets/2.webp'); animation-delay: 5s; }
+    .hero-background:nth-child(3) { background-image: url('../assets/3.webp'); animation-delay: 10s; }
+    .hero-background:nth-child(4) { background-image: url('../assets/4.webp'); animation-delay: 15s; }
 
     @keyframes imageFade {
       0% { opacity: 0; } /* Inicio, invisible */
@@ -1105,7 +1103,7 @@
       
       <!-- Botones de Acción Doble -->
       <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
-        <a href="https://wa.me/5491123456789?text=Hola,%20quiero%20cotizar%20el%20desarrollo%20de%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" class="btn btn-primary btn-lg px-4 py-3 rounded-pill fw-bold text-uppercase shadow-lg d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%); border: none;">
+        <a href="https://wa.me/554899120986?text=Hola,%20quiero%20cotizar%20el%20desarrollo%20de%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg px-4 py-3 rounded-pill fw-bold text-uppercase shadow-lg d-flex align-items-center justify-content-center gap-2" style="background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%); border: none;">
           <i class="bi bi-code-slash fs-4"></i>
           <span>Cotizar Sitio Web</span>
         </a>
@@ -1221,17 +1219,17 @@
             <div class="col-lg-11">
                 <!-- Main Image Display -->
                 <div class="platform-mockup-container mb-4">
-                    <img src="../assets/5.png" class="img-fluid platform-main-img" alt="Interfaz de la plataforma NexusRePlay" id="platform-main-image">
+                    <img src="../assets/5.webp" class="img-fluid platform-main-img" alt="Interfaz de la plataforma NexusRePlay" id="platform-main-image" loading="lazy" decoding="async">
                 </div>
                 
                 <!-- Thumbnails -->
                 <div class="platform-thumbnails d-flex justify-content-center gap-3">
-                    <img src="../assets/5.png" class="img-fluid platform-thumbnail active" data-image="../assets/5.png" alt="Vista Pantallas">
-                    <img src="../assets/app1.png" class="img-fluid platform-thumbnail" data-image="../assets/app1.png" alt="Vista Login">
-                    <img src="../assets/app2.png" class="img-fluid platform-thumbnail" data-image="../assets/app2.png" alt="Vista Medios">
-                    <img src="../assets/app3.png" class="img-fluid platform-thumbnail" data-image="../assets/app3.png" alt="Vista Playlists">
-                    <img src="../assets/app4.png" class="img-fluid platform-thumbnail" data-image="../assets/app4.png" alt="Vista Clientes">
-                    <img src="../assets/app5.png" class="img-fluid platform-thumbnail" data-image="../assets/app5.png" alt="Vista Grupos">
+                    <img src="../assets/5.webp" class="img-fluid platform-thumbnail active" data-image="../assets/5.webp" alt="Vista Pantallas" loading="lazy" decoding="async">
+                    <img src="../assets/app1.webp" class="img-fluid platform-thumbnail" data-image="../assets/app1.webp" alt="Vista Login" loading="lazy" decoding="async">
+                    <img src="../assets/app2.webp" class="img-fluid platform-thumbnail" data-image="../assets/app2.webp" alt="Vista Medios" loading="lazy" decoding="async">
+                    <img src="../assets/app3.webp" class="img-fluid platform-thumbnail" data-image="../assets/app3.webp" alt="Vista Playlists" loading="lazy" decoding="async">
+                    <img src="../assets/app4.webp" class="img-fluid platform-thumbnail" data-image="../assets/app4.webp" alt="Vista Clientes" loading="lazy" decoding="async">
+                    <img src="../assets/app5.webp" class="img-fluid platform-thumbnail" data-image="../assets/app5.webp" alt="Vista Grupos" loading="lazy" decoding="async">
                 </div>
             </div>
         </div>
@@ -1246,7 +1244,7 @@
       <div class="row align-items-center g-5">
         <!-- Columna de la Imagen -->
         <div class="col-lg-6 fade-in-section">
-          <img src="../assets/soluciones-mockup.png" class="img-fluid rounded-4 shadow-lg" alt="Ejemplos de contenido en pantallas">
+          <img src="../assets/soluciones-mockup.webp" class="img-fluid rounded-4 shadow-lg" alt="Ejemplos de contenido en pantallas" loading="lazy" decoding="async">
         </div>
         <!-- Columna del Texto -->
         <div class="col-lg-6 fade-in-section" style="transition-delay: 100ms;">
@@ -1292,7 +1290,7 @@
         <!-- Caso de Uso 1: Tiendas -->
         <div class="col-md-6 col-lg-3 d-flex fade-in-section">
           <div class="use-case-card card">
-            <img src="../assets/1.png" class="card-img-top" alt="Cartelería digital en tienda de ropa">
+            <img src="../assets/1.webp" class="card-img-top" alt="Cartelería digital en tienda de ropa" loading="lazy" decoding="async">
             <div class="card-body">
               <h5 class="card-title fw-bold" data-lang="useCase1Title">Tiendas Retail</h5>
               <p class="card-text text-muted" data-lang="useCase1Text">Anuncia ofertas, muestra nuevos productos y mejora la experiencia de compra con contenido visual dinámico.</p>
@@ -1302,7 +1300,7 @@
         <!-- Caso de Uso 2: Restaurantes -->
         <div class="col-md-6 col-lg-3 d-flex fade-in-section" style="transition-delay: 100ms;">
           <div class="use-case-card card">
-            <img src="../assets/2.png" class="card-img-top" alt="Menú digital en cafetería">
+            <img src="../assets/2.webp" class="card-img-top" alt="Menú digital en cafetería" loading="lazy" decoding="async">
             <div class="card-body">
               <h5 class="card-title fw-bold" data-lang="useCase2Title">Restaurantes y Cafés</h5>
               <p class="card-text text-muted" data-lang="useCase2Text">Digitaliza tus menús, programa ofertas para el desayuno o la cena y reduce los tiempos de espera percibidos.</p>
@@ -1312,7 +1310,7 @@
         <!-- Caso de Uso 3: Oficinas -->
         <div class="col-md-6 col-lg-3 d-flex fade-in-section" style="transition-delay: 200ms;">
           <div class="use-case-card card">
-            <img src="../assets/3.png" class="card-img-top" alt="Pantalla de bienvenida en recepción de oficina">
+            <img src="../assets/3.webp" class="card-img-top" alt="Pantalla de bienvenida en recepción de oficina" loading="lazy" decoding="async">
             <div class="card-body">
               <h5 class="card-title fw-bold" data-lang="useCase3Title">Oficinas y Recepciones</h5>
               <p class="card-text text-muted" data-lang="useCase3Text">Da la bienvenida a tus visitantes, comparte noticias internas y refuerza la cultura de tu empresa.</p>
@@ -1322,7 +1320,7 @@
         <!-- Caso de Uso 4: Gimnasios -->
         <div class="col-md-6 col-lg-3 d-flex fade-in-section" style="transition-delay: 300ms;">
           <div class="use-case-card card">
-            <img src="../assets/4.png" class="card-img-top" alt="Horario de clases en pantalla de gimnasio">
+            <img src="../assets/4.webp" class="card-img-top" alt="Horario de clases en pantalla de gimnasio" loading="lazy" decoding="async">
             <div class="card-body">
               <h5 class="card-title fw-bold" data-lang="useCase4Title">Gimnasios y Deporte</h5>
               <p class="card-text text-muted" data-lang="useCase4Text">Muestra horarios de clases, perfiles de entrenadores, consejos de salud y promociones para motivar a tus miembros.</p>
@@ -1332,7 +1330,7 @@
         <!-- Caso de Uso 5: Sector Salud -->
         <div class="col-md-6 col-lg-3 d-flex fade-in-section">
           <div class="use-case-card card">
-            <img src="../assets/6.png" class="card-img-top" alt="Pantalla en sala de espera de clínica">
+            <img src="../assets/6.webp" class="card-img-top" alt="Pantalla en sala de espera de clínica" loading="lazy" decoding="async">
             <div class="card-body">
               <h5 class="card-title fw-bold" data-lang="useCase5Title">Sector Salud</h5>
               <p class="card-text text-muted" data-lang="useCase5Text">Reduce la ansiedad en salas de espera con contenido educativo, muestra turnos de médicos y ofrece consejos de salud.</p>
@@ -1342,7 +1340,7 @@
         <!-- Caso de Uso 6: Transporte Público -->
         <div class="col-md-6 col-lg-3 d-flex fade-in-section" style="transition-delay: 100ms;">
           <div class="use-case-card card">
-            <img src="../assets/7.png" class="card-img-top" alt="Pantallas informativas en estación de metro">
+            <img src="../assets/7.webp" class="card-img-top" alt="Pantallas informativas en estación de metro" loading="lazy" decoding="async">
             <div class="card-body">
               <h5 class="card-title fw-bold" data-lang="useCase6Title">Transporte Público</h5>
               <p class="card-text text-muted" data-lang="useCase6Text">Informa a los pasajeros sobre horarios, rutas, incidencias del servicio y publicidad relevante en tiempo real.</p>
@@ -1352,7 +1350,7 @@
         <!-- Caso de Uso 7: Salones de Belleza -->
         <div class="col-md-6 col-lg-3 d-flex fade-in-section" style="transition-delay: 200ms;">
           <div class="use-case-card card">
-            <img src="../assets/8.png" class="card-img-top" alt="Pantalla en salón de belleza mostrando estilos">
+            <img src="../assets/8.webp" class="card-img-top" alt="Pantalla en salón de belleza mostrando estilos" loading="lazy" decoding="async">
             <div class="card-body">
               <h5 class="card-title fw-bold" data-lang="useCase7Title">Salones de Belleza</h5>
               <p class="card-text text-muted" data-lang="useCase7Text">Muestra tu portafolio de estilos, promociona productos y ofrece inspiración a tus clientes mientras esperan.</p>
@@ -1362,7 +1360,7 @@
         <!-- Caso de Uso 8: Mercados y Ferias -->
         <div class="col-md-6 col-lg-3 d-flex fade-in-section" style="transition-delay: 300ms;">
           <div class="use-case-card card">
-            <img src="../assets/9.png" class="card-img-top" alt="Pantallas en mercado de abastos">
+            <img src="../assets/9.webp" class="card-img-top" alt="Pantallas en mercado de abastos" loading="lazy" decoding="async">
             <div class="card-body">
               <h5 class="card-title fw-bold" data-lang="useCase8Title">Mercados y Ferias</h5>
               <p class="card-text text-muted" data-lang="useCase8Text">Destaca ofertas del día, informa sobre el origen de los productos y guía a los visitantes por los diferentes puestos.</p>
@@ -1423,7 +1421,7 @@
 
             <!-- Botón CTA Desarrollo Web -->
             <div class="pt-3 border-top border-secondary border-opacity-25 mt-3">
-              <a href="https://wa.me/5491123456789?text=Hola,%20quisiera%20cotizar%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" class="btn btn-info btn-lg w-100 py-3 rounded-pill fw-bold text-dark text-uppercase shadow-lg d-flex align-items-center justify-content-center gap-2" style="background: #38bdf8; border: none;">
+              <a href="https://wa.me/554899120986?text=Hola,%20quisiera%20cotizar%20un%20sitio%20web%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer" class="btn btn-info btn-lg w-100 py-3 rounded-pill fw-bold text-dark text-uppercase shadow-lg d-flex align-items-center justify-content-center gap-2" style="background: #38bdf8; border: none;">
                 <i class="bi bi-whatsapp fs-4"></i>
                 <span>Solicitar Cotización de Sitio Web</span>
               </a>
@@ -2014,11 +2012,14 @@
       </div>
   </div>
 
-  <!-- Inicialización del Chatbot -->
+  <!-- Inicialización del Chatbot, Analítica y Banner de Cookies -->
   <script type="module">
     import { initChatbot } from '../utils/chatbot.js';
+    import { initAnalytics, initCookieBanner } from '../utils/analytics.js';
     document.addEventListener('DOMContentLoaded', () => {
         initChatbot();
+        initAnalytics({ bindLandingEvents: true });
+        initCookieBanner();
     });
   </script>
 
@@ -2594,32 +2595,6 @@
     }, { rootMargin: "-50% 0px -50% 0px" }); // Activa el link cuando la sección está en el centro de la pantalla
 
     sections.forEach(section => spyObserver.observe(section));
-
-    // --- SCRIPT PARA EL BANNER DE COOKIES (EJECUTADO AL FINAL) ---
-    function initCookieBanner() {
-      const cookieBanner = document.getElementById('cookie-consent-banner');
-      const rejectCookiesBtn = document.getElementById('reject-cookies-btn');
-      const acceptCookiesBtn = document.getElementById('accept-cookies-btn');
-
-      if (!cookieBanner || !acceptCookiesBtn || !rejectCookiesBtn) return; // Salir si los elementos no existen
-
-      // Comprobar si el consentimiento ya fue dado
-      if (!localStorage.getItem('cookie_consent_given')) {
-        // Usamos un pequeño timeout para asegurar que la página ha renderizado
-        setTimeout(() => {
-          cookieBanner.classList.add('show');
-        }, 500); // Un pequeño retraso para la animación
-      }
-
-      const handleConsent = () => {
-        localStorage.setItem('cookie_consent_given', 'true');
-        cookieBanner.classList.remove('show');
-      };
-
-      acceptCookiesBtn.addEventListener('click', handleConsent);
-      rejectCookiesBtn.addEventListener('click', handleConsent);
-    }
-    initCookieBanner(); // Llamamos a la función
   </script>
   
   <!-- SCRIPT MOTOR DE MENISCO LÍQUIDO PARA LA NAVEGACIÓN (INLINE) -->
